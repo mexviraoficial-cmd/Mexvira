@@ -613,15 +613,112 @@ footer.pie .redes a:hover{background:var(--lime);color:var(--g900);border-color:
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .logo{clip-path:none}
   .anim,nav.menu a,.acciones,.hero-txt > *,.hero-img,.hero-visual > *,.wa-flota{opacity:1!important;transform:none!important;translate:none!important}
+  .video-fondo video,.video-control{display:none}
   .ventana{transform:rotateX(8deg)!important}.telefono{transform:rotate(4deg)!important}.tarjeta-flota{transform:rotate(-3deg)!important}
 }
+/* =========================================================
+   Rediseño: cuadrícula de 12 columnas, escala de espacios
+   8 · 16 · 24 · 32 · 48 · 64 · 80 px y menos espacio muerto
+   ========================================================= */
+.wrap{max-width:1312px;padding:0 24px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+.g12{display:grid;gap:32px}
+@media(min-width:960px){
+  .g12{grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 32px}
+  .col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}
+  .pegado{position:sticky;top:96px}
+  .alinear-centro{align-items:center}
+}
+/* Secciones: 48 px en celular, 80 px en computadora */
+.seccion{padding:48px 0}
+.seccion.apretada{padding-top:32px}
+@media(min-width:960px){.seccion{padding:80px 0}.seccion.apretada{padding-top:48px}}
+.suave{background:#F2EFE7}
+.encabezado{margin-bottom:32px}
+@media(min-width:960px){
+  .encabezado{margin-bottom:48px}
+  /* Título a la izquierda y texto a la derecha: aprovecha el ancho */
+  .encabezado:not(.centro):not(.pila){max-width:none;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:end}
+  .encabezado:not(.centro):not(.pila) .eyebrow{grid-column:1/-1;justify-self:start}
+  .encabezado:not(.centro):not(.pila) h2{grid-column:1}
+  .encabezado:not(.centro):not(.pila) p{grid-column:2;margin-top:0;max-width:52ch}
+}
+.encabezado.pila{margin-bottom:0}
+/* Cabeceras de pestañas más bajas */
+.cabecera{padding:104px 0 40px}
+@media(min-width:900px){.cabecera{padding:112px 0 48px}}
+.cabecera h1{font-size:clamp(2.4rem,5vw,3.8rem);margin:16px 0 8px}
+.cab-img{justify-self:end;width:100%;max-width:460px}
+.cab-img img{height:auto;max-height:none;aspect-ratio:16/11;object-position:50% 35%}
+.plataformas{padding:48px 0 0}
+.plataformas p{margin-bottom:16px}
+.celda{min-height:300px}
+.centro-btn{margin-top:32px}
+
+/* Portada con video */
+.con-video::before{display:none}
+.video-fondo{position:absolute;inset:0;z-index:-2;background:var(--g900) url("img/video/portada.jpg") center/cover no-repeat}
+.video-fondo video{width:100%;height:100%;object-fit:cover;display:block}
+.video-fondo::after{content:"";position:absolute;inset:0;background:rgba(20,41,31,.86)}
+@media(min-width:1000px){.video-fondo::after{background:linear-gradient(90deg,rgba(20,41,31,.94) 0%,rgba(20,41,31,.86) 45%,rgba(20,41,31,.76) 100%)}}
+.video-control{position:absolute;left:24px;bottom:16px;z-index:2;font:600 .78rem var(--sans);color:rgba(250,248,242,.8);background:rgba(20,41,31,.5);
+  border:1px solid rgba(250,248,242,.2);border-radius:999px;padding:6px 14px;cursor:pointer;backdrop-filter:blur(6px)}
+.video-control:hover{color:var(--paper);border-color:rgba(250,248,242,.4)}
+@media(max-width:959px){.video-control{bottom:12px;left:16px}}
+
+/* Galería en cuadrícula, sin huecos */
+.galeria{columns:auto;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:160px;gap:12px}
+.galeria .g-item{margin:0;height:100%}
+.galeria .g-item img{height:100%;object-fit:cover}
+.galeria .g-item:first-child{grid-column:span 2;grid-row:span 2}
+@media(min-width:800px){.galeria{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}}
+
+/* Nosotros */
+.historia-txt{margin-top:32px}
+.historia-txt p{color:var(--muted);font-size:1.06rem;margin-bottom:16px;max-width:68ch}
+.foto-lado{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#EEEBE2;aspect-ratio:4/3}
+@media(min-width:960px){.foto-lado{aspect-ratio:4/5}}
+.foto-lado img{width:100%;height:100%;object-fit:cover}
+.bento-nos{display:grid;gap:16px}
+@media(min-width:768px){.bento-nos{grid-template-columns:repeat(2,1fr)}}
+.bento-nos .mv{padding:32px}
+.razon.tarjeta{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:24px;border:1px solid var(--line);border-left:1px solid var(--line)}
+@media(min-width:800px){.razon.tarjeta,.razon.tarjeta:first-child,.razon.tarjeta:nth-child(odd){padding:24px;border-left:1px solid var(--line)}}
+.razon.tarjeta i{margin:0;grid-row:span 2}
+.razon.tarjeta h3{align-self:end}
+@media(min-width:640px){.valores{grid-template-columns:repeat(2,1fr)}}
+.valores li{padding:24px}
+.tira-wrap{padding-top:48px;padding-bottom:48px}
+@media(min-width:960px){.tira-wrap{padding-top:80px;padding-bottom:80px}}
+.tira{display:grid;gap:24px;align-items:center;background:var(--g900);color:var(--paper);border-radius:var(--r-lg);padding:32px}
+@media(min-width:800px){.tira{grid-template-columns:1fr auto;padding:48px}}
+.tira h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+.tira h2 em.s{color:var(--lime)}
+.tira p{color:rgba(250,248,242,.72);margin-top:8px;max-width:52ch}
+
+/* Proceso */
+.faq.faq-ancha{max-width:none;margin:0}
+.suave .faq summary{padding-right:44px}
+
+/* Contacto */
+.contacto{gap:24px}
+@media(min-width:960px){.contacto{grid-template-columns:5fr 7fr;align-items:stretch}}
+.col-izq{align-content:start}
+.mapa{overflow:hidden;display:flex;flex-direction:column}
+.mapa iframe{display:block;width:100%;height:260px;border:0;filter:saturate(.8)}
+.mapa-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;font-size:.92rem}
+
+/* Pie más compacto */
+footer.pie{padding:56px 0 32px}
+.marca-gigante{font-size:clamp(3rem,13vw,10rem);margin-top:32px}
+.pie-base{margin-top:32px}
+@media(max-width:959px){footer.pie{padding:48px 0 24px}.pie-grid{gap:32px}}
+
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
 .proposito{text-align:left;-webkit-hyphens:manual;hyphens:manual}
 @media(max-width:639px){.mv{padding:26px 22px}.mv p{font-size:1rem}}
-@media(min-width:1000px){.valores{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:800px){.razones{grid-template-columns:repeat(2,1fr);row-gap:36px}.razon:nth-child(odd){padding-left:0;border-left:0}}
 </style>
 </head>
 <body>
@@ -687,7 +784,14 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
 
 <!-- =================== INICIO =================== -->
 <section class="tab" id="inicio" aria-label="Inicio">
-  <div class="banda hero">
+  <div class="banda hero con-video">
+    <div class="video-fondo" aria-hidden="true">
+      <video id="videoPortada" autoplay muted loop playsinline preload="metadata" poster="img/video/portada.jpg">
+        <source src="img/video/portada-chica.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="img/video/portada.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button class="video-control" id="videoControl" type="button" aria-pressed="false">Pausar video</button>
     <div class="wrap hero-grid">
       <div class="hero-txt">
         <span class="pill" style="animation-delay:.35s"><i></i>Agencia de marketing · Mérida, Yucatán</span>
@@ -945,54 +1049,54 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
   <div class="seccion apretada">
-    <div class="wrap">
-      <span class="eyebrow anim">Propósito</span>
-      <p class="proposito anim">Impulsar el crecimiento de los negocios con conocimientos, herramientas y soluciones que les permitan <em class="s">desarrollar su potencial</em> y conectar con sus audiencias.</p>
-      <div class="historia">
-        <div class="anim">
+    <div class="wrap g12 alinear-centro">
+      <div class="col-7">
+        <span class="eyebrow anim">Propósito</span>
+        <p class="proposito anim">Impulsar el crecimiento de los negocios con conocimientos, herramientas y soluciones que les permitan <em class="s">desarrollar su potencial</em> y conectar con sus audiencias.</p>
+        <div class="historia-txt anim">
           <p>MEXVIRA busca construir relaciones profesionales y duraderas con sus clientes, con un servicio basado en la confianza, el compromiso, la transparencia y el aprendizaje.</p>
           <p>Nuestro trabajo no se limita a ejecutar servicios: buscamos que cada cliente entienda las herramientas que usa y aprenda lo básico para seguir manejando sus plataformas digitales.</p>
           <p>Cada proyecto tiene objetivos definidos, tiempos establecidos, responsabilidades claras y acompañamiento profesional durante el periodo contratado.</p>
         </div>
-        <div class="foto anim"><img data-foto="img/fotos/equipo" data-respaldo="img/marketing/estrategia.webp" alt="El equipo de MEXVIRA"></div>
       </div>
+      <div class="col-5 foto-lado anim"><img data-foto="img/fotos/equipo" data-respaldo="img/marketing/diseno.webp" alt="El equipo de MEXVIRA"></div>
     </div>
   </div>
-  <div class="seccion" style="padding-top:0">
-    <div class="wrap">
-      <div class="grid g2">
-        <div class="tarjeta mv anim"><span class="etq">Misión</span><p>Ofrecer asesoría estratégica, servicios de marketing y soluciones digitales que ayuden a los negocios a fortalecer su presencia, alcanzar sus objetivos y desarrollar las capacidades necesarias para gestionar su propio crecimiento.</p></div>
-        <div class="tarjeta mv verde anim"><span class="etq">Visión</span><p>Convertirnos en una agencia reconocida por impulsar el desarrollo de los negocios, construir relaciones de confianza con nuestros clientes y contribuir a que sean capaces de crecer y adaptarse a un entorno digital en constante evolución.</p></div>
-      </div>
-    </div>
-  </div>
-  <div class="seccion" style="padding-top:0">
+  <div class="seccion suave">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Por qué elegirnos</span><h2>Trabajamos <em class="s">contigo</em>, no solo para ti.</h2></div>
-      <div class="razones">
-        <div class="razon anim"><i><svg aria-hidden="true"><use href="#i-libro"/></svg></i><h3>Te enseñamos a hacerlo</h3><p>Conocimientos y herramientas para que manejes tus redes, publiques fotos y videos y no dependas siempre de una agencia.</p></div>
-        <div class="razon anim"><i><svg aria-hidden="true"><use href="#i-escudo"/></svg></i><h3>Claros desde el inicio</h3><p>Qué incluye cada servicio, sus alcances, sus límites y los resultados.</p></div>
-        <div class="razon anim"><i><svg aria-hidden="true"><use href="#i-diana"/></svg></i><h3>Objetivos y tiempos</h3><p>Metas definidas, fechas y responsables. Cumplimos lo que acordamos.</p></div>
-        <div class="razon anim"><i><svg aria-hidden="true"><use href="#i-ajuste"/></svg></i><h3>A la medida</h3><p>Soluciones ajustadas a las necesidades, recursos y objetivos de tu negocio.</p></div>
+      <div class="bento-nos">
+        <div class="tarjeta mv anim"><span class="etq">Misión</span><p>Ofrecer asesoría estratégica, servicios de marketing y soluciones digitales que ayuden a los negocios a fortalecer su presencia, alcanzar sus objetivos y desarrollar las capacidades necesarias para gestionar su propio crecimiento.</p></div>
+        <div class="tarjeta mv verde anim"><span class="etq">Visión</span><p>Convertirnos en una agencia reconocida por impulsar el desarrollo de los negocios, construir relaciones de confianza con nuestros clientes y contribuir a que sean capaces de crecer y adaptarse a un entorno digital en constante evolución.</p></div>
+        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-libro"/></svg></i><h3>Te enseñamos a hacerlo</h3><p>Conocimientos y herramientas para que manejes tus redes, publiques fotos y videos y no dependas siempre de una agencia.</p></div>
+        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-escudo"/></svg></i><h3>Claros desde el inicio</h3><p>Qué incluye cada servicio, sus alcances, sus límites y los resultados.</p></div>
+        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-diana"/></svg></i><h3>Objetivos y tiempos</h3><p>Metas definidas, fechas y responsables. Cumplimos lo que acordamos.</p></div>
+        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-ajuste"/></svg></i><h3>A la medida</h3><p>Soluciones ajustadas a las necesidades, recursos y objetivos de tu negocio.</p></div>
       </div>
     </div>
   </div>
-  <div class="seccion" style="padding-top:0">
-    <div class="wrap">
-      <div class="encabezado anim"><span class="eyebrow">Valores</span><h2>Lo que nos guía.</h2></div>
-      <ol class="valores" id="valores"></ol>
+  <div class="seccion">
+    <div class="wrap g12">
+      <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Valores</span><h2>Lo que nos guía.</h2><p>Ocho principios que aplicamos en cada proyecto, de la primera plática a la entrega.</p></div></div>
+      <div class="col-8"><ol class="valores" id="valores"></ol></div>
     </div>
   </div>
-  <div class="seccion" style="padding-top:0">
-    <div class="wrap">
-      <div class="encabezado anim"><span class="eyebrow">Reseñas</span><h2>Lo que dicen nuestros clientes</h2></div>
-      <div class="grid g3" id="resenas"></div>
+  <div class="seccion suave">
+    <div class="wrap g12 alinear-centro">
+      <div class="col-4"><div class="encabezado pila anim"><span class="eyebrow">Reseñas</span><h2>Lo que dicen nuestros clientes</h2></div></div>
+      <div class="col-8"><div class="grid g2" id="resenas"></div></div>
     </div>
   </div>
-  <div class="seccion" style="padding-top:0" id="bloqueMarcas" hidden>
+  <div class="seccion suave" style="padding-top:0" id="bloqueMarcas" hidden>
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Clientes</span><h2>Marcas que confían en nosotros</h2></div>
       <div class="marcas anim" id="marcas"></div>
+    </div>
+  </div>
+  <div class="wrap tira-wrap">
+    <div class="tira anim">
+      <div><h2>¿Quieres trabajar <em class="s">con nosotros</em>?</h2><p>Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p></div>
+      <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1009,20 +1113,22 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
   </div>
   <div class="seccion apretada">
     <div class="wrap">
+      <div class="encabezado anim"><span class="eyebrow">Paso a paso</span><h2>De la idea al plan, <em class="s">sin complicaciones</em>.</h2><p>Tú eliges lo que necesitas, platicamos por WhatsApp y arrancamos con objetivos y tiempos claros.</p></div>
       <div class="pasos" id="pasos"></div>
     </div>
   </div>
-  <div class="seccion" style="padding-top:0">
-    <div class="wrap">
-      <div class="encabezado centro anim"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas.</h2></div>
-      <div class="faq">
+  <div class="seccion suave">
+    <div class="wrap g12">
+      <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas.</h2><p>¿No encuentras tu pregunta? Escríbenos y te respondemos por WhatsApp.</p>
+        <a class="btn btn-verde" data-wa data-msg="Hola MEXVIRA, tengo una pregunta." href="#" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por WhatsApp</a></div></div>
+      <div class="col-8"><div class="faq faq-ancha">
         <details class="anim"><summary>¿Cuánto cuesta manejar mis redes sociales?</summary><p>Depende de cuántas redes, cuántas publicaciones y si incluye videos. Arma tu cotización y te mandamos el precio exacto por WhatsApp. <span class="marcador">[MARCADOR: precios desde…]</span></p></details>
         <details class="anim"><summary>¿Me enseñan a manejar mis redes?</summary><p>Sí. Es parte de nuestra forma de trabajar: te damos los conocimientos básicos y las herramientas para que puedas publicar, responder y actualizar tus perfiles. También tenemos capacitación como servicio aparte.</p></details>
         <details class="anim"><summary>¿Tengo que firmar un plazo forzoso?</summary><p><span class="marcador">[MARCADOR: explica si hay plazo mínimo o si es mes a mes]</span></p></details>
         <details class="anim"><summary>¿Trabajan con negocios fuera de Mérida?</summary><p><span class="marcador">[MARCADOR: sí / no, y si la producción de fotos y video es solo en Mérida]</span></p></details>
         <details class="anim"><summary>¿Cuánto tardan en hacer una página web?</summary><p><span class="marcador">[MARCADOR: tiempo de entrega aproximado]</span></p></details>
         <details class="anim"><summary>¿Cómo se paga?</summary><p><span class="marcador">[MARCADOR: formas de pago: transferencia, efectivo, tarjeta…]</span></p></details>
-      </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -1039,7 +1145,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
   </div>
   <div class="seccion apretada">
     <div class="wrap contacto">
-      <div class="grid" style="gap:20px">
+      <div class="grid col-izq" style="gap:20px">
         <div class="tarjeta anim">
           <div class="datos">
             <dl>
@@ -1052,14 +1158,12 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
                 <a href="[TIKTOK]" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
               </div></dd></div>
             </dl>
-            <div class="botones">
-              <a class="btn btn-verde" data-wa href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos</a>
-            </div>
           </div>
         </div>
-        <div class="tarjeta directo anim">
-          <div><h3>¿Prefieres escribir directo?</h3><p>Mándanos un mensaje y te respondemos por WhatsApp.</p></div>
-          <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
+        <div class="tarjeta mapa anim">
+          <iframe title="Mapa de Mérida, Yucatán" src="https://www.google.com/maps?q=M%C3%A9rida%2C%20Yucat%C3%A1n&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="mapa-pie"><span>Mérida, Yucatán <span class="marcador">[PENDIENTE: dirección si atiendes en oficina]</span></span>
+            <a class="btn btn-borde btn-chico" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A9rida%2C%20Yucat%C3%A1n" target="_blank" rel="noopener">Cómo llegar <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
         </div>
       </div>
 
@@ -1525,6 +1629,14 @@ addEventListener("hashchange", mostrar);
 enlazarWa();
 pintarCot();
 mostrar();
+/* Video de portada: botón pausar y respeto a "reducir movimiento" */
+(() => {
+  const v = document.getElementById("videoPortada"), b = document.getElementById("videoControl");
+  if(!v || !b) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
+  b.onclick = () => { if(v.paused){ v.play(); b.textContent = "Pausar video"; b.setAttribute("aria-pressed","false"); } else { v.pause(); b.textContent = "Reproducir video"; b.setAttribute("aria-pressed","true"); } };
+  document.addEventListener("visibilitychange", () => { if(document.hidden) v.pause(); else if(b.getAttribute("aria-pressed") === "false") v.play().catch(() => {}); });
+})();
 /* Texto justificado sin guiones: ajusta un poco el tamaño de letra y el espaciado
    de cada párrafo para que no queden huecos grandes entre palabras. */
 function huecoMax(p){
