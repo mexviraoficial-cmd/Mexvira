@@ -732,6 +732,32 @@ footer.pie{padding:56px 0 32px}
 .pie-base{margin-top:32px}
 @media(max-width:959px){footer.pie{padding:48px 0 24px}.pie-grid{gap:32px}}
 
+/* Avisos flotantes de la portada: se mueven y se pueden tocar */
+.hero-img{container-type:inline-size}
+.hero-img picture img{transition:transform .8s var(--curva);transform:translate(calc(var(--px,0) * -6px),calc(var(--py,0) * -4px))}
+.aviso-flota{position:absolute;left:var(--x);top:var(--y);z-index:2;display:flex;align-items:center;gap:.7em;
+  font-size:clamp(11px,1.55cqw,16px);line-height:1.25;color:var(--ink);background:#fff;border-radius:1em;padding:.7em 1.1em .7em .7em;
+  box-shadow:0 .2em .5em rgba(20,41,31,.12),0 1.4em 2.6em -1em rgba(0,0,0,.45);white-space:nowrap;cursor:pointer;
+  translate:-50% -50%;rotate:var(--r);
+  transform:translate(calc(var(--px,0) * 10px),calc(var(--py,0) * 8px));
+  transition:transform .6s var(--curva),scale .35s var(--curva),rotate .35s var(--curva),box-shadow .35s var(--curva);
+  opacity:0;animation:afEntra .8s var(--curva) calc(1.3s + var(--d) * .3) forwards,afFlota var(--dur) ease-in-out calc(2.2s + var(--d)) infinite}
+.aviso-flota b{display:block;font-family:var(--display);font-weight:600;font-size:1.05em;letter-spacing:-.01em}
+.aviso-flota small{display:block;font-size:.82em;color:var(--muted)}
+.af-ico{flex:none;width:2.4em;height:2.4em;border-radius:.7em;display:grid;place-items:center}
+.af-ico svg{width:1.3em;height:1.3em}
+.af-oscuro{background:var(--g900);color:var(--lime)}
+.af-wa{background:#DCEFDD;color:#1F8A4C}
+.af-rosa{background:#FBE4E1;color:#D2453B}
+.af-lima{background:var(--lime);color:var(--g900)}
+.aviso-flota:hover,.aviso-flota:focus-visible{scale:1.08;rotate:0deg;box-shadow:0 .3em .8em rgba(20,41,31,.16),0 2em 3.4em -1em rgba(0,0,0,.55);animation-play-state:running,paused}
+.aviso-flota:active{scale:.96;transition-duration:.12s}
+.aviso-flota:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@keyframes afEntra{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+@keyframes afFlota{0%,100%{margin-top:0}50%{margin-top:-.7em}}
+@media(max-width:700px){.aviso-flota{font-size:clamp(9px,2.5cqw,12px)}.af-1{left:23%;top:13%}.af-2{left:68%;top:8%}.af-3{left:21%}.af-4{left:60%}}
+@media (prefers-reduced-motion: reduce){.aviso-flota{opacity:1;animation:none!important;transform:none!important}.hero-img picture img{transform:none!important}}
+
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
@@ -819,8 +845,12 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="hero-img">
         <picture>
           <source media="(max-width:700px)" srcset="img/marketing/portada-chica.webp">
-          <img src="img/marketing/portada.webp" width="1400" height="1100" alt="Página web en una laptop y publicación de Instagram en un celular, con avisos de nuevos mensajes y seguidores" fetchpriority="high">
+          <img src="img/marketing/portada.webp" width="1400" height="1100" alt="Página web en una laptop y publicación de Instagram en un celular, rodeados de avisos que puedes tocar" fetchpriority="high">
         </picture>
+        <a class="aviso-flota af-1" href="#servicios?cat=redes" style="--x:11.3%;--y:15.7%;--r:-4deg;--d:0s;--dur:6s"><i class="af-ico af-oscuro"><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span><b>Publicación programada</b><small>Instagram y Facebook</small></span></a>
+        <a class="aviso-flota af-2" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:54.5%;--y:11.3%;--r:3deg;--d:.8s;--dur:7s"><i class="af-ico af-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span><b>Nuevo mensaje</b><small>"Quiero hacer un pedido"</small></span></a>
+        <a class="aviso-flota af-3" href="#servicios?cat=tiktok" style="--x:16.3%;--y:81.4%;--r:2.5deg;--d:1.6s;--dur:6.5s"><i class="af-ico af-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></i><span><b>Les gustó tu reel</b><small>a tus clientes</small></span></a>
+        <a class="aviso-flota af-4" href="#promoMes" data-ir="promoMes" style="--x:61.7%;--y:83%;--r:-3deg;--d:2.4s;--dur:7.5s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-gente"/></svg></i><span><b>Nuevo seguidor</b><small>hace un momento</small></span></a>
       </div>
     </div>
   </div>
@@ -961,7 +991,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
         <h2>Empezar es simple.</h2>
       </div>
       <div class="pasos" id="pasosInicio"></div>
-      <div class="promo anim" style="margin-top:20px">
+      <div class="promo anim" id="promoMes" style="margin-top:20px;scroll-margin-top:96px">
         <div class="ico"><svg aria-hidden="true"><use href="#i-chispa"/></svg></div>
         <div><h3>[MARCADOR: promoción del mes]</h3><p>Por ejemplo, un diagnóstico gratis de tus redes. <span class="marcador">[Escribe aquí la promoción real y su vigencia]</span></p></div>
         <a class="btn btn-verde" data-wa data-msg="Hola MEXVIRA, quiero la promoción del mes." href="#">La quiero</a>
@@ -1651,6 +1681,25 @@ mostrar();
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
   b.onclick = () => { if(v.paused){ v.play(); b.textContent = "Pausar video"; b.setAttribute("aria-pressed","false"); } else { v.pause(); b.textContent = "Reproducir video"; b.setAttribute("aria-pressed","true"); } };
   document.addEventListener("visibilitychange", () => { if(document.hidden) v.pause(); else if(b.getAttribute("aria-pressed") === "false") v.play().catch(() => {}); });
+})();
+/* Avisos flotantes: siguen un poco al cursor y llevan a su sección */
+(() => {
+  const caja = document.querySelector(".hero-img");
+  if(!caja) return;
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(pointer: fine)").matches){
+    const hero = caja.closest(".hero");
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect();
+      caja.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 2);
+      caja.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 2);
+    });
+    hero.addEventListener("pointerleave", () => { caja.style.setProperty("--px", 0); caja.style.setProperty("--py", 0); });
+  }
+  caja.querySelectorAll("[data-ir]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const destino = document.getElementById(a.dataset.ir);
+    if(destino) destino.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  }));
 })();
 /* Texto justificado sin guiones: ajusta un poco el tamaño de letra y el espaciado
    de cada párrafo para que no queden huecos grandes entre palabras. */
