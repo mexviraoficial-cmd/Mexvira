@@ -774,6 +774,17 @@ footer.pie{padding:56px 0 32px}
 .af-notas em.s{font-size:1.5em;color:var(--g700)}
 @media (prefers-reduced-motion: reduce){.cab-marco img{transform:none!important}}
 
+/* Indicador de pestaña activa */
+nav.menu{position:relative}
+.indicador{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--lime);z-index:0;pointer-events:none;
+  box-shadow:0 6px 18px -8px rgba(197,216,109,.7);transition:translate .55s var(--curva),width .55s var(--curva),height .55s var(--curva)}
+nav.menu .indicador{opacity:0;animation:indAparece .7s var(--curva) .75s forwards}
+@keyframes indAparece{to{opacity:1}}
+nav.tabs .indicador{border-radius:14px}
+nav.menu a,nav.tabs a{position:relative;z-index:1;transition:color .35s var(--curva)}
+nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:transparent;color:var(--g900);font-weight:600}
+@media (prefers-reduced-motion: reduce){.indicador{transition:none!important;opacity:1!important}}
+
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
@@ -826,6 +837,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
   <div class="wrap">
     <a href="#inicio" class="logo logo-top" aria-label="MEXVIRA, ir al inicio"><span class="logo-m" aria-hidden="true"><img src="img/logo/icono-verde.svg" alt="" width="18" height="15"></span><img src="img/logo/logo-crema.svg" alt="MEXVIRA" width="163" height="22"></a>
     <nav class="menu" aria-label="Secciones">
+      <span class="indicador" aria-hidden="true"></span>
       <a href="#inicio" style="animation-delay:.3s">Inicio</a>
       <a href="#servicios" style="animation-delay:.38s">Servicios</a>
       <a href="#portafolio" style="animation-delay:.46s">Ejemplos</a>
@@ -1270,6 +1282,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
 </footer>
 
 <nav class="tabs" aria-label="Secciones">
+  <span class="indicador" aria-hidden="true"></span>
   <a href="#inicio"><svg aria-hidden="true"><use href="#i-casa"/></svg>Inicio</a>
   <a href="#servicios"><svg aria-hidden="true"><use href="#i-capas"/></svg>Servicios</a>
   <a href="#portafolio"><svg aria-hidden="true"><use href="#i-galeria"/></svg>Ejemplos</a>
@@ -1667,6 +1680,20 @@ function animar(raiz){
   raiz.querySelectorAll(".anim:not(.visto)").forEach(el => { if(reducir || !io) el.classList.add("visto"); else io.observe(el); });
 }
 
+/* Recuadro verde que se desliza a la pestaña activa */
+function moverIndicador(){
+  document.querySelectorAll("nav.menu, nav.tabs").forEach(nav => {
+    const ind = nav.querySelector(".indicador"), a = nav.querySelector('a[aria-current="page"]');
+    if(!ind || !a || !nav.offsetWidth) return;
+    if(!ind.dataset.listo){ ind.style.transition = "none"; }
+    ind.style.width = a.offsetWidth + "px"; ind.style.height = a.offsetHeight + "px";
+    ind.style.translate = `${a.offsetLeft}px ${a.offsetTop}px`;
+    if(!ind.dataset.listo){ void ind.offsetWidth; ind.style.transition = ""; ind.dataset.listo = "1"; }
+  });
+}
+addEventListener("resize", () => { document.querySelectorAll(".indicador").forEach(i => delete i.dataset.listo); moverIndicador(); });
+if(document.fonts) document.fonts.ready.then(moverIndicador);
+
 /* Pestañas por hash (#servicios?cat=redes) */
 const TABS = ["inicio","servicios","portafolio","nosotros","como-trabajamos","contacto"];
 const TITULOS = {inicio:"", servicios:"Servicios", portafolio:"Ejemplos de páginas", nosotros:"Nosotros", "como-trabajamos":"Cómo trabajamos", contacto:"Contacto"};
@@ -1682,7 +1709,10 @@ function mostrar(){
   }
   document.title = TITULOS[id] ? TITULOS[id] + " | MEXVIRA" : tituloBase;
   const sec = document.getElementById(id);
-  fotos(sec); animar(sec);
+  /* Reinicia las animaciones de entrada cada vez que se abre la pestaña */
+  sec.querySelectorAll(".anim.visto").forEach(el => { el.classList.remove("visto"); el.style.transitionDelay = ""; });
+  void sec.offsetHeight;
+  fotos(sec); animar(sec); moverIndicador();
   if(panel.classList.contains("abierto")) cerrarPanel();
   window.scrollTo(0,0); revisarTop();
 }
