@@ -616,9 +616,12 @@ footer.pie .redes a:hover{background:var(--lime);color:var(--g900);border-color:
   .ventana{transform:rotateX(8deg)!important}.telefono{transform:rotate(4deg)!important}.tarjeta-flota{transform:rotate(-3deg)!important}
 }
 /* Párrafos justificados */
-main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto}
+main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
 .proposito{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+@media(max-width:639px){.mv{padding:26px 22px}.mv p{font-size:1rem}}
+@media(min-width:1000px){.valores{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:800px){.razones{grid-template-columns:repeat(2,1fr);row-gap:36px}.razon:nth-child(odd){padding-left:0;border-left:0}}
 </style>
 </head>
 <body>
@@ -1522,6 +1525,62 @@ addEventListener("hashchange", mostrar);
 enlazarWa();
 pintarCot();
 mostrar();
+/* Texto justificado sin guiones: ajusta un poco el tamaño de letra y el espaciado
+   de cada párrafo para que no queden huecos grandes entre palabras. */
+function huecoMax(p){
+  const fs = parseFloat(getComputedStyle(p).fontSize), w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  let peor = 0, n;
+  while((n = w.nextNode())){
+    const re = / +/g; let m;
+    while((m = re.exec(n.data))){
+      const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+      const rs = r.getClientRects(); if(rs.length === 1) peor = Math.max(peor, rs[0].width / fs);
+    }
+  }
+  return peor;
+}
+const ESCALAS = [1, .97, 1.03, .94, 1.06, .92, .9, .88, .86];
+const LETRAS = [0, -.01, .01, -.02];
+/* Los párrafos de un mismo bloque (por ejemplo, todas las tarjetas de Valores)
+   reciben el mismo ajuste para que se vean parejos. */
+function grupoDe(p){
+  let g = p.parentElement;
+  const papa = g.parentElement;
+  if(papa && [...papa.children].filter(c => c.className === g.className).length > 1) g = papa;
+  return g;
+}
+function ajustarTexto(raiz){
+  const grupos = new Map();
+  (raiz || document).querySelectorAll("main p").forEach(p => {
+    if(!p.offsetParent) return;
+    p.style.fontSize = ""; p.style.letterSpacing = "";
+    if(getComputedStyle(p).textAlign !== "justify") return;
+    const g = grupoDe(p);
+    if(!grupos.has(g)) grupos.set(g, []);
+    grupos.get(g).push({p, base: parseFloat(getComputedStyle(p).fontSize)});
+  });
+  grupos.forEach(ps => {
+    const peor = () => ps.reduce((t, x) => t + Math.max(0, huecoMax(x.p) - .45) ** 2, 0);
+    const poner = (s, l) => ps.forEach(x => { x.p.style.fontSize = s === 1 ? "" : (x.base * s) + "px"; x.p.style.letterSpacing = l ? l + "em" : ""; });
+    let mejor = {h: peor(), s: 1, l: 0};
+    if(mejor.h <= .01) return;
+    buscar: for(const s of ESCALAS){ for(const l of LETRAS){
+      if(s === 1 && l === 0) continue;
+      poner(s, l);
+      const h = peor();
+      if(h < mejor.h - .005) mejor = {h, s, l};
+      if(mejor.h <= .01) break buscar;
+    } }
+    poner(mejor.s, mejor.l);
+  });
+}
+let tAjuste;
+function programarAjuste(){ clearTimeout(tAjuste); tAjuste = setTimeout(() => ajustarTexto(document.querySelector("section.tab.activa")), 120); }
+addEventListener("resize", programarAjuste);
+addEventListener("hashchange", programarAjuste);
+new MutationObserver(programarAjuste).observe(document.querySelector("main"), {childList: true, subtree: true});
+if(document.fonts) document.fonts.ready.then(programarAjuste);
+programarAjuste();
 </script>
 </body>
 </html>
