@@ -704,10 +704,16 @@ footer.pie .redes a:hover{background:var(--lime);color:var(--g900);border-color:
 .contacto{gap:24px}
 @media(min-width:960px){.contacto{grid-template-columns:5fr 7fr;align-items:stretch}}
 .col-izq{align-content:start}
-.mapa{overflow:hidden;display:flex;flex-direction:column}
-.mapa iframe{display:block;width:100%;height:260px;border:0;filter:saturate(.8)}
-.mapa-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;font-size:.92rem}
 
+.atencion{padding:32px;background:var(--g900);border-color:var(--g900);color:var(--paper);display:grid;gap:16px}
+.atencion .etq{justify-self:start;background:transparent;border-color:var(--line-dark);color:var(--lime)}
+.atencion h3{font-size:1.6rem}
+.atencion h3 em.s{color:var(--lime)}
+.atencion > p{color:rgba(250,248,242,.72)}
+.mini-pasos{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-dark)}
+.mini-pasos li{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--line-dark)}
+.mini-pasos li:last-child{border-bottom:0;padding-bottom:0}
+.mini-pasos b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3rem;color:var(--lime);line-height:1.2}
 /* Pie más compacto */
 footer.pie{padding:56px 0 32px}
 .marca-gigante{font-size:clamp(3rem,13vw,10rem);margin-top:32px}
@@ -1160,10 +1166,15 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
             </dl>
           </div>
         </div>
-        <div class="tarjeta mapa anim">
-          <iframe title="Mapa de Mérida, Yucatán" src="https://www.google.com/maps?q=M%C3%A9rida%2C%20Yucat%C3%A1n&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="mapa-pie"><span>Mérida, Yucatán <span class="marcador">[PENDIENTE: dirección si atiendes en oficina]</span></span>
-            <a class="btn btn-borde btn-chico" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A9rida%2C%20Yucat%C3%A1n" target="_blank" rel="noopener">Cómo llegar <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+        <div class="tarjeta atencion anim">
+          <span class="etq">Así te atendemos</span>
+          <h3>Sin oficina, <em class="s">cerca de ti</em>.</h3>
+          <p>Trabajamos en línea y por WhatsApp con negocios de Mérida, Yucatán.</p>
+          <ol class="mini-pasos">
+            <li><b>01</b><span>Nos escribes por WhatsApp o con el formulario.</span></li>
+            <li><b>02</b><span>Platicamos de tu negocio, tus objetivos y tu presupuesto.</span></li>
+            <li><b>03</b><span>Te proponemos un plan con objetivos y tiempos claros.</span></li>
+          </ol>
         </div>
       </div>
 
