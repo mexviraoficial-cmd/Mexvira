@@ -734,7 +734,7 @@ footer.pie .logo img{width:240px;height:auto}
 footer.pie{padding:56px 0 32px}
 .marca-gigante{font-size:clamp(3rem,13vw,10rem);margin-top:32px}
 .pie-base{margin-top:32px}
-@media(max-width:959px){footer.pie{padding:48px 0 24px}.pie-grid{gap:32px}}
+@media(max-width:959px){footer.pie{padding:48px 0 100px;margin-bottom:-76px}.pie-grid{gap:32px}}
 
 /* Avisos flotantes de la portada: se mueven y se pueden tocar */
 .hero-img{container-type:inline-size}
@@ -1072,6 +1072,112 @@ nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:trans
   .car-card{opacity:1;clip-path:none;transition:none}
 }
 
+/* ===== Plataformas con fondo que cambia ===== */
+.plataformas{position:relative;isolation:isolate;overflow:hidden;background:var(--g900);color:var(--paper);padding:96px 0}
+.pl-fondos{position:absolute;inset:0;z-index:-1}
+.pl-fondos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.2s var(--curva)}
+.pl-fondos img.on{opacity:1;animation:plZoom 14s linear forwards}
+.pl-fondos::after{content:"";position:absolute;inset:0;background:rgba(20,41,31,.8)}
+@keyframes plZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.plataformas>.wrap>p{color:rgba(250,248,242,.8)}
+.plataformas>.wrap>p b{color:var(--lime)}
+.pl-tabs{background:rgba(250,248,242,.08);border-color:rgba(250,248,242,.16);backdrop-filter:blur(10px)}
+.pl-tab{color:rgba(250,248,242,.78)}
+.pl-tab .pl-ico{background:rgba(250,248,242,.12);color:var(--paper)}
+.pl-tab[aria-selected="true"]{color:var(--g900)}
+.pl-tab[aria-selected="true"] .pl-ico{background:var(--g900);color:var(--lime)}
+.pl-ind{background:var(--lime)}
+.pl-panel{color:var(--ink)}
+.pl-demo{padding:0;min-height:320px}
+.pl-demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:plZoom 10s linear both}
+.pl-demo .pl-etq{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--g900);background:var(--paper)}
+.pl-demo .pl-etq svg{width:14px;height:14px}
+@media(max-width:700px){.plataformas{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){.pl-fondos img.on,.pl-demo img{animation:none;transform:none}}
+
+/* ===== Menú desplegable de servicios ===== */
+nav.menu .chev{width:14px;height:14px;margin-left:4px;vertical-align:-2px;transition:transform .3s var(--curva)}
+#linkServ[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.mega{position:fixed;left:50%;top:76px;z-index:60;width:min(1120px,calc(100vw - 48px));display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:20px;border-radius:24px;background:var(--paper);color:var(--ink);
+  box-shadow:0 30px 80px -30px rgba(20,41,31,.55);opacity:0;visibility:hidden;transform:translate(-50%,-10px);transition:opacity .3s var(--curva),transform .4s var(--curva),visibility 0s .3s}
+.mega.abierto{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s var(--curva),transform .4s var(--curva)}
+.mega-lista{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mega-lista a{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:16px;color:inherit;text-decoration:none;transition:background .25s}
+.mega-lista a:hover,.mega-lista a:focus-visible{background:var(--stone)}
+.mega-lista i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--g900);color:var(--lime);transition:transform .35s var(--curva)}
+.mega-lista a:hover i{transform:rotate(-8deg) scale(1.06)}
+.mega-lista i svg{width:20px;height:20px}
+.mega-lista b{display:block;font-family:var(--display);font-size:1rem}
+.mega-lista small{display:block;font-size:.82rem;color:var(--muted);line-height:1.35}
+.mega-dest{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;min-height:280px;color:var(--paper);text-decoration:none}
+.mega-dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--curva)}
+.mega-dest:hover img{transform:scale(1.06)}
+.mega-dest>span{position:relative;margin:12px;padding:16px;border-radius:14px;background:rgba(20,41,31,.9);display:grid;gap:2px}
+.mega-dest small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.mega-dest b{font-family:var(--display);font-size:1.25rem}
+.mega-dest em{font-style:normal;font-size:.85rem;color:rgba(250,248,242,.75)}
+@media(max-width:999px){.mega{display:none}}
+
+/* ===== Lista de servicios y página de cada servicio ===== */
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.serv-grid .car-card,.sd-carr .car-card{width:auto;opacity:1;clip-path:none}
+.serv-grid .car-card{aspect-ratio:3/4}
+.sd-carr .car-card{width:clamp(240px,22vw,300px)}
+.sd-hero{position:relative;isolation:isolate;overflow:hidden;color:var(--paper);padding:120px 0 80px}
+.sd-hero .bm-fondo::after{background:rgba(20,41,31,.82)}
+.sd-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.sd-grid{grid-template-columns:7fr 5fr;gap:64px}}
+.migas-sd{display:flex;gap:10px;align-items:center;font-size:.88rem;color:rgba(250,248,242,.7);margin-bottom:20px}
+.migas-sd a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.sd-txt h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.92;letter-spacing:-.035em;margin:20px 0;color:var(--paper)}
+.sd-hero .sd-txt p{font-size:1.15rem;color:rgba(250,248,242,.8);max-width:46ch;text-align:left}
+.sd-txt .botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sd-media{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;rotate:2deg;border:2px solid var(--lime);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.sd-media img,.sd-media video{width:100%;height:100%;object-fit:cover;display:block}
+.sd-chip{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;background:var(--lime);color:var(--g900);font-weight:700;font-size:.85rem;border-radius:999px;padding:8px 14px}
+.sd-chip svg{width:16px;height:16px}
+.sd-items{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sd-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:transform .5s var(--curva),box-shadow .5s var(--curva)}
+.sd-item:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(20,41,31,.4)}
+.sd-n{font-family:var(--serif,inherit);font-style:italic;font-size:1.6rem;color:var(--sage)}
+.sd-item h3{font-family:var(--display);font-size:1.3rem;margin:10px 0 8px}
+.sd-item p{color:var(--muted);text-align:left;margin:0 0 14px}
+.sd-item ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.sd-item li{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.sd-item li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(197,216,109,.3)}
+.sd-trabajo{display:grid;gap:28px;align-items:center;background:rgba(250,248,242,.05);border:1px solid rgba(250,248,242,.12);border-radius:28px;padding:20px}
+@media(min-width:900px){.sd-trabajo{grid-template-columns:7fr 5fr;padding:28px;gap:40px}}
+.sd-t-img{display:block;border-radius:18px;overflow:hidden}
+.sd-t-img img{width:100%;display:block;transition:transform 1s var(--curva)}
+.sd-t-img:hover img{transform:scale(1.04)}
+.sd-t-logo{width:150px;height:auto;margin-bottom:12px;background:var(--paper);border-radius:14px;padding:8px}
+.sd-t-txt .etq{display:inline-block;background:var(--lime);color:var(--g900);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.sd-t-txt h3{font-family:var(--display);font-size:2rem;margin:12px 0 4px;color:var(--paper)}
+.sd-trabajos .sd-t-txt p{color:rgba(250,248,242,.78);text-align:left}
+.sd-trabajos .sd-t-txt .sd-t-giro{color:var(--lime);font-weight:600;margin-bottom:8px}
+.sd-t-txt .btn{margin-top:12px}
+.sd-t-txt .btn svg{width:16px;height:16px}
+.sd-pend{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sd-pend-card{min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;border:1.5px dashed rgba(250,248,242,.3);border-radius:24px}
+.sd-otros{padding:80px 0}
+.sd-carr{padding-top:0}
+@media(max-width:700px){.sd-hero{padding:96px 0 56px}.sd-media{width:78%}}
+
+/* ===== Pie de página ===== */
+.pie-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:28px;margin-bottom:40px;border-bottom:1px solid var(--line-dark)}
+footer.pie .pie-top .logo{margin:0}
+.migas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem}
+.migas a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.migas .sep{color:var(--sage)}
+.migas>span:last-child{color:var(--lime)}
+.pie-grid{grid-template-columns:repeat(2,1fr)}
+.pie-marca{grid-column:1/-1}
+@media(min-width:900px){.pie-grid{grid-template-columns:1.6fr repeat(5,1fr);gap:32px}.pie-marca{grid-column:auto}}
+.pie-marca p{max-width:36ch;margin:0 0 20px;color:rgba(250,248,242,.75)}
+footer.pie ul a{color:rgba(250,248,242,.8);text-decoration:underline;text-decoration-color:rgba(250,248,242,.25);text-underline-offset:4px}
+.pie-datos li{display:block;color:rgba(250,248,242,.8);font-size:.92rem;line-height:1.45}
+.pie-datos small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
@@ -1126,12 +1232,16 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <nav class="menu" aria-label="Secciones">
       <span class="indicador" aria-hidden="true"></span>
       <a href="#inicio" style="animation-delay:.3s">Inicio</a>
-      <a href="#servicios" style="animation-delay:.38s">Servicios</a>
+      <a href="#servicios" style="animation-delay:.38s" id="linkServ" aria-haspopup="true" aria-expanded="false" aria-controls="mega">Servicios<svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="#portafolio" style="animation-delay:.46s">Ejemplos</a>
       <a href="#nosotros" style="animation-delay:.54s">Nosotros</a>
       <a href="#como-trabajamos" style="animation-delay:.62s">Proceso</a>
       <a href="#contacto" style="animation-delay:.7s">Contacto</a>
     </nav>
+    <div class="mega" id="mega" aria-label="Servicios">
+      <div class="mega-lista" id="megaLista"></div>
+      <a class="mega-dest" href="#servicios"><img src="img/marketing/estrategia.webp" alt="" width="900" height="900" loading="lazy"><span><small>Servicios</small><b>Ver todos los servicios</b><em>Y arma tu cotización con los paquetes</em></span></a>
+    </div>
     <div class="acciones">
       <button class="btn btn-fantasma cot-btn" id="abrirCotizacion" aria-label="Ver mi cotización"><svg aria-hidden="true"><use href="#i-bolsa"/></svg><span class="cuenta" id="cuenta" hidden>0</span></button>
       <a class="btn btn-chico wa-top" data-wa href="#" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Hablemos</span></a>
@@ -1175,7 +1285,8 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-formas="likes" class="plataformas anim" id="plataformas">
+  <div class="plataformas anim" id="plataformas">
+    <div class="pl-fondos" aria-hidden="true"></div>
     <div class="wrap">
       <p>Trabajamos en las plataformas donde están tus clientes. <b>Toca una para ver lo que hacemos ahí.</b></p>
       <div class="pl-tabs" role="tablist" aria-label="Plataformas">
@@ -1204,7 +1315,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <div class="wrap"><div class="car-prog" aria-hidden="true"><i id="carProg"></i></div></div>
   </div>
 
-  <div data-formas="calendario" class="seccion">
+  <div class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Organización</span>
@@ -1274,7 +1385,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-formas="web" class="seccion">
+  <div class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Páginas web</span>
@@ -1286,7 +1397,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-formas="pasos" class="seccion suave">
+  <div class="seccion suave">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Proceso</span>
@@ -1312,7 +1423,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <div class="cinta cinta-logos"><div class="cinta-pista cinta-logos-pista" data-vel="35"></div></div>
   </div>
 
-  <div data-formas="foto" class="seccion">
+  <div class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Galería</span>
@@ -1339,19 +1450,35 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
 
 <!-- =================== SERVICIOS =================== -->
 <section class="tab" id="servicios" aria-label="Servicios">
+  <div id="servGeneral">
   <div class="banda cabecera">
     <div class="wrap cab-grid"><div>
       <span class="pill anim"><i></i>Servicios</span>
-      <h1 class="anim">Arma tu <em class="s">cotización</em>.</h1>
-      <p class="anim">Elige el servicio y el paquete, agrégalo y mándanos tu lista por WhatsApp. Te respondemos con el precio exacto.</p></div>
+      <h1 class="anim">Nuestros <em class="s">servicios</em>.</h1>
+      <p class="anim">Conoce cada servicio a detalle, mira lo que incluye y los trabajos que hemos hecho, y arma tu cotización.</p></div>
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/redes.webp" alt="Publicación de Instagram con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:18.33%;--y:26.00%;--w:25.06cqw;--h:9.94cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true"><use href="#i-gente"/></svg></i><span><b>Nuevo seguidor</b><small>hace 2 min</small></span></a><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:79.00%;--y:50.33%;--w:32.61cqw;--h:10.17cqw;--r:2.5deg;--d:0.7s;--dur:6.7s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-chat"/></svg></i><span><b>Mensaje nuevo</b><small>"¿Tienen servicio a domicilio?"</small></span></a><a class="aviso-flota af-cab" href="#promoMes" data-ir="promoMes" style="--x:23.33%;--y:83.11%;--w:30.61cqw;--h:9.50cqw;--r:-1.5deg;--d:1.4s;--dur:7.4s"><i class="af-ico af-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></i><span><b>A tus clientes les gustó</b><small>tu publicación</small></span></a></div></div></div>
     </div>
   </div>
   <div class="banda-cinta mini">
     <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="42" data-items="Redes sociales|TikTok y Reels|Contenido|Páginas web|Publicidad|Marca|Capacitación"></div></div>
   </div>
-  <div data-formas="servicios" class="seccion apretada">
+  <div class="seccion apretada" id="servLista">
     <div class="wrap">
+      <div class="encabezado anim">
+        <span class="eyebrow">Todos los servicios</span>
+        <h2>Elige un servicio para <em class="s">conocerlo a detalle</em>.</h2>
+        <p>Cada uno tiene su página con lo que incluye, sus paquetes y trabajos con empresas.</p>
+      </div>
+      <div class="serv-grid" id="servGrid"></div>
+    </div>
+  </div>
+  </div>
+
+  <div id="servDetalle" hidden></div>
+
+  <div class="seccion suave" id="servPaquetes" style="scroll-margin-top:72px">
+    <div class="wrap">
+      <div class="encabezado anim"><span class="eyebrow">Paquetes</span><h2 id="paqTit">Arma tu <em class="s">cotización</em>.</h2><p>Elige el paquete, agrégalo y mándanos tu lista por WhatsApp. Te respondemos con el precio exacto.</p></div>
       <div class="barra-filtros anim">
         <label class="buscador"><svg aria-hidden="true"><use href="#i-buscar"/></svg><span class="sr">Buscar servicio</span><input type="search" id="buscar" placeholder="Buscar: TikTok, logo, página web..." autocomplete="off"></label>
         <label><span class="sr">Ordenar</span>
@@ -1367,6 +1494,8 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="centro-btn"><button class="btn btn-borde" id="verMas" hidden>Ver más</button></div>
     </div>
   </div>
+
+  <div id="servOtros" hidden></div>
 
   <div class="banda-media solo-frase">
     <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/tienda.jpg" data-src="img/video/tienda.mp4" data-src-cel="img/video/tienda-cel.mp4"></video></div>
@@ -1401,7 +1530,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
   <div class="banda-cinta mini">
     <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="42" data-items="Tiendas|Restaurantes|Consultorios|Boutiques|Abarrotes|Servicios|Catálogos"></div></div>
   </div>
-  <div data-formas="web" class="seccion apretada">
+  <div class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Portafolio</span>
@@ -1416,7 +1545,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <div class="wrap"><span class="eyebrow frase-eb">Páginas web</span><h2 class="frase" data-claves="rápidas,|claras|vender.">Páginas rápidas, claras y listas para vender.</h2></div>
   </div>
 
-  <div data-formas="foto" class="seccion">
+  <div class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Diseños de muestra</span>
@@ -1452,7 +1581,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/capacitacion.webp" alt="Presentación de capacitación sobre cómo publicar en redes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=asesoria" style="--x:21.11%;--y:82.89%;--w:28.39cqw;--h:10.39cqw;--r:-3deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aprendes a hacerlo</b><small>sin depender de nadie</small></span></a><a class="aviso-flota af-cab af-notas" data-wa data-msg="Hola MEXVIRA, me interesa la capacitación para manejar mis redes." href="#" style="--x:75.6%;--y:72%;--w:35cqw;--h:26cqw;--r:3deg;--d:.8s;--dur:7s"><span><b>Mis notas</b><i class="lineas" aria-hidden="true"><s></s><s></s><s></s><s></s></i><em class="s">¡Yo puedo!</em></span></a></div></div></div>
     </div>
   </div>
-  <div data-formas="ensenar" class="seccion apretada">
+  <div class="seccion apretada">
     <div class="wrap g12 alinear-centro">
       <div class="col-7">
         <span class="eyebrow anim">Propósito</span>
@@ -1471,7 +1600,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <div class="wrap"><span class="eyebrow frase-eb">Nuestra forma de trabajar</span><h2 class="frase" data-claves="contigo,">Trabajamos contigo, no solo para ti.</h2></div>
   </div>
 
-  <div data-formas="corazon" class="seccion suave">
+  <div class="seccion suave">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Por qué elegirnos</span><h2>Trabajamos <em class="s">contigo</em>, no solo para ti.</h2></div>
       <div class="bento-nos">
@@ -1484,13 +1613,13 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       </div>
     </div>
   </div>
-  <div data-formas="pasos" class="seccion">
+  <div class="seccion">
     <div class="wrap g12">
       <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Valores</span><h2>Lo que nos guía.</h2><p>Ocho principios que aplicamos en cada proyecto, de la primera plática a la entrega.</p></div></div>
       <div class="col-8"><ol class="valores" id="valores"></ol></div>
     </div>
   </div>
-  <div data-formas="likes" class="seccion suave">
+  <div class="seccion suave">
     <div class="wrap g12 alinear-centro">
       <div class="col-4"><div class="encabezado pila anim"><span class="eyebrow">Reseñas</span><h2>Lo que dicen nuestros clientes</h2></div></div>
       <div class="col-8"><div class="grid g2" id="resenas"></div></div>
@@ -1532,7 +1661,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/estrategia.webp" alt="Tablero con el plan de contenido del mes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero un plan de contenido para mi negocio." href="#" style="--x:27.78%;--y:79.11%;--w:34.83cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18l5-6 4 3 7-8M4 21h16"/></svg></i><span><b>Objetivo del mes</b><small>Más mensajes por WhatsApp</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:71.11%;--y:77.78%;--w:34.83cqw;--h:9.72cqw;--r:2.5deg;--d:0.8s;--dur:6.8s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span><b>Publicaciones</b><small>Lunes, miércoles y viernes</small></span></a></div></div></div>
     </div>
   </div>
-  <div data-formas="pasos" class="seccion apretada">
+  <div class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Paso a paso</span><h2>De la idea al plan, <em class="s">sin complicaciones</em>.</h2><p>Tú eliges lo que necesitas, platicamos por WhatsApp y arrancamos con objetivos y tiempos claros.</p></div>
       <div class="pasos" id="pasos"></div>
@@ -1543,7 +1672,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <div class="wrap"><span class="eyebrow frase-eb">Paso a paso</span><h2 class="frase" data-claves="idea|plan,">De la idea al plan, sin complicaciones.</h2></div>
   </div>
 
-  <div data-formas="preguntas" class="seccion suave">
+  <div class="seccion suave">
     <div class="wrap g12">
       <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas.</h2><p>¿No encuentras tu pregunta? Escríbenos y te respondemos por WhatsApp.</p>
         <a class="btn btn-verde" data-wa data-msg="Hola MEXVIRA, tengo una pregunta." href="#" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por WhatsApp</a></div></div>
@@ -1586,7 +1715,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
   <div class="banda-cinta mini">
     <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="45" data-items="Escríbenos|Cotiza|Platiquemos|Tu negocio|Mérida, Yucatán"></div></div>
   </div>
-  <div data-formas="chat" class="seccion apretada">
+  <div class="seccion apretada">
     <div class="wrap contacto">
       <div class="grid col-izq" style="gap:20px">
         <div class="tarjeta anim">
@@ -1634,16 +1763,25 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
 
 <footer class="pie">
   <div class="wrap">
+    <div class="pie-top">
+      <a href="#inicio" class="logo" aria-label="MEXVIRA, ir al inicio"><img src="img/logo/logo-agencia-crema.svg" alt="MEXVIRA, agencia de marketing" width="240" height="49" loading="lazy"></a>
+      <nav class="migas" id="migas" aria-label="Estás en"></nav>
+    </div>
     <div class="pie-grid">
-      <div>
-        <a href="#inicio" class="logo" aria-label="MEXVIRA, ir al inicio"><img src="img/logo/logo-agencia-crema.svg" alt="MEXVIRA, agencia de marketing" width="240" height="49" loading="lazy"></a>
-        <p style="max-width:34ch">Impulsamos el crecimiento de los negocios en Mérida, Yucatán.</p>
+      <div class="pie-marca">
+        <p>Impulsamos el crecimiento de los negocios en Mérida, Yucatán, con estrategia, redes, contenido y páginas web. Y te enseñamos a hacerlo.</p>
+        <a class="btn" data-wa data-msg="Hola MEXVIRA, quiero información para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
       </div>
-      <div><h4>Secciones</h4><ul>
-        <li><a href="#servicios">Servicios</a></li><li><a href="#portafolio">Ejemplos</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#como-trabajamos">Proceso</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
-      <div><h4>Servicios</h4><ul>
-        <li><a href="#servicios?cat=redes">Redes sociales</a></li><li><a href="#servicios?cat=tiktok">TikTok</a></li><li><a href="#servicios?cat=web">Páginas web</a></li><li><a href="#servicios?cat=asesoria">Capacitación</a></li></ul></div>
-      <div><h4>Síguenos</h4>
+      <div><h4>MEXVIRA</h4><ul>
+        <li><a href="#nosotros">Nosotros</a></li><li><a href="#como-trabajamos">Cómo trabajamos</a></li><li><a href="#portafolio">Ejemplos y trabajos</a></li><li><a href="#como-trabajamos">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h4>Servicios</h4><ul id="pieServ"></ul></div>
+      <div><h4>Plataformas</h4><ul>
+        <li><a href="#servicios?cat=redes">Facebook</a></li><li><a href="#servicios?cat=redes">Instagram</a></li><li><a href="#servicios?cat=tiktok">TikTok</a></li><li><a href="#servicios?cat=web">Google</a></li><li><a href="#servicios?cat=web">WhatsApp Business</a></li></ul></div>
+      <div><h4>Atención</h4><ul class="pie-datos">
+        <li><small>WhatsApp</small><a data-wa href="#" id="pieTel">[WHATSAPP]</a></li>
+        <li><small>Zona</small>Mérida, Yucatán. Atendemos por WhatsApp y en línea.</li>
+        <li><small>Horario</small>Lunes a viernes [9:00 a 18:00]<br>Sábado [10:00 a 14:00]<br>Domingo [cerrado]</li></ul></div>
+      <div><h4>Conectar</h4>
         <div class="redes">
           <a href="[FACEBOOK]" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
           <a href="[INSTAGRAM]" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
@@ -1651,7 +1789,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
         </div>
       </div>
     </div>
-    <div class="pie-base"><span>© <span id="anio"></span> MEXVIRA. Todos los derechos reservados.</span><span>Mérida, Yucatán, México</span></div>
+    <div class="pie-base"><span>© <span id="anio"></span> MEXVIRA. Todos los derechos reservados.</span><span><span class="marcador">[PENDIENTE: aviso de privacidad]</span></span><span>Mérida, Yucatán, México</span></div>
   </div>
 </footer>
 
@@ -1805,32 +1943,47 @@ const EJEMPLOS = [
 /* Plataformas: lo que hacemos en cada una y trabajos reales.
    Para agregar un trabajo: {marca:"Nombre", tipo:"Marca" o "Creador", desc:"Qué hicimos", foto:"img/plataformas/archivo.webp", url:"enlace"} */
 const PLATAFORMAS = [
-  {id:"facebook", nombre:"Facebook", ico:"i-fb", cat:"redes", demo:"fb",
+  {id:"facebook", nombre:"Facebook", ico:"i-fb", cat:"redes", demo:"fb", fondo:"img/video/equipo.jpg", foto:"img/marketing/ads.webp",
    titulo:"Tu página de Facebook activa y respondiendo",
    desc:"Planeamos, diseñamos y publicamos en tu página, atendemos los mensajes y hacemos anuncios para clientes de tu zona.",
    hace:["Calendario de publicaciones","Diseño de posts e historias","Anuncios por zona e intereses"],
    msg:"Hola MEXVIRA, quiero ayuda con el Facebook de mi negocio.", trabajos:[]},
-  {id:"instagram", nombre:"Instagram", ico:"i-ig", cat:"redes", demo:"ig",
+  {id:"instagram", nombre:"Instagram", ico:"i-ig", cat:"redes", demo:"ig", fondo:"img/video/diseno.jpg", foto:"img/marketing/redes.webp",
    titulo:"Un perfil de Instagram que da ganas de seguir",
    desc:"Cuidamos que tu perfil se vea ordenado y con tu estilo: publicaciones, historias y reels pensados para tu cliente.",
    hace:["Diseño de feed e historias","Reels con tu producto","Reporte mensual"],
    msg:"Hola MEXVIRA, quiero ayuda con el Instagram de mi negocio.", trabajos:[]},
-  {id:"tiktok", nombre:"TikTok", ico:"i-tt", cat:"tiktok", demo:"tt",
+  {id:"tiktok", nombre:"TikTok", ico:"i-tt", cat:"tiktok", demo:"tt", fondo:"img/video/tienda.jpg", foto:"img/marketing/reels.webp",
    titulo:"Videos cortos que la gente sí ve",
    desc:"Te ayudamos con ideas, guiones, grabación y edición de videos para TikTok y Reels, con marcas y creadores.",
    hace:["Ideas y guiones","Edición con tendencias","Publicación y seguimiento"],
    msg:"Hola MEXVIRA, quiero hacer videos de TikTok para mi negocio.", trabajos:[]},
-  {id:"google", nombre:"Google", ico:"i-google", cat:"web", demo:"go",
+  {id:"google", nombre:"Google", ico:"i-google", cat:"web", demo:"go", fondo:"img/video/laptop.jpg", foto:"img/marketing/web.webp",
    titulo:"Que te encuentren cuando te buscan",
    desc:"Damos de alta u optimizamos el perfil de Google de tu negocio para que aparezcas en búsquedas y en Google Maps.",
    hace:["Alta u optimización de la ficha","Fotos y horarios","Categorías correctas"],
    msg:"Hola MEXVIRA, quiero aparecer en Google con mi negocio.", trabajos:[]},
-  {id:"whatsapp", nombre:"WhatsApp Business", ico:"i-wa", cat:"web", demo:"wa",
+  {id:"whatsapp", nombre:"WhatsApp Business", ico:"i-wa", cat:"web", demo:"wa", fondo:"img/fotos/fondo-portada-chico.webp", foto:"img/marketing/whatsapp.webp",
    titulo:"Pedidos que llegan directo a tu WhatsApp",
    desc:"Configuramos tu WhatsApp Business y hacemos páginas con catálogo para que tus clientes te manden su pedido listo.",
    hace:["Catálogo con pedidos por WhatsApp","Respuestas rápidas","Botón de WhatsApp en tu página"],
    msg:"Hola MEXVIRA, quiero recibir pedidos por WhatsApp.",
    trabajos:[{marca:"Esta Perrón", tipo:"Marca", desc:"Tienda de alimento para mascotas: catálogo en línea con pedidos por WhatsApp.", foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}]}
+];
+/* Servicios por categoría: tarjeta, página propia y menú */
+const SERV_CATS = [
+  {cat:"redes", t:"Redes sociales", d:"Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.", img:"img/marketing/redes.webp", fondo:"diseno"},
+  {cat:"tiktok", t:"TikTok y Reels", d:"Ideas, guiones, grabación y edición de video corto.", vid:"equipo", img:"img/marketing/reels.webp", fondo:"equipo"},
+  {cat:"contenido", t:"Contenido", d:"Foto, video y diseño gráfico con la imagen de tu marca.", img:"img/marketing/foto.webp", fondo:"tienda"},
+  {cat:"web", t:"Páginas web", d:"Rápidas, claras y listas para recibir pedidos por WhatsApp.", vid:"laptop", img:"img/marketing/web.webp", fondo:"laptop"},
+  {cat:"publicidad", t:"Publicidad", d:"Anuncios en Meta y TikTok para llegar a clientes de tu zona.", img:"img/marketing/ads.webp", fondo:"equipo"},
+  {cat:"marca", t:"Marca e identidad", d:"Logo, colores y tipografías para que tu negocio se reconozca a primera vista.", vid:"diseno", img:"img/marketing/diseno.webp", fondo:"diseno"},
+  {cat:"asesoria", t:"Asesoría y capacitación", d:"Un plan claro y las herramientas para que manejes tu presencia digital.", img:"img/marketing/capacitacion.webp", fondo:"tienda"}
+];
+/* Trabajos reales con empresas. cats = servicios en los que aparece.
+   Para agregar: {cats:["redes"], marca:"Nombre", giro:"Giro", que:"Qué hicimos", foto:"img/portafolio/archivo.webp", logo:"img/clientes/archivo.webp", url:"enlace"} */
+const TRABAJOS = [
+  {cats:["web"], marca:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida", que:"Página web con catálogo de más de 120 productos, buscador, carrito y pedidos por WhatsApp.", foto:"img/portafolio/estaperron.webp", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
 ];
 const VALORES = [
   ["Compromiso","Cumplimos los acuerdos, objetivos y tiempos establecidos con cada cliente."],
@@ -1882,7 +2035,8 @@ function enlazarWa(raiz=document){
     a.target = "_blank"; a.rel = "noopener";
   });
 }
-if(NEGOCIO.whatsapp) $("#telTexto").textContent = "+" + NEGOCIO.whatsapp;
+if(NEGOCIO.whatsapp){ $("#telTexto").textContent = "+" + NEGOCIO.whatsapp; $("#pieTel").textContent = "+" + NEGOCIO.whatsapp; }
+$("#pieServ").innerHTML = SERV_CATS.map(c => `<li><a href="#servicios?cat=${c.cat}">${esc(c.t)}</a></li>`).join("");
 
 $("#anio").textContent = new Date().getFullYear();
 
@@ -2136,15 +2290,7 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   addEventListener("scroll", pintar, {passive:true}); addEventListener("resize", pintar); addEventListener("hashchange", () => setTimeout(pintar, 80)); pintar();
 
   /* Carrusel de servicios */
-  const CARRUSEL = [
-    {cat:"redes", t:"Redes sociales", d:"Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.", img:"img/marketing/redes.webp"},
-    {cat:"tiktok", t:"TikTok y Reels", d:"Ideas, guiones, grabación y edición de video corto.", vid:"equipo"},
-    {cat:"contenido", t:"Contenido", d:"Foto, video y diseño gráfico con la imagen de tu marca.", img:"img/marketing/foto.webp"},
-    {cat:"web", t:"Páginas web", d:"Rápidas, claras y listas para recibir pedidos por WhatsApp.", vid:"laptop"},
-    {cat:"publicidad", t:"Publicidad", d:"Anuncios en Meta y TikTok para llegar a clientes de tu zona.", img:"img/marketing/ads.webp"},
-    {cat:"marca", t:"Marca e identidad", d:"Logo, colores y tipografías para que tu negocio se reconozca a primera vista.", vid:"diseno"},
-    {cat:"asesoria", t:"Asesoría y capacitación", d:"Un plan claro y las herramientas para que manejes tu presencia digital.", img:"img/marketing/capacitacion.webp"}
-  ];
+  const CARRUSEL = SERV_CATS;
   const car = document.getElementById("carrusel");
   if(car){
     car.innerHTML = CARRUSEL.map((c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}" style="transition-delay:${i*.08}s">
@@ -2198,68 +2344,23 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   document.querySelectorAll(".cinta-pista").forEach(p => p.style.setProperty("--t", (p.dataset.vel || 40) + "s"));
 
   /* Videos de fondo y de tarjetas: solo se reproducen cuando se ven y su pestaña está abierta */
-  const vids = [...document.querySelectorAll("section.tab video[data-src]")];
   const activa = v => { const t = v.closest("section.tab"); return t && t.classList.contains("activa"); };
+  const vids = new Set();
+  let ov = null;
   if(!reducir && !ahorro && "IntersectionObserver" in window){
-    const ov = new IntersectionObserver(es => es.forEach(e => {
+    ov = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
       if(e.isIntersecting && activa(v)){
         if(!v.src) v.src = (cel && v.dataset.srcCel) || v.dataset.src;
         v.play().catch(() => {});
       } else v.pause();
     }), {threshold:.2});
-    vids.forEach(v => ov.observe(v));
-    addEventListener("hashchange", () => setTimeout(() => vids.forEach(v => { if(!activa(v)) v.pause(); else { ov.unobserve(v); ov.observe(v); } }), 60));
+    addEventListener("hashchange", () => setTimeout(() => vids.forEach(v => { if(!v.isConnected){ ov.unobserve(v); vids.delete(v); return; } if(!activa(v)) v.pause(); else { ov.unobserve(v); ov.observe(v); } }), 60));
   }
+  window.mxVideos = raices => raices.forEach(r => r.querySelectorAll("video[data-src]").forEach(v => { if(ov && !vids.has(v)){ vids.add(v); ov.observe(v); } }));
+  window.mxVideos([document]);
 })();
 
-/* Formas decorativas por sección */
-(function(){
-  const F = {
-    circulo:'<circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="11"/>',
-    punto:'<circle cx="50" cy="50" r="48" fill="currentColor"/>',
-    estrella:'<path fill="currentColor" d="M50 0C55 35 65 45 100 50 65 55 55 65 50 100 45 65 35 55 0 50 35 45 45 35 50 0z"/>',
-    onda:'<path d="M4 50q12.5-26 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>',
-    arco:'<path d="M10 82a40 40 0 0 1 80 0" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
-    mas:'<path d="M50 12v76M12 50h76" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
-    corazon:'<path fill="currentColor" d="M50 88S10 63 3 38C-2 19 11 6 26 6c10 0 18 6 24 15 6-9 14-15 24-15 15 0 28 13 23 32-7 25-47 50-47 50z"/>',
-    burbuja:'<path fill="currentColor" d="M16 10h68a12 12 0 0 1 12 12v42a12 12 0 0 1-12 12H46L24 94V76h-8A12 12 0 0 1 4 64V22a12 12 0 0 1 12-12z"/><g fill="#FAF8F2"><circle cx="30" cy="43" r="6"/><circle cx="50" cy="43" r="6"/><circle cx="70" cy="43" r="6"/></g>',
-    play:'<circle cx="50" cy="50" r="48" fill="currentColor"/><path fill="#FAF8F2" d="M40 30l32 20-32 20z"/>',
-    check:'<rect x="6" y="6" width="88" height="88" rx="22" fill="currentColor"/><path d="M28 52l15 15 30-32" fill="none" stroke="#FAF8F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
-    cursor:'<path fill="currentColor" stroke="#FAF8F2" stroke-width="5" stroke-linejoin="round" d="M18 6l64 40-28 6 16 32-13 6-16-32-23 20z"/>',
-    ventana:'<rect x="5" y="12" width="90" height="76" rx="12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M5 34h90" stroke="currentColor" stroke-width="8"/><g fill="currentColor"><circle cx="19" cy="23" r="4"/><circle cx="31" cy="23" r="4"/><circle cx="43" cy="23" r="4"/></g>',
-    flecha:'<path d="M8 70C20 30 60 18 84 40" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M66 22l20 18-24 12" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
-    camara:'<rect x="6" y="24" width="88" height="64" rx="14" fill="currentColor"/><path fill="currentColor" d="M34 24l8-12h16l8 12z"/><circle cx="50" cy="56" r="18" fill="none" stroke="#FAF8F2" stroke-width="8"/>',
-    puntos:'<g fill="currentColor">' + [15,50,85].map(y => [15,50,85].map(x => `<circle cx="${x}" cy="${y}" r="8"/>`).join("")).join("") + '</g>',
-    pildora:'<rect x="4" y="30" width="92" height="40" rx="20" fill="currentColor"/>'
-  };
-  const L = "var(--lime)", V = "var(--g700)", N = "var(--g900)", S = "var(--sage)", R = "#F4B6C2", B = "#FAF8F2";
-  /* [forma, x%, y%, tamaño px, color, giro] */
-  const SETS = {
-    likes:[["corazon",2,22,70,R,-14],["estrella",97,16,48,V,0],["burbuja",98,72,86,B,8],["punto",3,82,24,V,0],["circulo",95,44,56,S,0]],
-    servicios:[["play",1.5,14,78,V,-8],["onda",96,6,130,L,-6],["estrella",98,52,42,N,10],["arco",2,72,104,S,-20],["puntos",96,90,72,V,0]],
-    calendario:[["check",97,12,72,V,10],["pildora",1,24,96,L,-24],["mas",2.5,86,42,V,0],["circulo",97,80,84,L,0]],
-    ensenar:[["estrella",3,16,52,L,0],["onda",95,8,130,S,8],["circulo",97,72,92,V,0],["punto",5,86,20,L,0],["arco",2,56,90,V,30]],
-    web:[["cursor",97,20,58,N,-6],["ventana",1.5,14,116,V,-8],["estrella",4,82,42,V,0],["circulo",97,82,72,B,0],["mas",95,52,34,V,0]],
-    pasos:[["flecha",96,10,114,V,0],["punto",3,16,28,L,0],["arco",3,76,96,L,-14],["estrella",97,76,46,N,0],["mas",1.5,46,38,S,0]],
-    foto:[["camara",97,10,84,V,10],["estrella",3,12,48,L,0],["pildora",1,58,86,S,60],["corazon",97,58,52,R,12],["puntos",3,92,62,V,0]],
-    corazon:[["corazon",3,14,58,R,-10],["circulo",97,16,82,L,0],["onda",2,86,116,V,-4],["estrella",97,84,42,N,0]],
-    preguntas:[["burbuja",96,12,84,V,8],["burbuja",3,80,62,L,-8],["estrella",4,16,38,N,0],["punto",96,86,26,L,0]],
-    chat:[["burbuja",97,14,84,V,8],["corazon",3,16,48,R,-12],["onda",95,88,116,S,4],["estrella",3,80,46,V,0]]
-  };
-  const io2 = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("ver"); io2.unobserve(e.target); } }), {threshold:.1}) : null;
-  document.querySelectorAll("[data-formas]").forEach(sec => {
-    const set = SETS[sec.dataset.formas]; if(!set) return;
-    const lima = sec.dataset.tema === "lima";
-    const html = set.map(([f,x,y,t,c,r],i) => {
-      if(lima && c === L) c = B;
-      return `<span class="forma entra" style="--x:${x}%;--y:${y}%;--s:${t}px;--c:${c};--r:${r}deg;--d:${-i*1.7}s;--dur:${7+i%3*1.5}s;transition-delay:${i*.12}s"><svg viewBox="0 0 100 100">${F[f]}</svg></span>`;
-    }).join("");
-    sec.insertAdjacentHTML("afterbegin", `<div class="formas" aria-hidden="true">${html}</div>`);
-    const caja = sec.firstElementChild;
-    if(io2 && !reducir) io2.observe(caja); else caja.classList.add("ver");
-  });
-})();
 
 /* Plataformas interactivas */
 (function(){
@@ -2276,6 +2377,9 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   PLATAFORMAS.forEach((p,i) => lista.insertAdjacentHTML("beforeend",
     `<button class="pl-tab" role="tab" type="button" id="pl-${p.id}" aria-controls="plPanel" aria-selected="false" tabindex="-1" data-i="${i}"><span class="pl-ico">${ico(p.ico)}</span>${esc(p.nombre)}<span class="pl-barra"><i></i></span></button>`));
   const tabs = [...lista.querySelectorAll(".pl-tab")];
+  const fondos = caja.querySelector(".pl-fondos");
+  fondos.innerHTML = PLATAFORMAS.map(p => `<img src="${p.fondo}" alt="" loading="lazy">`).join("");
+  const imgsF = [...fondos.children];
   let actual = -1, timer = null, auto = !reducir, visible = false, pausa = false;
   const T = 6000;
   function mover(){
@@ -2290,11 +2394,12 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   function elegir(i, foco){
     if(i === actual) return;
     actual = i; const p = PLATAFORMAS[i];
+    imgsF.forEach((im,j) => im.classList.toggle("on", j === i));
     tabs.forEach((b,j) => { const on = j === i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     panel.setAttribute("aria-labelledby", "pl-" + p.id);
     panel.innerHTML = `<div class="pl-info pl-entra"><span class="pl-chip">${ico(p.ico)}${esc(p.nombre)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><ul>${p.hace.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
       <div class="pl-botones"><a class="btn btn-verde" data-wa data-msg="${esc(p.msg)}" href="#">${ico("i-wa")}Lo quiero</a><a class="btn btn-borde" href="#servicios?cat=${p.cat}">Ver servicios</a></div></div>
-      <div class="pl-lado pl-entra"><div class="pl-demo"><span class="pl-etq">Ejemplo ilustrativo</span>${DEMOS[p.demo]}</div>
+      <div class="pl-lado pl-entra"><div class="pl-demo"><img src="${p.foto}" alt="" width="900" height="1125"><span class="pl-etq">${ico(p.ico)}${esc(p.nombre)}</span></div>
       <div class="pl-trabajos"><h4>Trabajos en ${esc(p.nombre)}</h4>${trabajosHTML(p)}</div></div>`;
     enlazarWa(panel);
     mover();
@@ -2326,6 +2431,97 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   ind.style.transition = "none"; elegir(0); void ind.offsetWidth; ind.style.transition = "";
 })();
 
+/* Página de cada servicio */
+const flechaD = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const icoCat = c => (CATEGORIAS.find(x => x.id === c) || {}).icono || "i-capas";
+const cardServ = (c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}">
+  ${c.vid ? `<video muted loop playsinline preload="none" poster="img/video/${c.vid}-cel.jpg" data-src="img/video/${c.vid}-cel.mp4"></video><span class="car-video">Video</span>` : `<img src="${c.img}" alt="" loading="lazy" width="900" height="1125">`}
+  <span class="car-num">0${i+1}</span>
+  <div class="car-txt"><h3>${esc(c.t)}${flechaD}</h3><p>${esc(c.d)}</p></div></a>`;
+$("#servGrid").innerHTML = SERV_CATS.map(cardServ).join("") + `<a class="car-card final" href="#servPaquetes" data-ir="servPaquetes"><b>Arma tu cotización con todos los paquetes</b><span>${flechaD}</span></a>`;
+if(window.mxVideos) window.mxVideos([$("#servGrid")]);
+function trabajoHTML(w){
+  return `<article class="sd-trabajo anim"><a class="sd-t-img" href="${esc(w.url)}" target="_blank" rel="noopener"><img src="${esc(w.foto)}" alt="Página de ${esc(w.marca)}" loading="lazy" width="960" height="600"></a>
+    <div class="sd-t-txt">${w.logo ? `<img class="sd-t-logo" src="${esc(w.logo)}" alt="${esc(w.marca)}" loading="lazy">` : ""}<span class="etq">Trabajo real</span><h3>${esc(w.marca)}</h3><p class="sd-t-giro">${esc(w.giro)}</p><p>${esc(w.que)}</p>
+    <a class="btn btn-verde" href="${esc(w.url)}" target="_blank" rel="noopener">Ver el trabajo ${flechaD}</a></div></article>`;
+}
+function pintarDetalle(cat){
+  const gen = $("#servGeneral"), det = $("#servDetalle"), otros = $("#servOtros");
+  const info = SERV_CATS.find(c => c.cat === cat);
+  if(!info){ gen.hidden = false; det.hidden = true; otros.hidden = true; det.innerHTML = ""; $("#paqTit").innerHTML = 'Arma tu <em class="s">cotización</em>.'; return null; }
+  const lista = SERVICIOS.filter(x => x.cat === cat);
+  const trabajos = TRABAJOS.filter(w => w.cats.includes(cat));
+  const media = info.vid ? `<video muted loop playsinline preload="none" poster="img/video/${info.vid}-cel.jpg" data-src="img/video/${info.vid}-cel.mp4"></video>` : `<img src="${info.img}" alt="" width="900" height="1125">`;
+  det.innerHTML = `
+  <div class="sd-hero">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/${info.fondo}.jpg" data-src="img/video/${info.fondo}.mp4" data-src-cel="img/video/${info.fondo}-cel.mp4"></video></div>
+    <div class="wrap sd-grid">
+      <div class="sd-txt">
+        <nav class="migas-sd anim" aria-label="Ruta"><a href="#servicios">Servicios</a><span aria-hidden="true">›</span><span>${esc(info.t)}</span></nav>
+        <span class="pill anim"><i></i>${lista.length} ${lista.length === 1 ? "servicio" : "servicios"} en esta categoría</span>
+        <h1 class="anim">${esc(info.t)}</h1>
+        <p class="anim">${esc(info.d)}</p>
+        <div class="botones anim"><a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, me interesa ${esc(info.t.toLowerCase())} para mi negocio." href="#">${ico("i-wa")}Cotizar por WhatsApp</a><a class="btn btn-fantasma" href="#servPaquetes" data-ir="servPaquetes">Ver paquetes</a></div>
+      </div>
+      <div class="sd-media anim">${media}<span class="sd-chip">${ico(icoCat(cat))}${esc(info.t)}</span></div>
+    </div>
+  </div>
+  <div class="seccion">
+    <div class="wrap">
+      <div class="encabezado anim"><span class="eyebrow">Qué hacemos</span><h2>Lo que incluye <em class="s">${esc(info.t.toLowerCase())}</em>.</h2><p>Estos son los servicios de esta categoría. Puedes pedir uno o combinarlos.</p></div>
+      <div class="sd-items">${lista.map((x,i) => `<article class="sd-item anim"><span class="sd-n">0${i+1}</span><h3>${esc(x.nombre)}</h3><p>${esc(x.desc)}</p><ul>${x.incluye.map(k => `<li>${esc(k)}</li>`).join("")}</ul></article>`).join("")}</div>
+    </div>
+  </div>
+  <div class="banda-cinta sd-trabajos">
+    <div class="wrap">
+      <div class="cinta-cab"><span class="eyebrow">Trabajos con empresas</span><h2>${trabajos.length ? `Lo que ya hicimos en <em class="s">${esc(info.t.toLowerCase())}</em>.` : `Aquí van nuestros trabajos de <em class="s">${esc(info.t.toLowerCase())}</em>.`}</h2></div>
+      ${trabajos.map(trabajoHTML).join("")}
+      ${trabajos.length ? "" : `<div class="sd-pend anim">${[1,2].map(() => `<div class="sd-pend-card">${marc("[PENDIENTE: trabajo de " + info.t.toLowerCase() + " con una empresa: logo, imagen y qué se hizo]")}</div>`).join("")}</div>`}
+    </div>
+  </div>`;
+  otros.innerHTML = `<div class="banda-cinta sd-otros"><div class="wrap cinta-cab"><span class="eyebrow">Otros servicios</span><h2>También te puede <em class="s">interesar</em>.</h2></div>
+    <div class="carrusel ver sd-carr">${SERV_CATS.filter(c => c.cat !== cat).map(c => cardServ(c, SERV_CATS.indexOf(c))).join("")}</div></div>`;
+  $("#paqTit").innerHTML = `Paquetes de <em class="s">${esc(info.t.toLowerCase())}</em>.`;
+  gen.hidden = true; det.hidden = false; otros.hidden = false;
+  enlazarWa(det); enlazarWa(otros);
+  if(window.mxVideos) window.mxVideos([det, otros]);
+  return info;
+}
+/* Ruta en el pie de página */
+function pintarMigas(id, titulo){
+  const m = document.getElementById("migas"); if(!m) return;
+  const partes = ['<a href="#inicio">Inicio</a>'];
+  if(id === "servicios" && filtroCat){ partes.push('<a href="#servicios">Servicios</a>', `<span>${esc(titulo)}</span>`); }
+  else if(id !== "inicio") partes.push(`<span>${esc(titulo || "")}</span>`);
+  m.innerHTML = partes.join('<span class="sep" aria-hidden="true">»</span>');
+}
+/* Enlaces que llevan a una sección de la página */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-ir]:not(.aviso-flota)"); if(!a) return;
+  const destino = document.getElementById(a.dataset.ir); if(!destino) return;
+  e.preventDefault();
+  const tab = destino.closest("section.tab");
+  const ir = () => destino.scrollIntoView({behavior: reducir ? "auto" : "smooth", block:"start"});
+  if(tab && !tab.classList.contains("activa")){ location.hash = "#" + tab.id; setTimeout(ir, 150); } else ir();
+});
+
+/* Menú desplegable de servicios */
+(function(){
+  const link = $("#linkServ"), mega = $("#mega"); if(!link || !mega) return;
+  $("#megaLista").innerHTML = SERV_CATS.map(c => `<a href="#servicios?cat=${c.cat}"><i>${ico(icoCat(c.cat))}</i><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span></a>`).join("");
+  let t;
+  const abrir = () => { clearTimeout(t); if(!matchMedia("(min-width:1000px)").matches) return; mega.style.top = (top_.getBoundingClientRect().bottom + 6) + "px"; mega.classList.add("abierto"); link.setAttribute("aria-expanded","true"); };
+  const cerrar = (ya) => { clearTimeout(t); const f = () => { mega.classList.remove("abierto"); link.setAttribute("aria-expanded","false"); }; ya ? f() : (t = setTimeout(f, 180)); };
+  [link, mega].forEach(el => { el.addEventListener("mouseenter", abrir); el.addEventListener("mouseleave", () => cerrar()); });
+  link.addEventListener("focus", abrir);
+  mega.addEventListener("focusout", e => { if(!mega.contains(e.relatedTarget) && e.relatedTarget !== link) cerrar(true); });
+  link.addEventListener("blur", e => { if(!mega.contains(e.relatedTarget)) cerrar(); });
+  mega.addEventListener("click", e => { if(e.target.closest("a")) cerrar(true); });
+  link.addEventListener("click", () => cerrar(true));
+  addEventListener("keydown", e => { if(e.key === "Escape" && mega.classList.contains("abierto")){ cerrar(true); link.focus(); } });
+  addEventListener("scroll", () => { if(mega.classList.contains("abierto")) mega.style.top = (top_.getBoundingClientRect().bottom + 6) + "px"; }, {passive:true});
+})();
+
 /* Pestañas por hash (#servicios?cat=redes) */
 const TABS = ["inicio","servicios","portafolio","nosotros","como-trabajamos","contacto"];
 const TITULOS = {inicio:"", servicios:"Servicios", portafolio:"Ejemplos de páginas", nosotros:"Nosotros", "como-trabajamos":"Cómo trabajamos", contacto:"Contacto"};
@@ -2335,11 +2531,16 @@ function mostrar(){
   const id = TABS.includes(h) ? h : "inicio";
   document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("activa", s.id === id));
   document.querySelectorAll("nav.menu a, nav.tabs a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  let titulo = TITULOS[id];
   if(id === "servicios"){
-    if(qs !== undefined){ const cat = new URLSearchParams(qs).get("cat"); filtroCat = CATEGORIAS.some(c => c.id === cat) ? cat : ""; }
+    const cat = qs !== undefined ? new URLSearchParams(qs).get("cat") : "";
+    filtroCat = CATEGORIAS.some(c => c.id === cat) ? cat : "";
     mostrados = POR_PAGINA; pintarServicios();
+    const info = pintarDetalle(filtroCat);
+    if(info) titulo = info.t;
   }
-  document.title = TITULOS[id] ? TITULOS[id] + " | MEXVIRA" : tituloBase;
+  document.title = titulo ? titulo + " | MEXVIRA" : tituloBase;
+  pintarMigas(id, titulo);
   const sec = document.getElementById(id);
   /* Reinicia las animaciones de entrada cada vez que se abre la pestaña */
   sec.querySelectorAll(".anim.visto").forEach(el => { el.classList.remove("visto"); el.style.transitionDelay = ""; });
