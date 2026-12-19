@@ -1147,6 +1147,7 @@ nav.menu .chev{width:14px;height:14px;margin-left:4px;vertical-align:-2px;transi
 .sd-item li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(197,216,109,.3)}
 .sd-trabajo{display:grid;gap:28px;align-items:center;background:rgba(250,248,242,.05);border:1px solid rgba(250,248,242,.12);border-radius:28px;padding:20px}
 @media(min-width:900px){.sd-trabajo{grid-template-columns:7fr 5fr;padding:28px;gap:40px}}
+.sd-trabajo+.sd-trabajo{margin-top:20px}
 .sd-t-img{display:block;border-radius:18px;overflow:hidden}
 .sd-t-img img{width:100%;display:block;transition:transform 1s var(--curva)}
 .sd-t-img:hover img{transform:scale(1.04)}
@@ -1537,7 +1538,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
         <h2>Trabajos para clientes</h2>
         <p>Páginas reales que ya están funcionando para negocios de Mérida.</p>
       </div>
-      <div class="grid" id="listaPortafolio"></div>
+      <div class="grid g2" id="listaPortafolio"></div>
     </div>
   </div>
   <div class="banda-media solo-frase">
@@ -1909,7 +1910,8 @@ const GALERIA = [
 /* Portafolio real. Ejemplo: {f:"trabajo-1", cliente:"Cafetería X", tipo:"Redes sociales", resultado:"Qué se logró"}
    f = foto en img/portafolio/. Mientras esté vacío se muestra un aviso. */
 const PORTAFOLIO = [
-  {f:"estaperron", cliente:"Esta Perrón", tipo:"Página web", resultado:"Tienda de alimento para mascotas en Mérida: catálogo con precios, carrito y pedidos por WhatsApp.", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
+  {f:"estaperron", cliente:"Esta Perrón", tipo:"Página web", resultado:"Tienda de alimento para mascotas en Mérida: catálogo con precios, carrito y pedidos por WhatsApp.", url:"https://mexviraoficial-cmd.github.io/estaperron/"},
+  {f:"hilonorte", cliente:"Hilo Norte", tipo:"Página web", resultado:"Tienda de ropa para dama, caballero y niños: catálogo con tallas, carrito y pedidos por WhatsApp.", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}
 ];
 /* Reseñas reales, copiadas tal cual. Ejemplo: {nombre:"Ana López", texto:"...", estrellas:5} */
 const RESENAS = [];
@@ -1921,6 +1923,9 @@ const EJEMPLOS = [
   {real:true, titulo:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida",
    desc:"Catálogo con más de 120 productos con precio, buscador, carrito y pedidos por WhatsApp.",
    foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/", dominio:"estaperron"},
+  {real:true, titulo:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños",
+   desc:"Catálogo de 40 productos en 10 categorías con tallas, carrito y pedidos por WhatsApp.",
+   foto:"img/ejemplos/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/", dominio:"Hilo-Norte"},
   {titulo:"Tienda con catálogo", giro:"Boutiques, abarrotes, ferreterías, papelerías",
    desc:"Tus productos con foto y precio, buscador y carrito que manda el pedido a tu WhatsApp.",
    tema:{a:"#5B2A6E",b:"#C9558E",c:"#F7ECF2"}, tipo:"catalogo", titular:"Nueva temporada", dominio:"tutienda.mx"},
@@ -1968,7 +1973,8 @@ const PLATAFORMAS = [
    desc:"Configuramos tu WhatsApp Business y hacemos páginas con catálogo para que tus clientes te manden su pedido listo.",
    hace:["Catálogo con pedidos por WhatsApp","Respuestas rápidas","Botón de WhatsApp en tu página"],
    msg:"Hola MEXVIRA, quiero recibir pedidos por WhatsApp.",
-   trabajos:[{marca:"Esta Perrón", tipo:"Marca", desc:"Tienda de alimento para mascotas: catálogo en línea con pedidos por WhatsApp.", foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}]}
+   trabajos:[{marca:"Esta Perrón", tipo:"Marca", desc:"Tienda de alimento para mascotas: catálogo en línea con pedidos por WhatsApp.", foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"},
+     {marca:"Hilo Norte", tipo:"Marca", desc:"Tienda de ropa: catálogo con tallas y pedidos por WhatsApp.", foto:"img/ejemplos/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}]}
 ];
 /* Servicios por categoría: tarjeta, página propia y menú */
 const SERV_CATS = [
@@ -1984,6 +1990,7 @@ const SERV_CATS = [
    Para agregar: {cats:["redes"], marca:"Nombre", giro:"Giro", que:"Qué hicimos", foto:"img/portafolio/archivo.webp", logo:"img/clientes/archivo.webp", url:"enlace"} */
 const TRABAJOS = [
   {cats:["web"], marca:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida", que:"Página web con catálogo de más de 120 productos, buscador, carrito y pedidos por WhatsApp.", foto:"img/portafolio/estaperron.webp", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
+  ,{cats:["web"], marca:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños", que:"Página web con catálogo de 40 productos en 10 categorías, tallas, carrito y pedidos por WhatsApp.", foto:"img/portafolio/hilonorte.webp", logo:"img/clientes/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}
 ];
 const VALORES = [
   ["Compromiso","Cumplimos los acuerdos, objetivos y tiempos establecidos con cada cliente."],
@@ -2330,7 +2337,8 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   /* Cintas en movimiento */
   /* Clientes reales. Para agregar: {nombre:"Marca", logo:"img/clientes/archivo.webp", url:"enlace"} */
   const CLIENTES = [
-    {nombre:"Esta Perrón", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
+    {nombre:"Esta Perrón", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"},
+    {nombre:"Hilo Norte", logo:"img/clientes/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}
   ];
   document.querySelectorAll(".cinta-txt .cinta-pista[data-items]").forEach(p => { const h = p.dataset.items.split("|").map(t => `<span>${esc(t)}${estrella}</span>`).join(""); p.innerHTML = h + h + h + h; });
   const ci = document.getElementById("cintaImg");
@@ -2443,7 +2451,7 @@ if(window.mxVideos) window.mxVideos([$("#servGrid")]);
 function trabajoHTML(w){
   return `<article class="sd-trabajo anim"><a class="sd-t-img" href="${esc(w.url)}" target="_blank" rel="noopener"><img src="${esc(w.foto)}" alt="Página de ${esc(w.marca)}" loading="lazy" width="960" height="600"></a>
     <div class="sd-t-txt">${w.logo ? `<img class="sd-t-logo" src="${esc(w.logo)}" alt="${esc(w.marca)}" loading="lazy">` : ""}<span class="etq">Trabajo real</span><h3>${esc(w.marca)}</h3><p class="sd-t-giro">${esc(w.giro)}</p><p>${esc(w.que)}</p>
-    <a class="btn btn-verde" href="${esc(w.url)}" target="_blank" rel="noopener">Ver el trabajo ${flechaD}</a></div></article>`;
+    <a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">Ver el trabajo ${flechaD}</a></div></article>`;
 }
 function pintarDetalle(cat){
   const gen = $("#servGeneral"), det = $("#servDetalle"), otros = $("#servOtros");
