@@ -1044,6 +1044,12 @@ nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:trans
 .banda-cta .cta-txt p{color:rgba(250,248,242,.8);font-size:1.1rem;text-align:center;margin:0 auto 32px}
 .cta-txt .botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 
+.solo-frase{padding:150px 0}
+.solo-frase .frase{margin-bottom:0}
+.frase-eb{display:flex;justify-content:center;color:var(--lime);margin-bottom:24px}
+.banda-cinta.mini{padding:36px 0 8px}
+.banda-cinta.mini .cinta-txt{margin-bottom:28px}
+@media(max-width:700px){.solo-frase{padding:96px 0}.banda-cinta.mini{padding:24px 0 0}}
 @media(max-width:900px){
   .banda-mosaico{flex-direction:column;min-height:0}
   .mosaico{position:relative;top:auto;bottom:auto;left:-15%;width:130%;height:380px;margin-top:-40px;rotate:-10deg;z-index:0}
@@ -1182,7 +1188,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
   <div class="banda-media" id="bandaServicios">
     <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/portada.jpg" data-src="img/video/equipo.mp4" data-src-cel="img/video/equipo-cel.mp4"></video></div>
     <div class="wrap">
-      <h2 class="frase" id="frase">Hacemos que tu negocio se vea, se siga y se venda.</h2>
+      <h2 class="frase" id="frase" data-claves="vea,|siga|venda.">Hacemos que tu negocio se vea, se siga y se venda.</h2>
     </div>
     <div class="wrap carrusel-cab">
       <div>
@@ -1300,10 +1306,10 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <span class="eyebrow">Proyectos</span>
       <h2>Esto es lo que <em class="s">hacemos</em>, y con quién.</h2>
     </div>
-    <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="40"></div></div>
+    <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="40" data-items="Redes sociales|TikTok y Reels|Páginas web|Fotografía|Diseño gráfico|Publicidad|Capacitación"></div></div>
     <div class="cinta cinta-img"><div class="cinta-pista inversa" data-vel="55" id="cintaImg"></div></div>
     <div class="wrap clientes"><h3>Con quiénes trabajamos</h3></div>
-    <div class="cinta cinta-logos"><div class="cinta-pista" data-vel="35" id="cintaLogos"></div></div>
+    <div class="cinta cinta-logos"><div class="cinta-pista cinta-logos-pista" data-vel="35"></div></div>
   </div>
 
   <div data-formas="foto" class="seccion">
@@ -1341,7 +1347,10 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/redes.webp" alt="Publicación de Instagram con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:18.33%;--y:26.00%;--w:25.06cqw;--h:9.94cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true"><use href="#i-gente"/></svg></i><span><b>Nuevo seguidor</b><small>hace 2 min</small></span></a><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:79.00%;--y:50.33%;--w:32.61cqw;--h:10.17cqw;--r:2.5deg;--d:0.7s;--dur:6.7s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-chat"/></svg></i><span><b>Mensaje nuevo</b><small>"¿Tienen servicio a domicilio?"</small></span></a><a class="aviso-flota af-cab" href="#promoMes" data-ir="promoMes" style="--x:23.33%;--y:83.11%;--w:30.61cqw;--h:9.50cqw;--r:-1.5deg;--d:1.4s;--dur:7.4s"><i class="af-ico af-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></i><span><b>A tus clientes les gustó</b><small>tu publicación</small></span></a></div></div></div>
     </div>
   </div>
-  <div data-tema="salvia" data-formas="servicios" class="seccion apretada">
+  <div class="banda-cinta mini">
+    <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="42" data-items="Redes sociales|TikTok y Reels|Contenido|Páginas web|Publicidad|Marca|Capacitación"></div></div>
+  </div>
+  <div data-formas="servicios" class="seccion apretada">
     <div class="wrap">
       <div class="barra-filtros anim">
         <label class="buscador"><svg aria-hidden="true"><use href="#i-buscar"/></svg><span class="sr">Buscar servicio</span><input type="search" id="buscar" placeholder="Buscar: TikTok, logo, página web..." autocomplete="off"></label>
@@ -1358,6 +1367,25 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="centro-btn"><button class="btn btn-borde" id="verMas" hidden>Ver más</button></div>
     </div>
   </div>
+
+  <div class="banda-media solo-frase">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/tienda.jpg" data-src="img/video/tienda.mp4" data-src-cel="img/video/tienda-cel.mp4"></video></div>
+    <div class="wrap"><span class="eyebrow frase-eb">Así de fácil</span><h2 class="frase" data-claves="necesitas.|resto.">Elige lo que necesitas. Nosotros nos encargamos del resto.</h2></div>
+  </div>
+
+  <div class="banda-cta">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/diseno.jpg" data-src="img/video/diseno.mp4" data-src-cel="img/video/diseno-cel.mp4"></video></div>
+    <div class="wrap cta-txt">
+      <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
+      <h2 class="anim">¿No sabes qué <em class="s">paquete elegir</em>?</h2>
+      <p class="anim">Cuéntanos de tu negocio y te recomendamos lo que te conviene.</p>
+      <div class="botones anim">
+        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, no sé qué paquete elegir para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+        <a class="btn btn-fantasma" href="#como-trabajamos">Ver cómo trabajamos</a>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- =================== EJEMPLOS / PORTAFOLIO =================== -->
@@ -1370,7 +1398,10 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/web.webp" alt="Página web adaptada a laptop y celular, con un aviso que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=web" style="--x:22.67%;--y:13.78%;--w:29.28cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Se ve bien en celular</b><small>y en computadora</small></span></a></div></div></div>
     </div>
   </div>
-  <div data-tema="lima" data-formas="web" class="seccion apretada">
+  <div class="banda-cinta mini">
+    <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="42" data-items="Tiendas|Restaurantes|Consultorios|Boutiques|Abarrotes|Servicios|Catálogos"></div></div>
+  </div>
+  <div data-formas="web" class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Portafolio</span>
@@ -1380,7 +1411,12 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="grid" id="listaPortafolio"></div>
     </div>
   </div>
-  <div data-tema="arena" data-formas="foto" class="seccion">
+  <div class="banda-media solo-frase">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/laptop.jpg" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
+    <div class="wrap"><span class="eyebrow frase-eb">Páginas web</span><h2 class="frase" data-claves="rápidas,|claras|vender.">Páginas rápidas, claras y listas para vender.</h2></div>
+  </div>
+
+  <div data-formas="foto" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Diseños de muestra</span>
@@ -1390,6 +1426,20 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="grid g3" id="ejemplos"></div>
     </div>
   </div>
+
+  <div class="banda-cta">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/laptop.jpg" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
+    <div class="wrap cta-txt">
+      <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
+      <h2 class="anim">¿Quieres una página <em class="s">así para tu negocio</em>?</h2>
+      <p class="anim">Te la hacemos con tu marca, tus fotos y tu información.</p>
+      <div class="botones anim">
+        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero una página para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+        <a class="btn btn-fantasma" href="#servicios?cat=web">Ver paquetes</a>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- =================== NOSOTROS =================== -->
@@ -1402,7 +1452,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/capacitacion.webp" alt="Presentación de capacitación sobre cómo publicar en redes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=asesoria" style="--x:21.11%;--y:82.89%;--w:28.39cqw;--h:10.39cqw;--r:-3deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aprendes a hacerlo</b><small>sin depender de nadie</small></span></a><a class="aviso-flota af-cab af-notas" data-wa data-msg="Hola MEXVIRA, me interesa la capacitación para manejar mis redes." href="#" style="--x:75.6%;--y:72%;--w:35cqw;--h:26cqw;--r:3deg;--d:.8s;--dur:7s"><span><b>Mis notas</b><i class="lineas" aria-hidden="true"><s></s><s></s><s></s><s></s></i><em class="s">¡Yo puedo!</em></span></a></div></div></div>
     </div>
   </div>
-  <div data-tema="lima" data-formas="ensenar" class="seccion apretada">
+  <div data-formas="ensenar" class="seccion apretada">
     <div class="wrap g12 alinear-centro">
       <div class="col-7">
         <span class="eyebrow anim">Propósito</span>
@@ -1416,7 +1466,12 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="col-5 foto-lado anim"><img data-foto="img/fotos/equipo" data-respaldo="img/marketing/diseno.webp" alt="El equipo de MEXVIRA"></div>
     </div>
   </div>
-  <div data-tema="salvia" data-formas="corazon" class="seccion suave">
+  <div class="banda-media solo-frase">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/equipo.jpg" data-src="img/video/equipo.mp4" data-src-cel="img/video/equipo-cel.mp4"></video></div>
+    <div class="wrap"><span class="eyebrow frase-eb">Nuestra forma de trabajar</span><h2 class="frase" data-claves="contigo,">Trabajamos contigo, no solo para ti.</h2></div>
+  </div>
+
+  <div data-formas="corazon" class="seccion suave">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Por qué elegirnos</span><h2>Trabajamos <em class="s">contigo</em>, no solo para ti.</h2></div>
       <div class="bento-nos">
@@ -1429,32 +1484,42 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       </div>
     </div>
   </div>
-  <div data-tema="arena" data-formas="pasos" class="seccion">
+  <div data-formas="pasos" class="seccion">
     <div class="wrap g12">
       <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Valores</span><h2>Lo que nos guía.</h2><p>Ocho principios que aplicamos en cada proyecto, de la primera plática a la entrega.</p></div></div>
       <div class="col-8"><ol class="valores" id="valores"></ol></div>
     </div>
   </div>
-  <div data-tema="lima" data-formas="likes" class="seccion suave">
+  <div data-formas="likes" class="seccion suave">
     <div class="wrap g12 alinear-centro">
       <div class="col-4"><div class="encabezado pila anim"><span class="eyebrow">Reseñas</span><h2>Lo que dicen nuestros clientes</h2></div></div>
       <div class="col-8"><div class="grid g2" id="resenas"></div></div>
     </div>
   </div>
-  <div data-tema="lima" class="seccion suave" style="padding-top:0" id="bloqueMarcas" hidden>
+  <div class="seccion suave" style="padding-top:0" id="bloqueMarcas" hidden>
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Clientes</span><h2>Marcas que confían en nosotros</h2></div>
       <div class="marcas anim" id="marcas"></div>
     </div>
   </div>
-  <div data-tema="salvia" data-formas="chat" class="bloque-tira">
-  <div class="wrap tira-wrap">
-    <div class="tira anim">
-      <div><h2>¿Quieres trabajar <em class="s">con nosotros</em>?</h2><p>Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p></div>
-      <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
+  <div class="banda-cinta">
+    <div class="wrap clientes" style="margin-top:0"><h3>Con quiénes trabajamos</h3></div>
+    <div class="cinta cinta-logos"><div class="cinta-pista cinta-logos-pista" data-vel="35"></div></div>
+  </div>
+
+  <div class="banda-cta">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/equipo.jpg" data-src="img/video/equipo.mp4" data-src-cel="img/video/equipo-cel.mp4"></video></div>
+    <div class="wrap cta-txt">
+      <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
+      <h2 class="anim">¿Quieres trabajar <em class="s">con nosotros</em>?</h2>
+      <p class="anim">Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p>
+      <div class="botones anim">
+        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+        <a class="btn btn-fantasma" href="#servicios">Ver servicios</a>
+      </div>
     </div>
   </div>
-  </div>
+
 </section>
 
 <!-- =================== PROCESO =================== -->
@@ -1467,13 +1532,18 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/estrategia.webp" alt="Tablero con el plan de contenido del mes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero un plan de contenido para mi negocio." href="#" style="--x:27.78%;--y:79.11%;--w:34.83cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18l5-6 4 3 7-8M4 21h16"/></svg></i><span><b>Objetivo del mes</b><small>Más mensajes por WhatsApp</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:71.11%;--y:77.78%;--w:34.83cqw;--h:9.72cqw;--r:2.5deg;--d:0.8s;--dur:6.8s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span><b>Publicaciones</b><small>Lunes, miércoles y viernes</small></span></a></div></div></div>
     </div>
   </div>
-  <div data-tema="lima" data-formas="pasos" class="seccion apretada">
+  <div data-formas="pasos" class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Paso a paso</span><h2>De la idea al plan, <em class="s">sin complicaciones</em>.</h2><p>Tú eliges lo que necesitas, platicamos por WhatsApp y arrancamos con objetivos y tiempos claros.</p></div>
       <div class="pasos" id="pasos"></div>
     </div>
   </div>
-  <div data-tema="salvia" data-formas="preguntas" class="seccion suave">
+  <div class="banda-media solo-frase">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/diseno.jpg" data-src="img/video/diseno.mp4" data-src-cel="img/video/diseno-cel.mp4"></video></div>
+    <div class="wrap"><span class="eyebrow frase-eb">Paso a paso</span><h2 class="frase" data-claves="idea|plan,">De la idea al plan, sin complicaciones.</h2></div>
+  </div>
+
+  <div data-formas="preguntas" class="seccion suave">
     <div class="wrap g12">
       <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas.</h2><p>¿No encuentras tu pregunta? Escríbenos y te respondemos por WhatsApp.</p>
         <a class="btn btn-verde" data-wa data-msg="Hola MEXVIRA, tengo una pregunta." href="#" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por WhatsApp</a></div></div>
@@ -1487,6 +1557,20 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       </div></div>
     </div>
   </div>
+
+  <div class="banda-cta">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/tienda.jpg" data-src="img/video/tienda.mp4" data-src-cel="img/video/tienda-cel.mp4"></video></div>
+    <div class="wrap cta-txt">
+      <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
+      <h2 class="anim">¿Listo para <em class="s">empezar</em>?</h2>
+      <p class="anim">Escríbenos y en la primera plática armamos tu plan.</p>
+      <div class="botones anim">
+        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero empezar con mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+        <a class="btn btn-fantasma" href="#servicios">Arma tu cotización</a>
+      </div>
+    </div>
+  </div>
+
 </section>
 
 <!-- =================== CONTACTO =================== -->
@@ -1499,7 +1583,10 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-19.69%"><div class="cab-marco"><img src="img/marketing/whatsapp.webp" alt="Conversación de WhatsApp con MEXVIRA, con un aviso que puedes tocar" width="900" height="1125" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/1125"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:20.00%;--y:29.69%;--w:29.50cqw;--h:10.61cqw;--r:-4deg;--d:0s;--dur:6.0s"><i class="af-ico af-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span><b>Cotiza por WhatsApp</b><small>sin compromiso</small></span></a></div></div></div>
     </div>
   </div>
-  <div data-tema="lima" data-formas="chat" class="seccion apretada">
+  <div class="banda-cinta mini">
+    <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="45" data-items="Escríbenos|Cotiza|Platiquemos|Tu negocio|Mérida, Yucatán"></div></div>
+  </div>
+  <div data-formas="chat" class="seccion apretada">
     <div class="wrap contacto">
       <div class="grid col-izq" style="gap:20px">
         <div class="tarjeta anim">
@@ -2032,22 +2119,21 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   const cel = matchMedia("(max-width:700px)").matches;
   const ahorro = navigator.connection && navigator.connection.saveData;
 
-  /* Frase que se ilumina palabra por palabra */
-  const frase = document.getElementById("frase");
-  if(frase){
-    const claves = ["vea,","siga","venda."];
-    frase.innerHTML = frase.textContent.trim().split(/\s+/).map(w => `<span class="pal${claves.includes(w) ? " clave" : ""}">${esc(w)}</span>`).join(" ");
-    const pals = [...frase.querySelectorAll(".pal")];
-    const pintar = () => {
-      if(reducir){ pals.forEach(p => p.classList.add("on")); return; }
-      const r = frase.getBoundingClientRect(), vh = innerHeight;
-      if(!r.height) return;
-      const prog = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .55)));
-      const n = Math.round(prog * pals.length);
-      pals.forEach((p,i) => p.classList.toggle("on", i < n));
-    };
-    addEventListener("scroll", pintar, {passive:true}); addEventListener("resize", pintar); addEventListener("hashchange", () => setTimeout(pintar, 80)); pintar();
-  }
+  /* Frases que se iluminan palabra por palabra */
+  const frases = [...document.querySelectorAll(".frase")].map(f => {
+    const claves = (f.dataset.claves || "").split("|");
+    f.innerHTML = f.textContent.trim().split(/\s+/).map(w => `<span class="pal${claves.includes(w) ? " clave" : ""}">${esc(w)}</span>`).join(" ");
+    return [f, [...f.querySelectorAll(".pal")]];
+  });
+  const pintar = () => frases.forEach(([f, pals]) => {
+    if(reducir){ pals.forEach(p => p.classList.add("on")); return; }
+    const r = f.getBoundingClientRect(), vh = innerHeight;
+    if(!r.height) return;
+    const prog = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .5)));
+    const n = Math.round(prog * pals.length);
+    pals.forEach((p,i) => p.classList.toggle("on", i < n));
+  });
+  addEventListener("scroll", pintar, {passive:true}); addEventListener("resize", pintar); addEventListener("hashchange", () => setTimeout(pintar, 80)); pintar();
 
   /* Carrusel de servicios */
   const CARRUSEL = [
@@ -2096,37 +2182,34 @@ if(document.fonts) document.fonts.ready.then(moverIndicador);
   });
 
   /* Cintas en movimiento */
-  const TIPOS = ["Redes sociales","TikTok y Reels","Páginas web","Fotografía","Diseño gráfico","Publicidad","Capacitación"];
   /* Clientes reales. Para agregar: {nombre:"Marca", logo:"img/clientes/archivo.webp", url:"enlace"} */
   const CLIENTES = [
     {nombre:"Esta Perrón", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
   ];
-  const txt = document.querySelector(".cinta-txt .cinta-pista");
-  if(txt){ const h = TIPOS.map(t => `<span>${esc(t)}${estrella}</span>`).join(""); txt.innerHTML = h + h; }
+  document.querySelectorAll(".cinta-txt .cinta-pista[data-items]").forEach(p => { const h = p.dataset.items.split("|").map(t => `<span>${esc(t)}${estrella}</span>`).join(""); p.innerHTML = h + h + h + h; });
   const ci = document.getElementById("cintaImg");
   if(ci){ const h = GALERIA.map(g => `<div class="c-tile"><img src="${esc(g.f)}" alt="${esc(g.t)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.t)}</span></div>`).join(""); ci.innerHTML = h + h.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"'); }
-  const cl = document.getElementById("cintaLogos");
-  if(cl){
+  document.querySelectorAll(".cinta-logos-pista").forEach(cl => {
     const reales = CLIENTES.map(c => `<a class="c-logo" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.nombre)}"><img src="${esc(c.logo)}" alt="${esc(c.nombre)}" loading="lazy"></a>`);
-    const faltan = Math.max(0, 5 - CLIENTES.length);
-    const vacios = Array.from({length:faltan}, () => `<div class="c-logo vacio">${marc("[PENDIENTE: logo de cliente]")}</div>`);
+    const vacios = Array.from({length: Math.max(0, 5 - CLIENTES.length)}, () => `<div class="c-logo vacio">${marc("[PENDIENTE: logo de cliente]")}</div>`);
     const h = [...reales, ...vacios].join("");
     cl.innerHTML = h + h + h;
-  }
+  });
   document.querySelectorAll(".cinta-pista").forEach(p => p.style.setProperty("--t", (p.dataset.vel || 40) + "s"));
 
-  /* Videos de fondo y de tarjetas: solo se reproducen cuando se ven */
-  const vids = [...document.querySelectorAll("#inicio video[data-src]")];
+  /* Videos de fondo y de tarjetas: solo se reproducen cuando se ven y su pestaña está abierta */
+  const vids = [...document.querySelectorAll("section.tab video[data-src]")];
+  const activa = v => { const t = v.closest("section.tab"); return t && t.classList.contains("activa"); };
   if(!reducir && !ahorro && "IntersectionObserver" in window){
     const ov = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
-      if(e.isIntersecting && document.getElementById("inicio").classList.contains("activa")){
+      if(e.isIntersecting && activa(v)){
         if(!v.src) v.src = (cel && v.dataset.srcCel) || v.dataset.src;
         v.play().catch(() => {});
       } else v.pause();
     }), {threshold:.2});
     vids.forEach(v => ov.observe(v));
-    addEventListener("hashchange", () => { if(!document.getElementById("inicio").classList.contains("activa")) vids.forEach(v => v.pause()); });
+    addEventListener("hashchange", () => setTimeout(() => vids.forEach(v => { if(!activa(v)) v.pause(); else { ov.unobserve(v); ov.observe(v); } }), 60));
   }
 })();
 
