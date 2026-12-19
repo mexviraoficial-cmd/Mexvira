@@ -662,9 +662,11 @@ footer.pie .redes a:hover{background:var(--lime);color:var(--g900);border-color:
 /* Portada con video */
 .con-video::before{display:none}
 .video-fondo{position:absolute;inset:0;z-index:-2;background:var(--g900) url("img/video/portada.jpg") center/cover no-repeat}
-.video-fondo video{width:100%;height:100%;object-fit:cover;display:block}
-.video-fondo::after{content:"";position:absolute;inset:0;background:rgba(20,41,31,.86)}
-@media(min-width:1000px){.video-fondo::after{background:linear-gradient(90deg,rgba(20,41,31,.94) 0%,rgba(20,41,31,.86) 45%,rgba(20,41,31,.76) 100%)}}
+.video-fondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.2s ease}
+.video-fondo video.activo{opacity:1}
+@media(max-width:700px){.video-fondo{background-image:url("img/video/portada-cel.jpg")}}
+.video-fondo::after{content:"";position:absolute;inset:0;background:rgba(20,41,31,.74)}
+@media(min-width:1000px){.video-fondo::after{background:linear-gradient(90deg,rgba(20,41,31,.9) 0%,rgba(20,41,31,.74) 45%,rgba(20,41,31,.55) 100%)}}
 .video-control{position:absolute;left:24px;bottom:16px;z-index:2;font:600 .78rem var(--sans);color:rgba(250,248,242,.8);background:rgba(20,41,31,.5);
   border:1px solid rgba(250,248,242,.2);border-radius:999px;padding:6px 14px;cursor:pointer;backdrop-filter:blur(6px)}
 .video-control:hover{color:var(--paper);border-color:rgba(250,248,242,.4)}
@@ -856,7 +858,12 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
 
 <!-- =================== INICIO =================== -->
 <section class="tab" id="inicio" aria-label="Inicio">
-  <div class="banda hero">
+  <div class="banda hero con-video">
+    <div class="video-fondo" aria-hidden="true">
+      <video class="vf activo" muted playsinline preload="auto"></video>
+      <video class="vf" muted playsinline preload="none"></video>
+    </div>
+    <button class="video-control" id="videoControl" type="button" aria-pressed="false">Pausar video</button>
     <div class="wrap hero-grid">
       <div class="hero-txt">
         <span class="pill" style="animation-delay:.35s"><i></i>Agencia de marketing · Mérida, Yucatán</span>
@@ -1720,13 +1727,40 @@ addEventListener("hashchange", mostrar);
 enlazarWa();
 pintarCot();
 mostrar();
-/* Video de portada: botón pausar y respeto a "reducir movimiento" */
+/* Videos de fondo de la portada: se turnan con un fundido suave */
 (() => {
-  const v = document.getElementById("videoPortada"), b = document.getElementById("videoControl");
-  if(!v || !b) return;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
-  b.onclick = () => { if(v.paused){ v.play(); b.textContent = "Pausar video"; b.setAttribute("aria-pressed","false"); } else { v.pause(); b.textContent = "Reproducir video"; b.setAttribute("aria-pressed","true"); } };
-  document.addEventListener("visibilitychange", () => { if(document.hidden) v.pause(); else if(b.getAttribute("aria-pressed") === "false") v.play().catch(() => {}); });
+  const caja = document.querySelector(".video-fondo"), b = document.getElementById("videoControl");
+  if(!caja || !b) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData){ b.hidden = true; return; }
+  const cel = matchMedia("(max-width: 700px)").matches;
+  const lista = ["equipo","diseno","tienda","laptop"].map(n => "img/video/" + n + (cel ? "-cel" : "") + ".mp4");
+  const [v1, v2] = caja.querySelectorAll("video");
+  let i = 0, actual = v1, siguiente = v2, pausado = false;
+  const cargar = (v, k) => { v.src = lista[k % lista.length]; v.load(); };
+  cargar(actual, 0); cargar(siguiente, 1);
+  actual.play().catch(() => {});
+  const turno = () => {
+    if(pausado) return;
+    i++;
+    siguiente.currentTime = 0;
+    siguiente.play().catch(() => {});
+    siguiente.classList.add("activo"); actual.classList.remove("activo");
+    const viejo = actual; actual = siguiente; siguiente = viejo;
+    setTimeout(() => { viejo.pause(); cargar(viejo, i + 1); }, 1300);
+  };
+  [v1, v2].forEach(v => v.addEventListener("timeupdate", () => {
+    if(v === actual && v.duration && v.currentTime > v.duration - 1.2 && !v.dataset.cambio){ v.dataset.cambio = "1"; turno(); }
+  }));
+  [v1, v2].forEach(v => v.addEventListener("play", () => { delete v.dataset.cambio; }));
+  b.onclick = () => {
+    pausado = !pausado;
+    if(pausado){ actual.pause(); b.textContent = "Reproducir video"; } else { actual.play().catch(() => {}); b.textContent = "Pausar video"; }
+    b.setAttribute("aria-pressed", String(pausado));
+  };
+  const enInicio = () => document.getElementById("inicio").classList.contains("activa");
+  const revisar = () => { if(document.hidden || !enInicio()) actual.pause(); else if(!pausado) actual.play().catch(() => {}); };
+  document.addEventListener("visibilitychange", revisar);
+  addEventListener("hashchange", () => setTimeout(revisar, 50));
 })();
 /* Avisos flotantes: siguen un poco al cursor y llevan a su sección */
 (() => {
