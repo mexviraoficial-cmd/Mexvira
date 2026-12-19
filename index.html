@@ -918,6 +918,29 @@ nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:trans
   .m-wa .m-b{animation:none;opacity:1}
 }
 
+/* Color por sección y formas decorativas */
+[data-tema]{position:relative;overflow:clip}
+[data-tema="lima"]{background:#EEF3D1}
+[data-tema="salvia"]{background:#E1E9DC}
+[data-tema="arena"]{background:#F1ECDF}
+.plataformas[data-tema]{padding-bottom:72px}
+@media(max-width:700px){.plataformas[data-tema]{padding-bottom:48px}}
+[data-formas]{position:relative;overflow:clip}
+[data-formas]>.wrap{position:relative;z-index:1}
+.formas{position:absolute;inset:0;pointer-events:none;z-index:0}
+.forma{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);translate:-50% -50%;rotate:var(--r);color:var(--c);
+  animation:formaFlota var(--dur,8s) ease-in-out var(--d,0s) infinite alternate}
+.forma svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes formaFlota{from{transform:translateY(-8px) rotate(-4deg)}to{transform:translateY(10px) rotate(5deg)}}
+.forma.entra{opacity:0;scale:.4;transition:opacity .8s var(--curva),scale .9s var(--curva)}
+.formas.ver .forma.entra{opacity:1;scale:1}
+@media(max-width:700px){.forma{width:calc(var(--s)*.62);height:calc(var(--s)*.62)}}
+@media(prefers-reduced-motion:reduce){.forma{animation:none}.forma.entra{transition:none;opacity:1;scale:1}}
+.seccion[data-tema]+.seccion[data-tema]{border-top:0}
+.bloque-cta{padding-top:64px}
+
+@media(max-width:700px){.bloque-cta{padding-top:40px}.bloque-cta>.wrap{padding-bottom:56px!important}}
+
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
@@ -1021,7 +1044,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="plataformas anim" id="plataformas">
+  <div data-tema="lima" data-formas="likes" class="plataformas anim" id="plataformas">
     <div class="wrap">
       <p>Trabajamos en las plataformas donde están tus clientes. <b>Toca una para ver lo que hacemos ahí.</b></p>
       <div class="pl-tabs" role="tablist" aria-label="Plataformas">
@@ -1031,7 +1054,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="seccion apretada">
+  <div data-tema="salvia" data-formas="servicios" class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Servicios</span>
@@ -1071,7 +1094,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="seccion" style="padding-top:0">
+  <div data-tema="arena" data-formas="calendario" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Organización</span>
@@ -1120,7 +1143,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="seccion oscuro">
+  <div data-formas="ensenar" class="seccion oscuro">
     <div class="wrap manifiesto">
       <div class="anim">
         <span class="eyebrow">Nuestra diferencia</span>
@@ -1135,7 +1158,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="seccion">
+  <div data-tema="lima" data-formas="web" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Páginas web</span>
@@ -1147,7 +1170,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="seccion" style="padding-top:0">
+  <div data-tema="salvia" data-formas="pasos" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Proceso</span>
@@ -1162,7 +1185,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div class="seccion" style="padding-top:0">
+  <div data-tema="arena" data-formas="foto" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Galería</span>
@@ -1173,6 +1196,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
+  <div data-tema="lima" data-formas="likes" class="bloque-cta">
   <div class="wrap" style="padding-bottom:96px">
     <div class="cta anim">
       <span class="pill"><i></i>Respuesta por WhatsApp</span>
@@ -1183,6 +1207,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
         <a class="btn btn-fantasma" href="#servicios">Ver servicios</a>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1196,7 +1221,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/redes.webp" alt="Publicación de Instagram con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:18.33%;--y:26.00%;--w:25.06cqw;--h:9.94cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true"><use href="#i-gente"/></svg></i><span><b>Nuevo seguidor</b><small>hace 2 min</small></span></a><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:79.00%;--y:50.33%;--w:32.61cqw;--h:10.17cqw;--r:2.5deg;--d:0.7s;--dur:6.7s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-chat"/></svg></i><span><b>Mensaje nuevo</b><small>"¿Tienen servicio a domicilio?"</small></span></a><a class="aviso-flota af-cab" href="#promoMes" data-ir="promoMes" style="--x:23.33%;--y:83.11%;--w:30.61cqw;--h:9.50cqw;--r:-1.5deg;--d:1.4s;--dur:7.4s"><i class="af-ico af-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></i><span><b>A tus clientes les gustó</b><small>tu publicación</small></span></a></div></div></div>
     </div>
   </div>
-  <div class="seccion apretada">
+  <div data-tema="salvia" data-formas="servicios" class="seccion apretada">
     <div class="wrap">
       <div class="barra-filtros anim">
         <label class="buscador"><svg aria-hidden="true"><use href="#i-buscar"/></svg><span class="sr">Buscar servicio</span><input type="search" id="buscar" placeholder="Buscar: TikTok, logo, página web..." autocomplete="off"></label>
@@ -1225,7 +1250,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/web.webp" alt="Página web adaptada a laptop y celular, con un aviso que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=web" style="--x:22.67%;--y:13.78%;--w:29.28cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Se ve bien en celular</b><small>y en computadora</small></span></a></div></div></div>
     </div>
   </div>
-  <div class="seccion apretada">
+  <div data-tema="lima" data-formas="web" class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Portafolio</span>
@@ -1235,7 +1260,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="grid" id="listaPortafolio"></div>
     </div>
   </div>
-  <div class="seccion" style="padding-top:0">
+  <div data-tema="arena" data-formas="foto" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Diseños de muestra</span>
@@ -1257,7 +1282,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/capacitacion.webp" alt="Presentación de capacitación sobre cómo publicar en redes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=asesoria" style="--x:21.11%;--y:82.89%;--w:28.39cqw;--h:10.39cqw;--r:-3deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aprendes a hacerlo</b><small>sin depender de nadie</small></span></a><a class="aviso-flota af-cab af-notas" data-wa data-msg="Hola MEXVIRA, me interesa la capacitación para manejar mis redes." href="#" style="--x:75.6%;--y:72%;--w:35cqw;--h:26cqw;--r:3deg;--d:.8s;--dur:7s"><span><b>Mis notas</b><i class="lineas" aria-hidden="true"><s></s><s></s><s></s><s></s></i><em class="s">¡Yo puedo!</em></span></a></div></div></div>
     </div>
   </div>
-  <div class="seccion apretada">
+  <div data-tema="lima" data-formas="ensenar" class="seccion apretada">
     <div class="wrap g12 alinear-centro">
       <div class="col-7">
         <span class="eyebrow anim">Propósito</span>
@@ -1271,7 +1296,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="col-5 foto-lado anim"><img data-foto="img/fotos/equipo" data-respaldo="img/marketing/diseno.webp" alt="El equipo de MEXVIRA"></div>
     </div>
   </div>
-  <div class="seccion suave">
+  <div data-tema="salvia" data-formas="corazon" class="seccion suave">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Por qué elegirnos</span><h2>Trabajamos <em class="s">contigo</em>, no solo para ti.</h2></div>
       <div class="bento-nos">
@@ -1284,29 +1309,31 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       </div>
     </div>
   </div>
-  <div class="seccion">
+  <div data-tema="arena" data-formas="pasos" class="seccion">
     <div class="wrap g12">
       <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Valores</span><h2>Lo que nos guía.</h2><p>Ocho principios que aplicamos en cada proyecto, de la primera plática a la entrega.</p></div></div>
       <div class="col-8"><ol class="valores" id="valores"></ol></div>
     </div>
   </div>
-  <div class="seccion suave">
+  <div data-tema="lima" data-formas="likes" class="seccion suave">
     <div class="wrap g12 alinear-centro">
       <div class="col-4"><div class="encabezado pila anim"><span class="eyebrow">Reseñas</span><h2>Lo que dicen nuestros clientes</h2></div></div>
       <div class="col-8"><div class="grid g2" id="resenas"></div></div>
     </div>
   </div>
-  <div class="seccion suave" style="padding-top:0" id="bloqueMarcas" hidden>
+  <div data-tema="lima" class="seccion suave" style="padding-top:0" id="bloqueMarcas" hidden>
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Clientes</span><h2>Marcas que confían en nosotros</h2></div>
       <div class="marcas anim" id="marcas"></div>
     </div>
   </div>
+  <div data-tema="salvia" data-formas="chat" class="bloque-tira">
   <div class="wrap tira-wrap">
     <div class="tira anim">
       <div><h2>¿Quieres trabajar <em class="s">con nosotros</em>?</h2><p>Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p></div>
       <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza por WhatsApp</a>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1320,13 +1347,13 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/estrategia.webp" alt="Tablero con el plan de contenido del mes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero un plan de contenido para mi negocio." href="#" style="--x:27.78%;--y:79.11%;--w:34.83cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18l5-6 4 3 7-8M4 21h16"/></svg></i><span><b>Objetivo del mes</b><small>Más mensajes por WhatsApp</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:71.11%;--y:77.78%;--w:34.83cqw;--h:9.72cqw;--r:2.5deg;--d:0.8s;--dur:6.8s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span><b>Publicaciones</b><small>Lunes, miércoles y viernes</small></span></a></div></div></div>
     </div>
   </div>
-  <div class="seccion apretada">
+  <div data-tema="lima" data-formas="pasos" class="seccion apretada">
     <div class="wrap">
       <div class="encabezado anim"><span class="eyebrow">Paso a paso</span><h2>De la idea al plan, <em class="s">sin complicaciones</em>.</h2><p>Tú eliges lo que necesitas, platicamos por WhatsApp y arrancamos con objetivos y tiempos claros.</p></div>
       <div class="pasos" id="pasos"></div>
     </div>
   </div>
-  <div class="seccion suave">
+  <div data-tema="salvia" data-formas="preguntas" class="seccion suave">
     <div class="wrap g12">
       <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas.</h2><p>¿No encuentras tu pregunta? Escríbenos y te respondemos por WhatsApp.</p>
         <a class="btn btn-verde" data-wa data-msg="Hola MEXVIRA, tengo una pregunta." href="#" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pregunta por WhatsApp</a></div></div>
@@ -1352,7 +1379,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="cab-img anim" style="--mt:-19.69%"><div class="cab-marco"><img src="img/marketing/whatsapp.webp" alt="Conversación de WhatsApp con MEXVIRA, con un aviso que puedes tocar" width="900" height="1125" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/1125"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:20.00%;--y:29.69%;--w:29.50cqw;--h:10.61cqw;--r:-4deg;--d:0s;--dur:6.0s"><i class="af-ico af-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span><b>Cotiza por WhatsApp</b><small>sin compromiso</small></span></a></div></div></div>
     </div>
   </div>
-  <div class="seccion apretada">
+  <div data-tema="lima" data-formas="chat" class="seccion apretada">
     <div class="wrap contacto">
       <div class="grid col-izq" style="gap:20px">
         <div class="tarjeta anim">
@@ -1877,6 +1904,54 @@ function moverIndicador(){
 }
 addEventListener("resize", () => { document.querySelectorAll(".indicador").forEach(i => delete i.dataset.listo); moverIndicador(); });
 if(document.fonts) document.fonts.ready.then(moverIndicador);
+
+/* Formas decorativas por sección */
+(function(){
+  const F = {
+    circulo:'<circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="11"/>',
+    punto:'<circle cx="50" cy="50" r="48" fill="currentColor"/>',
+    estrella:'<path fill="currentColor" d="M50 0C55 35 65 45 100 50 65 55 55 65 50 100 45 65 35 55 0 50 35 45 45 35 50 0z"/>',
+    onda:'<path d="M4 50q12.5-26 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>',
+    arco:'<path d="M10 82a40 40 0 0 1 80 0" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+    mas:'<path d="M50 12v76M12 50h76" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>',
+    corazon:'<path fill="currentColor" d="M50 88S10 63 3 38C-2 19 11 6 26 6c10 0 18 6 24 15 6-9 14-15 24-15 15 0 28 13 23 32-7 25-47 50-47 50z"/>',
+    burbuja:'<path fill="currentColor" d="M16 10h68a12 12 0 0 1 12 12v42a12 12 0 0 1-12 12H46L24 94V76h-8A12 12 0 0 1 4 64V22a12 12 0 0 1 12-12z"/><g fill="#FAF8F2"><circle cx="30" cy="43" r="6"/><circle cx="50" cy="43" r="6"/><circle cx="70" cy="43" r="6"/></g>',
+    play:'<circle cx="50" cy="50" r="48" fill="currentColor"/><path fill="#FAF8F2" d="M40 30l32 20-32 20z"/>',
+    check:'<rect x="6" y="6" width="88" height="88" rx="22" fill="currentColor"/><path d="M28 52l15 15 30-32" fill="none" stroke="#FAF8F2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
+    cursor:'<path fill="currentColor" stroke="#FAF8F2" stroke-width="5" stroke-linejoin="round" d="M18 6l64 40-28 6 16 32-13 6-16-32-23 20z"/>',
+    ventana:'<rect x="5" y="12" width="90" height="76" rx="12" fill="none" stroke="currentColor" stroke-width="8"/><path d="M5 34h90" stroke="currentColor" stroke-width="8"/><g fill="currentColor"><circle cx="19" cy="23" r="4"/><circle cx="31" cy="23" r="4"/><circle cx="43" cy="23" r="4"/></g>',
+    flecha:'<path d="M8 70C20 30 60 18 84 40" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M66 22l20 18-24 12" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+    camara:'<rect x="6" y="24" width="88" height="64" rx="14" fill="currentColor"/><path fill="currentColor" d="M34 24l8-12h16l8 12z"/><circle cx="50" cy="56" r="18" fill="none" stroke="#FAF8F2" stroke-width="8"/>',
+    puntos:'<g fill="currentColor">' + [15,50,85].map(y => [15,50,85].map(x => `<circle cx="${x}" cy="${y}" r="8"/>`).join("")).join("") + '</g>',
+    pildora:'<rect x="4" y="30" width="92" height="40" rx="20" fill="currentColor"/>'
+  };
+  const L = "var(--lime)", V = "var(--g700)", N = "var(--g900)", S = "var(--sage)", R = "#F4B6C2", B = "#FAF8F2";
+  /* [forma, x%, y%, tamaño px, color, giro] */
+  const SETS = {
+    likes:[["corazon",2,22,70,R,-14],["estrella",97,16,48,V,0],["burbuja",98,72,86,B,8],["punto",3,82,24,V,0],["circulo",95,44,56,S,0]],
+    servicios:[["play",1.5,14,78,V,-8],["onda",96,6,130,L,-6],["estrella",98,52,42,N,10],["arco",2,72,104,S,-20],["puntos",96,90,72,V,0]],
+    calendario:[["check",97,12,72,V,10],["pildora",1,24,96,L,-24],["mas",2.5,86,42,V,0],["circulo",97,80,84,L,0]],
+    ensenar:[["estrella",3,16,52,L,0],["onda",95,8,130,S,8],["circulo",97,72,92,V,0],["punto",5,86,20,L,0],["arco",2,56,90,V,30]],
+    web:[["cursor",97,20,58,N,-6],["ventana",1.5,14,116,V,-8],["estrella",4,82,42,V,0],["circulo",97,82,72,B,0],["mas",95,52,34,V,0]],
+    pasos:[["flecha",96,10,114,V,0],["punto",3,16,28,L,0],["arco",3,76,96,L,-14],["estrella",97,76,46,N,0],["mas",1.5,46,38,S,0]],
+    foto:[["camara",97,10,84,V,10],["estrella",3,12,48,L,0],["pildora",1,58,86,S,60],["corazon",97,58,52,R,12],["puntos",3,92,62,V,0]],
+    corazon:[["corazon",3,14,58,R,-10],["circulo",97,16,82,L,0],["onda",2,86,116,V,-4],["estrella",97,84,42,N,0]],
+    preguntas:[["burbuja",96,12,84,V,8],["burbuja",3,80,62,L,-8],["estrella",4,16,38,N,0],["punto",96,86,26,L,0]],
+    chat:[["burbuja",97,14,84,V,8],["corazon",3,16,48,R,-12],["onda",95,88,116,S,4],["estrella",3,80,46,V,0]]
+  };
+  const io2 = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("ver"); io2.unobserve(e.target); } }), {threshold:.1}) : null;
+  document.querySelectorAll("[data-formas]").forEach(sec => {
+    const set = SETS[sec.dataset.formas]; if(!set) return;
+    const lima = sec.dataset.tema === "lima";
+    const html = set.map(([f,x,y,t,c,r],i) => {
+      if(lima && c === L) c = B;
+      return `<span class="forma entra" style="--x:${x}%;--y:${y}%;--s:${t}px;--c:${c};--r:${r}deg;--d:${-i*1.7}s;--dur:${7+i%3*1.5}s;transition-delay:${i*.12}s"><svg viewBox="0 0 100 100">${F[f]}</svg></span>`;
+    }).join("");
+    sec.insertAdjacentHTML("afterbegin", `<div class="formas" aria-hidden="true">${html}</div>`);
+    const caja = sec.firstElementChild;
+    if(io2 && !reducir) io2.observe(caja); else caja.classList.add("ver");
+  });
+})();
 
 /* Plataformas interactivas */
 (function(){
