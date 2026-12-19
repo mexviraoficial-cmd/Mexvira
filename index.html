@@ -941,6 +941,131 @@ nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:trans
 
 @media(max-width:700px){.bloque-cta{padding-top:40px}.bloque-cta>.wrap{padding-bottom:56px!important}}
 
+/* ===== Inicio dinámico: bandas con video, carrusel, mosaico y cintas ===== */
+.bm-fondo{position:absolute;inset:0;z-index:-1;background:var(--g900)}
+.bm-fondo video{width:100%;height:100%;object-fit:cover;display:block}
+.bm-fondo::after{content:"";position:absolute;inset:0;background:rgba(20,41,31,.8)}
+.banda-media{position:relative;isolation:isolate;overflow:hidden;background:var(--g900);color:var(--paper);padding:128px 0 88px}
+.frase{font-family:var(--display);font-weight:800;text-transform:uppercase;text-align:center;font-size:clamp(2.5rem,7.4vw,6.6rem);line-height:.94;letter-spacing:-.035em;max-width:13ch;margin:0 auto 128px;color:var(--paper)}
+.frase .pal{display:inline-block;opacity:.16;transform:translateY(.12em);transition:opacity .5s var(--curva),transform .6s var(--curva),color .5s}
+.frase .pal.on{opacity:1;transform:none}
+.frase .pal.clave.on{color:var(--lime)}
+.carrusel-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.carrusel-cab .eyebrow{color:var(--lime)}
+.carrusel-cab h2{font-size:clamp(1.9rem,3.6vw,3rem);max-width:18ch;margin:0;color:var(--paper)}
+.carrusel-cab h2 em.s{color:var(--lime)}
+.car-ctrl{display:flex;gap:10px;flex:none}
+.car-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(250,248,242,.3);background:none;color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s var(--curva)}
+.car-btn:hover{background:var(--lime);color:var(--g900);border-color:var(--lime);transform:scale(1.06)}
+.car-btn svg{width:22px;height:22px}
+.car-btn:disabled{opacity:.35;pointer-events:none}
+.carrusel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(24px,calc((100vw - 1312px)/2 + 24px));padding:8px max(24px,calc((100vw - 1312px)/2 + 24px)) 28px;scrollbar-width:none;cursor:grab;outline:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel.arrastrando{cursor:grabbing;scroll-snap-type:none}
+.carrusel.arrastrando a{pointer-events:none}
+.car-card{position:relative;flex:none;width:clamp(264px,25vw,350px);aspect-ratio:3/4.2;border-radius:24px;overflow:hidden;scroll-snap-align:start;color:var(--paper);background:var(--g700);
+  opacity:0;clip-path:inset(0 0 0 60% round 24px);transition:opacity .8s var(--curva),clip-path 1s var(--curva),transform .5s var(--curva)}
+.carrusel.ver .car-card{opacity:1;clip-path:inset(0 0 0 0 round 24px)}
+.car-card:hover{transform:translateY(-6px)}
+.car-card>img,.car-card>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--curva)}
+.car-card:hover>img,.car-card:hover>video{transform:scale(1.07)}
+.car-num{position:absolute;left:16px;top:16px;font-family:var(--serif,inherit);font-style:italic;font-size:.95rem;background:rgba(20,41,31,.7);backdrop-filter:blur(6px);color:var(--paper);border-radius:999px;padding:4px 12px}
+.car-video{position:absolute;right:16px;top:16px;display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:var(--g900);border-radius:999px;padding:4px 10px}
+.car-video::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g900);animation:latido 1.4s ease-in-out infinite}
+@keyframes latido{50%{opacity:.25}}
+.car-txt{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(20,41,31,.9);backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px}
+.car-txt h3{margin:0 0 4px;font-family:var(--display);font-size:1.3rem;color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.car-txt h3 svg{width:18px;height:18px;color:var(--lime);transition:transform .4s var(--curva)}
+.car-card:hover .car-txt h3 svg{transform:translate(3px,-3px)}
+.banda-media .car-txt p{margin:0;font-size:.92rem;line-height:1.45;color:rgba(250,248,242,.75);text-align:left}
+.car-card.final{background:var(--lime);color:var(--g900);display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.car-card.final b{font-family:var(--display);font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.02;letter-spacing:-.02em}
+.car-card.final span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--g900);color:var(--lime);align-self:flex-end;transition:transform .4s var(--curva)}
+.car-card.final:hover span{transform:rotate(-45deg)}
+.car-card.final svg{width:26px;height:26px}
+.car-prog{height:3px;border-radius:3px;background:rgba(250,248,242,.15);overflow:hidden}
+.car-prog i{display:block;height:100%;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(.2);transition:transform .2s}
+
+.banda-mosaico{position:relative;isolation:isolate;overflow:hidden;background:var(--g700);color:var(--paper);min-height:760px;display:flex;align-items:center}
+.mosaico{position:absolute;z-index:-1;top:-30%;bottom:-30%;left:-5%;width:48%;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;rotate:-14deg}
+.mo-col{overflow:hidden}
+.mo-pista{display:flex;flex-direction:column;gap:22px;animation:moSube 46s linear infinite}
+.mo-col.baja .mo-pista{animation-direction:reverse;animation-duration:54s}
+.mo-pista img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:2px solid var(--lime);background:var(--g900)}
+@keyframes moSube{to{transform:translateY(-50%)}}
+.mo-texto{display:flex;justify-content:flex-end;width:100%}
+.mo-caja{width:min(100%,580px);padding:104px 0}
+.mo-caja .eyebrow{color:var(--lime)}
+.mo-caja h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,4.4vw,4rem);line-height:.98;letter-spacing:-.03em;color:var(--paper);margin:0 0 20px}
+.mo-caja h2 em.s{display:block;color:var(--lime);text-transform:none;font-weight:400;letter-spacing:-.01em}
+.banda-mosaico .mo-caja p{color:rgba(250,248,242,.78);font-size:1.05rem;text-align:left}
+.mo-lista{list-style:none;margin:28px 0;padding:0;display:grid;gap:18px}
+.mo-lista li{display:flex;gap:16px;align-items:flex-start}
+.mo-lista i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--g900)}
+.mo-lista i svg{width:22px;height:22px}
+.mo-lista b{display:block;font-family:var(--display);font-size:1.12rem}
+.mo-lista span{display:block;color:rgba(250,248,242,.72);font-size:.96rem}
+.mo-botones{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.mo-link{color:var(--paper);font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-flex;gap:6px;align-items:center}
+.mo-link svg{width:16px;height:16px}
+
+.banda-cinta{background:var(--g900);color:var(--paper);padding:96px 0 88px;overflow:hidden}
+.cinta-cab{margin-bottom:40px}
+.cinta-cab .eyebrow{color:var(--lime)}
+.cinta-cab h2{color:var(--paper);font-size:clamp(1.9rem,3.6vw,3rem);margin:0;max-width:20ch}
+.cinta-cab h2 em.s{color:var(--lime)}
+.cinta{overflow:hidden}
+.cinta-pista{display:flex;width:max-content;animation:cintaCorre var(--t,40s) linear infinite}
+.cinta-pista.inversa{animation-direction:reverse}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+@keyframes cintaCorre{to{transform:translateX(-50%)}}
+.cinta-txt{margin-bottom:28px}
+.cinta-txt span{display:flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,5.2rem);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.cinta-txt span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--paper)}
+.cinta-txt svg{width:.5em;height:.5em;color:var(--lime);flex:none}
+.cinta-img .cinta-pista{gap:18px;padding-right:18px}
+.c-tile{position:relative;flex:none;width:clamp(220px,22vw,320px);aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--g700)}
+.c-tile img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--curva)}
+.c-tile:hover img{transform:scale(1.08)}
+.c-tile span{position:absolute;left:10px;bottom:10px;font-size:.8rem;font-weight:600;background:rgba(20,41,31,.85);color:var(--paper);border-radius:999px;padding:5px 12px}
+.clientes{margin-top:64px}
+.clientes h3{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,248,242,.6);margin:0 0 20px}
+.cinta-logos .cinta-pista{gap:16px;padding-right:16px}
+.c-logo{flex:none;display:grid;place-items:center;width:210px;height:116px;border-radius:18px;background:var(--paper);color:var(--g900);padding:14px;text-align:center;font-size:.8rem;text-decoration:none;transition:transform .4s var(--curva)}
+.c-logo:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.c-logo img{max-width:100%;max-height:86px;object-fit:contain}
+.c-logo.vacio{background:transparent;border:1.5px dashed rgba(250,248,242,.3);color:rgba(250,248,242,.75)}
+.c-logo.vacio .marcador{color:var(--g900)}
+
+.banda-cta{position:relative;isolation:isolate;overflow:hidden;color:var(--paper);padding:150px 0;text-align:center}
+.banda-cta .bm-fondo::after{background:rgba(20,41,31,.74)}
+.cta-txt h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,5.4rem);line-height:.95;letter-spacing:-.035em;max-width:14ch;margin:24px auto 20px;color:var(--paper)}
+.cta-txt h2 em.s{color:var(--lime);text-transform:none;font-weight:400}
+.banda-cta .cta-txt p{color:rgba(250,248,242,.8);font-size:1.1rem;text-align:center;margin:0 auto 32px}
+.cta-txt .botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+@media(max-width:900px){
+  .banda-mosaico{flex-direction:column;min-height:0}
+  .mosaico{position:relative;top:auto;bottom:auto;left:-15%;width:130%;height:380px;margin-top:-40px;rotate:-10deg;z-index:0}
+  .mo-caja{padding:24px 0 72px}
+}
+@media(max-width:700px){
+  .banda-media{padding:88px 0 56px}
+  .frase{margin-bottom:80px}
+  .carrusel-cab{align-items:flex-start;flex-direction:column}
+  .car-ctrl{display:none}
+  .car-card{width:78vw}
+  .banda-cinta{padding:64px 0}
+  .c-logo{width:170px;height:96px}
+  .banda-cta{padding:104px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .mo-pista,.cinta-pista{animation:none}
+  .cinta{overflow-x:auto}
+  .frase .pal{opacity:1;transform:none;transition:none}
+  .car-card{opacity:1;clip-path:none;transition:none}
+}
+
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
@@ -1044,7 +1169,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-tema="lima" data-formas="likes" class="plataformas anim" id="plataformas">
+  <div data-formas="likes" class="plataformas anim" id="plataformas">
     <div class="wrap">
       <p>Trabajamos en las plataformas donde están tus clientes. <b>Toca una para ver lo que hacemos ahí.</b></p>
       <div class="pl-tabs" role="tablist" aria-label="Plataformas">
@@ -1054,47 +1179,26 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-tema="salvia" data-formas="servicios" class="seccion apretada">
+  <div class="banda-media" id="bandaServicios">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/portada.jpg" data-src="img/video/equipo.mp4" data-src-cel="img/video/equipo-cel.mp4"></video></div>
     <div class="wrap">
-      <div class="encabezado anim">
+      <h2 class="frase" id="frase">Hacemos que tu negocio se vea, se siga y se venda.</h2>
+    </div>
+    <div class="wrap carrusel-cab">
+      <div>
         <span class="eyebrow">Servicios</span>
         <h2>Todo lo que tu negocio necesita para <em class="s">crecer en digital</em>.</h2>
-        <p>Un solo equipo para tu estrategia, tus redes, tu contenido y tu página web.</p>
       </div>
-      <div class="bento">
-        <a class="celda c-4 anim" href="#servicios?cat=redes">
-          <div class="arte"><div class="a-feed-perfil"><i></i><b></b><s></s><s></s><u>Enviar mensaje</u></div><div class="a-feed"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-          <div class="txt"><h3>Redes sociales <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.</p></div>
-        </a>
-        <a class="celda c-2 verde anim" href="#servicios?cat=tiktok">
-          <div class="arte"><div class="a-tiktok"><i></i><i></i><i></i><b></b><s></s><em></em></div></div>
-          <div class="txt"><h3>TikTok y Reels <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Ideas, guiones, grabación y edición de video corto.</p></div>
-        </a>
-        <a class="celda c-2 anim" href="#servicios?cat=contenido">
-          <div class="arte"><div class="a-camara"><i></i><b>REC</b></div></div>
-          <div class="txt"><h3>Contenido <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Foto, video y diseño gráfico con la imagen de tu marca.</p></div>
-        </a>
-        <a class="celda c-2 anim" href="#servicios?cat=web">
-          <div class="arte"><div class="a-web"><div class="barra"><i></i><i></i><i></i></div><div class="hero-m"><b></b><s></s><u></u></div><div class="filas"><span></span><span></span><span></span></div></div></div>
-          <div class="txt"><h3>Páginas web <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Rápidas, claras y listas para recibir pedidos por WhatsApp.</p></div>
-        </a>
-        <a class="celda c-2 verde anim" href="#servicios?cat=publicidad">
-          <div class="arte"><div class="a-ads"><i></i><i></i><i></i><b></b><span><svg><use href="#i-pin"/></svg>Mérida</span><span><svg><use href="#i-gente"/></svg>Tu público</span><span><svg><use href="#i-chat"/></svg>Mensajes</span></div></div>
-          <div class="txt"><h3>Publicidad <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Anuncios en Meta y TikTok para llegar a clientes de tu zona.</p></div>
-        </a>
-        <a class="celda c-3 anim" href="#servicios?cat=asesoria">
-          <div class="arte"><div class="a-check"><span class="ok">Diagnóstico de tus redes</span><span class="ok">Objetivos y plan de acción</span><span>Capacitación para tu equipo</span></div></div>
-          <div class="txt"><h3>Asesoría y capacitación <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Un plan claro y las herramientas para que manejes tu presencia digital.</p></div>
-        </a>
-        <a class="celda c-3 anim" href="#servicios?cat=marca">
-          <div class="arte"><div class="a-marca"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="txt"><h3>Marca e identidad <svg aria-hidden="true"><use href="#i-diag"/></svg></h3><p>Logo, colores y tipografías para que tu negocio se reconozca a primera vista.</p></div>
-        </a>
+      <div class="car-ctrl">
+        <button class="car-btn" type="button" data-dir="-1" aria-label="Anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="car-btn" type="button" data-dir="1" aria-label="Siguiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
+    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Servicios, desliza para ver más"></div>
+    <div class="wrap"><div class="car-prog" aria-hidden="true"><i id="carProg"></i></div></div>
   </div>
 
-  <div data-tema="arena" data-formas="calendario" class="seccion">
+  <div data-formas="calendario" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Organización</span>
@@ -1143,22 +1247,28 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-formas="ensenar" class="seccion oscuro">
-    <div class="wrap manifiesto">
-      <div class="anim">
-        <span class="eyebrow">Nuestra diferencia</span>
-        <h2>No solo lo hacemos por ti. <em class="s">Te enseñamos a hacerlo.</em></h2>
-        <p>Queremos que entiendas las herramientas que usas y que puedas mantener activa tu presencia digital sin depender siempre de una agencia.</p>
-      </div>
-      <div class="puntos">
-        <div class="punto anim"><i><svg aria-hidden="true"><use href="#i-libro"/></svg></i><div><h3>Aprendes mientras trabajamos</h3><p>Te explicamos cómo publicar, responder y actualizar tus perfiles.</p></div></div>
-        <div class="punto anim"><i><svg aria-hidden="true"><use href="#i-diana"/></svg></i><div><h3>Objetivos y tiempos claros</h3><p>Cada proyecto arranca con metas definidas, fechas y responsables.</p></div></div>
-        <div class="punto anim"><i><svg aria-hidden="true"><use href="#i-escudo"/></svg></i><div><h3>Transparencia total</h3><p>Te decimos qué incluye cada servicio, sus alcances y sus límites.</p></div></div>
+  <div class="banda-mosaico">
+    <div class="mosaico" aria-hidden="true">
+      <div class="mo-col"><div class="mo-pista" data-imgs="redes,foto,web,reels"></div></div>
+      <div class="mo-col baja"><div class="mo-pista" data-imgs="capacitacion,estrategia,ads,diseno"></div></div>
+      <div class="mo-col"><div class="mo-pista" data-imgs="whatsapp,reels,redes,capacitacion"></div></div>
+    </div>
+    <div class="wrap mo-texto">
+      <div class="mo-caja">
+        <span class="eyebrow anim">Nuestra diferencia</span>
+        <h2 class="anim">No solo lo hacemos por ti. <em class="s">Te enseñamos a hacerlo.</em></h2>
+        <p class="anim">Queremos que entiendas las herramientas que usas y que puedas mantener activa tu presencia digital sin depender siempre de una agencia.</p>
+        <ul class="mo-lista">
+          <li class="anim"><i><svg aria-hidden="true"><use href="#i-libro"/></svg></i><div><b>Aprendes mientras trabajamos</b><span>Te explicamos cómo publicar, responder y actualizar tus perfiles.</span></div></li>
+          <li class="anim"><i><svg aria-hidden="true"><use href="#i-diana"/></svg></i><div><b>Objetivos y tiempos claros</b><span>Cada proyecto arranca con metas definidas, fechas y responsables.</span></div></li>
+          <li class="anim"><i><svg aria-hidden="true"><use href="#i-escudo"/></svg></i><div><b>Transparencia total</b><span>Te decimos qué incluye cada servicio, sus alcances y sus límites.</span></div></li>
+        </ul>
+        <div class="mo-botones anim"><a class="btn" data-wa data-msg="Hola MEXVIRA, me interesa que me enseñen a manejar mis redes." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero aprender</a><a class="mo-link" href="#nosotros">Conoce cómo trabajamos <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
       </div>
     </div>
   </div>
 
-  <div data-tema="lima" data-formas="web" class="seccion">
+  <div data-formas="web" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Páginas web</span>
@@ -1170,7 +1280,7 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-tema="salvia" data-formas="pasos" class="seccion">
+  <div data-formas="pasos" class="seccion suave">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Proceso</span>
@@ -1185,7 +1295,18 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-tema="arena" data-formas="foto" class="seccion">
+  <div class="banda-cinta">
+    <div class="wrap cinta-cab">
+      <span class="eyebrow">Proyectos</span>
+      <h2>Esto es lo que <em class="s">hacemos</em>, y con quién.</h2>
+    </div>
+    <div class="cinta cinta-txt" aria-hidden="true"><div class="cinta-pista" data-vel="40"></div></div>
+    <div class="cinta cinta-img"><div class="cinta-pista inversa" data-vel="55" id="cintaImg"></div></div>
+    <div class="wrap clientes"><h3>Con quiénes trabajamos</h3></div>
+    <div class="cinta cinta-logos"><div class="cinta-pista" data-vel="35" id="cintaLogos"></div></div>
+  </div>
+
+  <div data-formas="foto" class="seccion">
     <div class="wrap">
       <div class="encabezado anim">
         <span class="eyebrow">Galería</span>
@@ -1196,18 +1317,17 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     </div>
   </div>
 
-  <div data-tema="lima" data-formas="likes" class="bloque-cta">
-  <div class="wrap" style="padding-bottom:96px">
-    <div class="cta anim">
-      <span class="pill"><i></i>Respuesta por WhatsApp</span>
-      <h2 style="margin-top:20px">¿Listo para que más clientes <em class="s">te encuentren</em>?</h2>
-      <p>Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p>
-      <div class="botones">
-        <a class="btn" data-wa data-msg="Hola MEXVIRA, quiero que me ayuden con el marketing de mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+  <div class="banda-cta">
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/portada.jpg" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
+    <div class="wrap cta-txt">
+      <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
+      <h2 class="anim">¿Listo para que más clientes <em class="s">te encuentren</em>?</h2>
+      <p class="anim">Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p>
+      <div class="botones anim">
+        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero que me ayuden con el marketing de mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
         <a class="btn btn-fantasma" href="#servicios">Ver servicios</a>
       </div>
     </div>
-  </div>
   </div>
 </section>
 
@@ -1904,6 +2024,111 @@ function moverIndicador(){
 }
 addEventListener("resize", () => { document.querySelectorAll(".indicador").forEach(i => delete i.dataset.listo); moverIndicador(); });
 if(document.fonts) document.fonts.ready.then(moverIndicador);
+
+/* ===== Inicio dinámico ===== */
+(function(){
+  const flecha = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const estrella = '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 0C55 35 65 45 100 50 65 55 55 65 50 100 45 65 35 55 0 50 35 45 45 35 50 0z"/></svg>';
+  const cel = matchMedia("(max-width:700px)").matches;
+  const ahorro = navigator.connection && navigator.connection.saveData;
+
+  /* Frase que se ilumina palabra por palabra */
+  const frase = document.getElementById("frase");
+  if(frase){
+    const claves = ["vea,","siga","venda."];
+    frase.innerHTML = frase.textContent.trim().split(/\s+/).map(w => `<span class="pal${claves.includes(w) ? " clave" : ""}">${esc(w)}</span>`).join(" ");
+    const pals = [...frase.querySelectorAll(".pal")];
+    const pintar = () => {
+      if(reducir){ pals.forEach(p => p.classList.add("on")); return; }
+      const r = frase.getBoundingClientRect(), vh = innerHeight;
+      if(!r.height) return;
+      const prog = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .55)));
+      const n = Math.round(prog * pals.length);
+      pals.forEach((p,i) => p.classList.toggle("on", i < n));
+    };
+    addEventListener("scroll", pintar, {passive:true}); addEventListener("resize", pintar); addEventListener("hashchange", () => setTimeout(pintar, 80)); pintar();
+  }
+
+  /* Carrusel de servicios */
+  const CARRUSEL = [
+    {cat:"redes", t:"Redes sociales", d:"Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.", img:"img/marketing/redes.webp"},
+    {cat:"tiktok", t:"TikTok y Reels", d:"Ideas, guiones, grabación y edición de video corto.", vid:"equipo"},
+    {cat:"contenido", t:"Contenido", d:"Foto, video y diseño gráfico con la imagen de tu marca.", img:"img/marketing/foto.webp"},
+    {cat:"web", t:"Páginas web", d:"Rápidas, claras y listas para recibir pedidos por WhatsApp.", vid:"laptop"},
+    {cat:"publicidad", t:"Publicidad", d:"Anuncios en Meta y TikTok para llegar a clientes de tu zona.", img:"img/marketing/ads.webp"},
+    {cat:"marca", t:"Marca e identidad", d:"Logo, colores y tipografías para que tu negocio se reconozca a primera vista.", vid:"diseno"},
+    {cat:"asesoria", t:"Asesoría y capacitación", d:"Un plan claro y las herramientas para que manejes tu presencia digital.", img:"img/marketing/capacitacion.webp"}
+  ];
+  const car = document.getElementById("carrusel");
+  if(car){
+    car.innerHTML = CARRUSEL.map((c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}" style="transition-delay:${i*.08}s">
+      ${c.vid ? `<video muted loop playsinline preload="none" poster="img/video/${c.vid}-cel.jpg" data-src="img/video/${c.vid}-cel.mp4"></video><span class="car-video">Video</span>` : `<img src="${c.img}" alt="" loading="lazy" width="900" height="1125">`}
+      <span class="car-num">0${i+1}</span>
+      <div class="car-txt"><h3>${esc(c.t)}${flecha}</h3><p>${esc(c.d)}</p></div></a>`).join("")
+      + `<a class="car-card final" href="#servicios" style="transition-delay:${CARRUSEL.length*.08}s"><b>Ver todos los servicios y paquetes</b><span>${flecha}</span></a>`;
+    const prog = document.getElementById("carProg"), btns = document.querySelectorAll(".car-btn");
+    const paso = () => (car.querySelector(".car-card").offsetWidth + 20);
+    const act = () => {
+      const max = car.scrollWidth - car.clientWidth, x = car.scrollLeft;
+      const vis = car.clientWidth / car.scrollWidth;
+      prog.style.transform = `translateX(${max ? (x / max) * (1 - vis) * 100 / vis : 0}%) scaleX(1)`;
+      prog.style.width = (vis * 100) + "%";
+      btns[0].disabled = x < 4; btns[1].disabled = x > max - 4;
+    };
+    car.addEventListener("scroll", act, {passive:true}); addEventListener("resize", act);
+    btns.forEach(b => b.addEventListener("click", () => car.scrollBy({left: paso() * +b.dataset.dir * (cel ? 1 : 2), behavior: reducir ? "auto" : "smooth"})));
+    car.addEventListener("keydown", e => { if(e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); car.scrollBy({left: paso() * (e.key === "ArrowRight" ? 1 : -1), behavior:"smooth"}); } });
+    /* arrastrar con el mouse */
+    let x0 = 0, s0 = 0, abajo = false, movio = false;
+    car.addEventListener("pointerdown", e => { if(e.pointerType !== "mouse") return; abajo = true; movio = false; x0 = e.clientX; s0 = car.scrollLeft; });
+    addEventListener("pointermove", e => { if(!abajo) return; const dx = e.clientX - x0; if(Math.abs(dx) > 5){ movio = true; car.classList.add("arrastrando"); } if(movio) car.scrollLeft = s0 - dx; });
+    addEventListener("pointerup", () => { if(!abajo) return; abajo = false; if(movio){ const p = paso(); car.classList.remove("arrastrando"); car.scrollTo({left: Math.round(car.scrollLeft / p) * p, behavior:"smooth"}); } });
+    car.addEventListener("click", e => { if(movio){ e.preventDefault(); movio = false; } }, true);
+    car.addEventListener("dragstart", e => e.preventDefault());
+    if("IntersectionObserver" in window && !reducir){ const o = new IntersectionObserver(es => { if(es[0].isIntersecting){ car.classList.add("ver"); o.disconnect(); } }, {threshold:.15}); o.observe(car); } else car.classList.add("ver");
+    car.scrollLeft = 0; requestAnimationFrame(act); setTimeout(act, 400);
+  }
+
+  /* Mosaico inclinado */
+  document.querySelectorAll(".mo-pista").forEach(p => {
+    const imgs = p.dataset.imgs.split(",").map(n => `<img src="img/marketing/${n}.webp" alt="" loading="lazy" width="900" height="1125">`).join("");
+    p.innerHTML = imgs + imgs;
+  });
+
+  /* Cintas en movimiento */
+  const TIPOS = ["Redes sociales","TikTok y Reels","Páginas web","Fotografía","Diseño gráfico","Publicidad","Capacitación"];
+  /* Clientes reales. Para agregar: {nombre:"Marca", logo:"img/clientes/archivo.webp", url:"enlace"} */
+  const CLIENTES = [
+    {nombre:"Esta Perrón", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
+  ];
+  const txt = document.querySelector(".cinta-txt .cinta-pista");
+  if(txt){ const h = TIPOS.map(t => `<span>${esc(t)}${estrella}</span>`).join(""); txt.innerHTML = h + h; }
+  const ci = document.getElementById("cintaImg");
+  if(ci){ const h = GALERIA.map(g => `<div class="c-tile"><img src="${esc(g.f)}" alt="${esc(g.t)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.t)}</span></div>`).join(""); ci.innerHTML = h + h.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"'); }
+  const cl = document.getElementById("cintaLogos");
+  if(cl){
+    const reales = CLIENTES.map(c => `<a class="c-logo" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.nombre)}"><img src="${esc(c.logo)}" alt="${esc(c.nombre)}" loading="lazy"></a>`);
+    const faltan = Math.max(0, 5 - CLIENTES.length);
+    const vacios = Array.from({length:faltan}, () => `<div class="c-logo vacio">${marc("[PENDIENTE: logo de cliente]")}</div>`);
+    const h = [...reales, ...vacios].join("");
+    cl.innerHTML = h + h + h;
+  }
+  document.querySelectorAll(".cinta-pista").forEach(p => p.style.setProperty("--t", (p.dataset.vel || 40) + "s"));
+
+  /* Videos de fondo y de tarjetas: solo se reproducen cuando se ven */
+  const vids = [...document.querySelectorAll("#inicio video[data-src]")];
+  if(!reducir && !ahorro && "IntersectionObserver" in window){
+    const ov = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if(e.isIntersecting && document.getElementById("inicio").classList.contains("activa")){
+        if(!v.src) v.src = (cel && v.dataset.srcCel) || v.dataset.src;
+        v.play().catch(() => {});
+      } else v.pause();
+    }), {threshold:.2});
+    vids.forEach(v => ov.observe(v));
+    addEventListener("hashchange", () => { if(!document.getElementById("inicio").classList.contains("activa")) vids.forEach(v => v.pause()); });
+  }
+})();
 
 /* Formas decorativas por sección */
 (function(){
