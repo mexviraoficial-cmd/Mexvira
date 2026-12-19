@@ -789,6 +789,18 @@ nav.menu a,nav.tabs a{position:relative;z-index:1;transition:color .35s var(--cu
 nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:transparent;color:var(--g900);font-weight:600}
 @media (prefers-reduced-motion: reduce){.indicador{transition:none!important;opacity:1!important}}
 
+/* Ejemplo real */
+.demo-real{display:block}
+.demo-real .demo-win{height:214px}
+.demo-real img{width:100%;height:calc(100% - 26px);object-fit:cover;object-position:top}
+.etq-real{background:var(--lime);border-color:var(--lime);color:var(--g900)}
+/* Trabajo destacado a lo ancho */
+@media(min-width:900px){#listaPortafolio .trabajo:only-child{display:grid;grid-template-columns:7fr 5fr;align-items:center}
+  #listaPortafolio .trabajo:only-child .foto{aspect-ratio:16/10;border-bottom:0;border-right:1px solid var(--line)}
+  #listaPortafolio .trabajo:only-child .cuerpo{padding:40px;gap:8px}
+  #listaPortafolio .trabajo:only-child h3{font-size:1.8rem}
+  #listaPortafolio .trabajo:only-child p{font-size:1.02rem}}
+#listaPortafolio .trabajo .foto img{object-position:top}
 /* Párrafos justificados */
 main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
 .encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
@@ -1095,23 +1107,28 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
     <div class="wrap cab-grid"><div>
       <span class="pill anim"><i></i>Ejemplos</span>
       <h1 class="anim">Páginas que <em class="s">hacemos</em>.</h1>
-      <p class="anim">Así puede verse la página de tu negocio. Son diseños de muestra: cada página la hacemos con tu marca, tus fotos y tu información.</p></div>
+      <p class="anim">Mira una página real que ya hicimos y diseños de muestra para distintos giros.</p></div>
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/web.webp" alt="Página web adaptada a laptop y celular, con un aviso que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=web" style="--x:22.67%;--y:13.78%;--w:29.28cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Se ve bien en celular</b><small>y en computadora</small></span></a></div></div></div>
     </div>
   </div>
   <div class="seccion apretada">
     <div class="wrap">
-      <div class="grid g3" id="ejemplos"></div>
+      <div class="encabezado anim">
+        <span class="eyebrow">Portafolio</span>
+        <h2>Trabajos para clientes</h2>
+        <p>Páginas reales que ya están funcionando para negocios de Mérida.</p>
+      </div>
+      <div class="grid" id="listaPortafolio"></div>
     </div>
   </div>
   <div class="seccion" style="padding-top:0">
     <div class="wrap">
       <div class="encabezado anim">
-        <span class="eyebrow">Portafolio</span>
-        <h2>Trabajos para clientes</h2>
-        <p>Negocios a los que les hemos ayudado.</p>
+        <span class="eyebrow">Diseños de muestra</span>
+        <h2>Ideas para <em class="s">tu giro</em>.</h2>
+        <p>Cada página la hacemos con tu marca, tus fotos y tu información.</p>
       </div>
-      <div class="grid g3" id="listaPortafolio"></div>
+      <div class="grid g3" id="ejemplos"></div>
     </div>
   </div>
 </section>
@@ -1405,7 +1422,9 @@ const GALERIA = [
 ];
 /* Portafolio real. Ejemplo: {f:"trabajo-1", cliente:"Cafetería X", tipo:"Redes sociales", resultado:"Qué se logró"}
    f = foto en img/portafolio/. Mientras esté vacío se muestra un aviso. */
-const PORTAFOLIO = [];
+const PORTAFOLIO = [
+  {f:"estaperron", cliente:"Esta Perrón", tipo:"Página web", resultado:"Tienda de alimento para mascotas en Mérida: catálogo con precios, carrito y pedidos por WhatsApp.", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
+];
 /* Reseñas reales, copiadas tal cual. Ejemplo: {nombre:"Ana López", texto:"...", estrellas:5} */
 const RESENAS = [];
 const ENLACE_RESENAS = "";   // enlace a tus reseñas de Google o Facebook -> [MARCADOR]
@@ -1413,6 +1432,9 @@ const ENLACE_RESENAS = "";   // enlace a tus reseñas de Google o Facebook -> [M
 const MARCAS = [];
 /* Ejemplos de páginas web (diseños de muestra). a = color principal, b = acento, c = fondo claro */
 const EJEMPLOS = [
+  {real:true, titulo:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida",
+   desc:"Catálogo con más de 120 productos con precio, buscador, carrito y pedidos por WhatsApp.",
+   foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/", dominio:"estaperron"},
   {titulo:"Tienda con catálogo", giro:"Boutiques, abarrotes, ferreterías, papelerías",
    desc:"Tus productos con foto y precio, buscador y carrito que manda el pedido a tu WhatsApp.",
    tema:{a:"#5B2A6E",b:"#C9558E",c:"#F7ECF2"}, tipo:"catalogo", titular:"Nueva temporada", dominio:"tutienda.mx"},
@@ -1535,12 +1557,20 @@ function maqueta(e){
       ${cuerpo}<span class="d-wa"></span>
     </div></div></div>`;
 }
-const tarjetaEjemplo = e => `<article class="tarjeta ejemplo anim">${maqueta(e)}
+const tarjetaEjemplo = e => e.real ? `<article class="tarjeta ejemplo real anim">
+  <a class="demo demo-real" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Ver la página de ${esc(e.titulo)}"><div class="demo-win">
+    <div class="demo-barra"><i></i><i></i><i></i><span>${esc(e.dominio)}</span></div>
+    <img src="${esc(e.foto)}" alt="Portada de la página de ${esc(e.titulo)}" width="960" height="600" loading="lazy"></div></a>
+  <div class="cuerpo"><span class="etq etq-real">Página real</span>
+    <h3>${esc(e.titulo)}</h3><span class="para">Para: ${esc(e.giro)}</span><p>${esc(e.desc)}</p>
+    <div class="botones"><a class="btn btn-verde btn-chico" href="${esc(e.url)}" target="_blank" rel="noopener">Ver la página ${ico("i-diag")}</a>
+    <a class="btn btn-borde btn-chico" data-wa data-msg="${esc("Hola MEXVIRA, me gustó la página de " + e.titulo + ". Quiero una así para mi negocio.")}" href="#">${ico("i-wa")}Quiero una así</a></div></div></article>` :
+`<article class="tarjeta ejemplo anim">${maqueta(e)}
   <div class="cuerpo"><span class="etq">Diseño de muestra</span>
     <h3>${esc(e.titulo)}</h3><span class="para">Para: ${esc(e.giro)}</span><p>${esc(e.desc)}</p>
     <div class="botones"><a class="btn btn-verde btn-chico" data-wa data-msg="${esc("Hola MEXVIRA, me interesa una página web tipo " + e.titulo.toLowerCase() + " para mi negocio.")}" href="#">${ico("i-wa")}Quiero una así</a>
     <a class="btn btn-borde btn-chico" href="#servicios?cat=web">Ver paquetes</a></div></div></article>`;
-$("#ejemplos").innerHTML = EJEMPLOS.map(tarjetaEjemplo).join("");
+$("#ejemplos").innerHTML = EJEMPLOS.filter(e => !e.real).map(tarjetaEjemplo).join("");
 $("#ejemplosInicio").innerHTML = EJEMPLOS.slice(0,3).map(tarjetaEjemplo).join("");
 
 /* Pasos, valores, portafolio y reseñas */
@@ -1549,7 +1579,8 @@ $("#pasos").innerHTML = pasosHTML; $("#pasosInicio").innerHTML = pasosHTML;
 $("#valores").innerHTML = VALORES.map(v => `<li class="anim"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></li>`).join("");
 const tarjetaTrabajo = p => `<article class="tarjeta trabajo anim">
   <div class="foto"><img data-foto="img/portafolio/${esc(p.f)}" alt="${esc(p.tipo)} para ${esc(p.cliente)}"></div>
-  <div class="cuerpo"><span class="cat-tag" style="justify-self:start">${esc(p.tipo)}</span><h3>${esc(p.cliente)}</h3><p>${esc(p.resultado)}</p></div></article>`;
+  <div class="cuerpo"><span class="cat-tag" style="justify-self:start">${esc(p.tipo)}</span><h3>${esc(p.cliente)}</h3><p>${esc(p.resultado)}</p>
+  ${p.url ? `<a class="btn btn-borde btn-chico" style="justify-self:start;margin-top:8px" href="${esc(p.url)}" target="_blank" rel="noopener">Ver la página ${ico("i-diag")}</a>` : ""}</div></article>`;
 $("#listaPortafolio").innerHTML = PORTAFOLIO.length ? PORTAFOLIO.map(tarjetaTrabajo).join("") :
   `<div class="vacio-card anim" style="grid-column:1/-1"><h3>Muy pronto, trabajos reales de nuestros clientes.</h3>
    <p>Mientras tanto, mira los ejemplos de arriba o escríbenos para ver proyectos.</p><span class="marcador">[MARCADOR: agrega tus trabajos en PORTAFOLIO]</span>
