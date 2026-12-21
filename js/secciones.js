@@ -11,7 +11,7 @@ function tarjetaServicio(s){
   el.className = "tarjeta servicio anim";
   el.innerHTML = `
     <div class="s-img"><img src="img/marketing/${IMG_CAT[s.cat]}.webp" alt="" loading="lazy" width="900" height="900"></div>
-    <div class="cab"><span class="ico">${ico(cat.icono)}</span><span class="cat-tag">${esc(cat.nombre)}</span></div>
+    <div class="cab">${insignia(INS_SERV[s.id])}<span class="cat-tag">${esc(cat.nombre)}</span></div>
     <h3>${esc(s.nombre)}</h3>
     <p>${esc(s.desc)}</p>
     <ul>${s.incluye.map(x => "<li>" + ico("i-check") + esc(x) + "</li>").join("")}</ul>
@@ -91,7 +91,7 @@ visor.addEventListener("click", e => { if(e.target === visor) visor.close(); });
 const POR_PAGINA = 12;
 let filtroCat = "", mostrados = POR_PAGINA;
 $("#filtros").innerHTML = [{id:"",nombre:"Todos"}, ...CATEGORIAS].map(c =>
-  `<button class="filtro" type="button" data-cat="${c.id}" aria-pressed="false">${esc(c.nombre)}</button>`).join("");
+  `<button class="filtro" type="button" data-cat="${c.id}" aria-pressed="false">${c.id ? insignia(INS_CAT[c.id]) : ""}${esc(c.nombre)}</button>`).join("");
 $("#filtros").onclick = e => { const b = e.target.closest(".filtro"); if(!b) return; filtroCat = b.dataset.cat; mostrados = POR_PAGINA; pintarServicios(); };
 $("#buscar").oninput = () => { mostrados = POR_PAGINA; pintarServicios(); };
 $("#orden").onchange = pintarServicios;

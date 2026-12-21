@@ -31,7 +31,7 @@ function pintarDetalle(cat){
         <p class="anim">${esc(info.d)}</p>
         <div class="botones anim"><a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, me interesa ${esc(info.t.toLowerCase())} para mi negocio." href="#">${ico("i-wa")}Cotizar por WhatsApp</a><a class="btn btn-fantasma" href="#servPaquetes" data-ir="servPaquetes">Ver paquetes</a></div>
       </div>
-      <div class="sd-media anim">${media}<span class="sd-chip">${ico(icoCat(cat))}${esc(info.t)}</span></div>
+      <div class="sd-media anim">${media}<span class="sd-chip">${insignia(INS_CAT[cat])}${esc(info.t)}</span></div>
     </div>
   </div>
   <div class="seccion">

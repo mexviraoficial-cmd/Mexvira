@@ -1,0 +1,40 @@
+/* MEXVIRA · Insignias de color de servicios y categorías */
+.ins{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;
+  box-shadow:0 8px 18px -10px rgba(20,41,31,.55);transition:transform .45s var(--curva)}
+.ins svg{width:22px;height:22px}
+.ins-mini{position:absolute;right:-6px;bottom:-6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  border:2px solid #fff;transition:transform .45s var(--curva)}
+.ins-mini svg{width:11px;height:11px}
+/* Colores de cada plataforma o servicio */
+.ins.ins-ig,.ins-mini.ins-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);color:#fff}
+.ins.ins-fb,.ins-mini.ins-fb{background:#1877F2;color:#fff}
+.ins.ins-tt,.ins-mini.ins-tt{background:#111;color:#fff}
+.ins.ins-tt>svg{filter:drop-shadow(-1.5px -1px 0 #25F4EE) drop-shadow(1.5px 1px 0 #FE2C55)}
+.ins.ins-wa,.ins-mini.ins-wa{background:#25D366;color:#fff}
+.ins.ins-google{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(#4285F4 0 25%,#34A853 0 50%,#FBBC05 0 75%,#EA4335 0) border-box;border:3px solid transparent;color:#4285F4}
+.ins.ins-web,.ins-mini.ins-web{background:linear-gradient(135deg,#2563EB,#06B6D4);color:#fff}
+.ins.ins-grafica{background:linear-gradient(135deg,#F59E0B,#F97316);color:#fff}
+.ins.ins-libro{background:linear-gradient(135deg,#7C3AED,#C084FC);color:#fff}
+.ins.ins-foto{background:linear-gradient(135deg,#FB7185,#F97316);color:#fff}
+.ins.ins-video{background:linear-gradient(135deg,#EF4444,#DB2777);color:#fff}
+.ins.ins-diseno{background:linear-gradient(135deg,#EC4899,#8B5CF6);color:#fff}
+.ins.ins-diana,.ins-mini.ins-diana{background:linear-gradient(135deg,#F43F5E,#F59E0B);color:#fff}
+.ins.ins-marca{background:var(--g900);color:var(--lime)}
+/* Movimiento: aparecen con un pequeño salto y reaccionan al pasar el cursor o tocar */
+.anim.visto .ins,.mega.abierto .ins{animation:insPop .6s var(--curva) .15s both}
+@keyframes insPop{from{transform:scale(.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.servicio:hover .ins,.mega-lista a:hover .ins,.mega-lista a:focus-visible .ins,.filtro:hover .ins{transform:rotate(-8deg) scale(1.08)}
+.servicio:hover .ins-mini,.mega-lista a:hover .ins-mini{transform:translate(3px,3px) rotate(14deg)}
+.servicio:hover .ins.ins-tt>svg,.mega-lista a:hover .ins.ins-tt>svg{animation:insTt .5s steps(2) 2}
+@keyframes insTt{50%{filter:drop-shadow(1.5px 1px 0 #25F4EE) drop-shadow(-1.5px -1px 0 #FE2C55)}}
+/* Tamaños por lugar */
+.mega-lista i.ins{width:42px;height:42px;border-radius:12px}
+.mega-lista i.ins svg{width:20px;height:20px}
+.filtro .ins{width:22px;height:22px;border-radius:7px;box-shadow:none}
+.filtro .ins svg{width:12px;height:12px}
+.filtro .ins.ins-google{border-width:2px}
+.filtro{display:inline-flex;align-items:center;gap:8px}
+.sd-chip .ins{width:26px;height:26px;border-radius:8px;margin-left:-6px;box-shadow:none}
+.sd-chip .ins svg{width:14px;height:14px}
+.sd-chip .ins-mini,.filtro .ins-mini{display:none}
+@media(prefers-reduced-motion:reduce){.ins,.ins-mini{transition:none}.anim.visto .ins,.mega.abierto .ins,.ins.ins-tt>svg{animation:none!important}}

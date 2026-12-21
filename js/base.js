@@ -43,3 +43,16 @@ $("#pieServ").innerHTML = SERV_CATS.map(c => `<li><a href="#servicios?cat=${c.ca
 
 $("#anio").textContent = new Date().getFullYear();
 
+
+/* Insignias de color para servicios y categorías.
+   Cada servicio usa [ícono principal, ícono pequeño opcional]; los estilos están en css/iconos.css */
+const INS_ICO = {ig:"i-ig", fb:"i-fb", tt:"i-tt", google:"i-google", web:"i-web", grafica:"i-grafica", libro:"i-libro",
+  foto:"i-foto", video:"i-video", diseno:"i-galeria", diana:"i-diana", marca:"i-pluma", wa:"i-wa"};
+const INS_SERV = {"redes-gestion":["ig","fb"], "tiktok-gestion":["tt"], "web-landing":["web","wa"], "asesoria-estrategia":["grafica"],
+  "asesoria-capacitacion":["libro"], "pub-meta":["fb","ig"], "contenido-foto":["foto"], "contenido-video":["video"],
+  "contenido-diseno":["diseno"], "web-google":["google"], "pub-tiktok":["tt","diana"], "marca-logo":["marca"]};
+const INS_CAT = {redes:["ig","fb"], tiktok:["tt"], contenido:["foto"], web:["web","wa"], publicidad:["diana"], marca:["marca"], asesoria:["libro"]};
+function insignia(par, extra = ""){
+  const [a, b] = par || ["marca"];
+  return `<span class="ins ins-${a} ${extra}" aria-hidden="true">${ico(INS_ICO[a])}${b ? `<b class="ins-mini ins-${b}">${ico(INS_ICO[b])}</b>` : ""}</span>`;
+}

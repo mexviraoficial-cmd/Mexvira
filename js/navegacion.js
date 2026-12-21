@@ -34,7 +34,7 @@ function menuDesplegable(link, mega){
   addEventListener("keydown", e => { if(e.key === "Escape" && mega.classList.contains("abierto")){ cerrar(true); link.focus(); } });
   addEventListener("scroll", () => { if(mega.classList.contains("abierto")) mega.style.top = (top_.getBoundingClientRect().bottom + 6) + "px"; }, {passive:true});
 }
-$("#megaLista").innerHTML = SERV_CATS.map(c => `<a href="#servicios?cat=${c.cat}"><i>${ico(icoCat(c.cat))}</i><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span></a>`).join("");
+$("#megaLista").innerHTML = SERV_CATS.map(c => `<a href="#servicios?cat=${c.cat}">${insignia(INS_CAT[c.cat]).replace("<span","<i").replace(/<\/span>$/,"</i>")}<span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span></a>`).join("");
 $("#megaEjLista").innerHTML = EJEMPLOS.map(e => `<a href="#portafolio?ej=${e.id}"><i>${glifo(e.icono)}</i><span><b>${esc(e.titulo)}</b><small>${esc(e.giro)}</small></span></a>`).join("");
 menuDesplegable($("#linkServ"), $("#mega"));
 menuDesplegable($("#linkEj"), $("#megaEj"));
