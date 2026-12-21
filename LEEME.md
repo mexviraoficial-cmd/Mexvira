@@ -38,6 +38,7 @@ Ahí están los datos del negocio, separados del resto del código:
 | `servicios.css` | Lista de servicios y página de cada servicio |
 | `ejemplos.css` | Lista de ejemplos y página de cada ejemplo |
 | `pie.css` | Pie de página |
+| `iconos.css` | Íconos de color de cada servicio y categoría |
 
 Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.).
 
