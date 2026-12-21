@@ -3,7 +3,7 @@
 const unidadTxt = (s, n) => s.unidad === "mes" ? (n === 1 ? "mes" : "meses") : (n === 1 ? s.unidad : s.unidad.replace("ó","o") + (/[aeiou]$/.test(s.unidad) ? "s" : "es"));
 function precioHTML(s, op){
   if(op.precio == null) return 'Cotizar <small>precio a tu medida</small>';
-  return pesos(op.precio) + (s.unidad === "mes" ? " <small>/ mes</small>" : " <small>/ " + esc(s.unidad) + "</small>");
+  return '<small class="aprox">aprox.</small> ' + pesos(op.precio) + (s.unidad === "mes" ? " <small>/ mes</small>" : " <small>/ " + esc(s.unidad) + "</small>") + (op.d ? `<span class="op-d">${esc(op.d)}</span>` : "");
 }
 function tarjetaServicio(s){
   const cat = CATEGORIAS.find(c => c.id === s.cat);
@@ -139,7 +139,7 @@ function pintarCot(){
   let total = 0, pend = 0;
   cot.forEach(i => { const o = SERVICIOS.find(x => x.id === i.id).opciones[i.op]; if(o.precio == null) pend++; else total += o.precio * i.cant; });
   $("#total").textContent = pend && !total ? "Por cotizar" : pesos(total);
-  $("#notaTotal").textContent = pend ? "Algunos servicios se cotizan según tu negocio; te mandamos el precio por WhatsApp." : "";
+  $("#notaTotal").textContent = (pend ? "Algunos servicios se cotizan según tu negocio. " : "") + "Precios aproximados en pesos, antes de IVA. Te confirmamos el precio exacto por WhatsApp.";
   $("#enviarCot").disabled = !cot.length; $("#vaciarCot").hidden = !cot.length;
 }
 $("#listaCot").onclick = e => {
@@ -157,7 +157,7 @@ $("#enviarCot").onclick = () => {
     return `- ${s.nombre} (${o.n}) x ${i.cant} ${unidadTxt(s, i.cant)}: ${o.precio == null ? "por cotizar" : pesos(o.precio * i.cant)}`;
   });
   const partes = ["Hola MEXVIRA, quiero cotizar estos servicios:", "", ...lineas, "",
-    total ? "Total estimado: " + pesos(total) + (pend ? " + servicios por cotizar" : "") : "Total: por cotizar"];
+    total ? "Total aproximado (antes de IVA): " + pesos(total) + (pend ? " + servicios por cotizar" : "") : "Total: por cotizar"];
   if(nombre) partes.push("Nombre: " + nombre);
   if(negocio) partes.push("Negocio: " + negocio);
   abrirWa(partes.join("\n"));

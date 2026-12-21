@@ -45,3 +45,7 @@
 .sd-carr{padding-top:0}
 @media(max-width:700px){.sd-hero{padding:96px 0 56px}.sd-media{width:78%}}
 
+
+/* Precio aproximado y detalle de la opción elegida */
+.precio .aprox{font-weight:600;color:var(--muted)}
+.precio .op-d{display:block;margin-top:4px;font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:0}
