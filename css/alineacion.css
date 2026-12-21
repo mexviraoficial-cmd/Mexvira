@@ -1,0 +1,39 @@
+/* MEXVIRA · Alineación, texto y tarjetas.
+   Se carga al final. Cada bloque dice qué corrige; no cambia textos, colores ni imágenes. */
+
+/* 1. Menú de computadora: entre 960 y 1200 px las flechas de Servicios y Ejemplos
+      bajaban de línea y el recuadro de "Inicio" se deformaba. */
+nav.menu a{white-space:nowrap;display:inline-flex;align-items:center}
+@media(min-width:960px) and (max-width:1199px){nav.menu a{padding:8px 10px;font-size:.88rem}}
+
+/* 2. Títulos sin una palabra sola en la última línea; párrafos con mejores cortes. */
+h1,h2,h3,.frase{text-wrap:balance}
+p,li,dd,blockquote{text-wrap:pretty}
+
+/* 3. Frase grande en celular: "COMPLICACIONES." se salía de la pantalla a 360 px. */
+@media(max-width:440px){.frase{font-size:clamp(1.75rem,7.9vw,2.5rem)}}
+
+/* 4. Nosotros: la portada de Esta Perrón se veía estirada; se respeta su proporción. */
+.nos-caso-img img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+
+/* 5. Tarjetas de ejemplos: los botones quedan siempre abajo, alineados entre tarjetas. */
+.tarjeta.ejemplo{display:flex;flex-direction:column}
+.ejemplo .cuerpo{flex:1}
+.ejemplo .botones{margin-top:auto;padding-top:10px}
+
+/* 6. Filas incompletas entre 700 y 999 px: la tarjeta que quedaba sola ocupa el ancho,
+      con la imagen a la izquierda y el texto a la derecha. */
+@media(min-width:700px) and (max-width:999px){
+  .g3>.ejemplo:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+  .g3>.ejemplo:last-child:nth-child(odd)>.demo{flex:0 0 50%;border-bottom:0;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+  .g3>.ejemplo:last-child:nth-child(odd) .cuerpo{justify-content:center}
+}
+/* Lo que incluye cada servicio o ejemplo: 3 columnas desde tableta, sin tarjeta sola. */
+.sd-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+
+/* 7. Celular y tableta: botones y filtros de al menos 44 px de alto para tocarlos bien. */
+@media(max-width:799px){
+  .btn-chico,.filtro{height:44px}
+  .cot-btn{width:44px;height:44px}
+}
+@media(max-width:599px){.wa-top{width:44px;height:44px}}
