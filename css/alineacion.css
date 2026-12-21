@@ -37,3 +37,11 @@ p,li,dd,blockquote{text-wrap:pretty}
   .cot-btn{width:44px;height:44px}
 }
 @media(max-width:599px){.wa-top{width:44px;height:44px}}
+
+/* 8. Tarjetas de servicios: el selector de paquete cortaba el nombre ("Página de un…").
+      Si la tarjeta es angosta, el paquete ocupa toda la fila y la cantidad va debajo. */
+.servicio{container-type:inline-size}
+@container (max-width:380px){
+  .servicio .controles{grid-template-columns:1fr}
+  .servicio .controles .cantidad{width:max-content}
+}
