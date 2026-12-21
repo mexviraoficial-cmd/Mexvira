@@ -1,0 +1,157 @@
+/* MEXVIRA · Servicios, Nosotros, preguntas, contacto, cotización y pie */
+/* ---------- Servicios ---------- */
+.barra-filtros{display:grid;gap:12px;margin-bottom:16px}
+@media(min-width:800px){.barra-filtros{grid-template-columns:1fr auto}}
+.buscador{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;transition:border-color .2s,box-shadow .2s}
+.buscador:focus-within{border-color:var(--g700);box-shadow:0 0 0 4px rgba(36,75,56,.1)}
+.buscador input{border:0;outline:0;background:transparent;width:100%;height:100%}
+.buscador svg{width:18px;height:18px;color:var(--muted);flex:none}
+.orden{height:48px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-weight:500}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;margin-bottom:12px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;height:36px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s}
+.filtro:hover{border-color:#CFCABD}
+.filtro[aria-pressed="true"]{background:var(--g900);border-color:var(--g900);color:var(--paper)}
+.servicio{display:flex;flex-direction:column;padding:26px;gap:14px}
+.servicio .s-img{margin:-26px -26px 4px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#EEEBE2}
+.servicio .s-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--curva)}
+.servicio:hover .s-img img{transform:scale(1.04)}
+.servicio .cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.servicio .ico{width:46px;height:46px;border-radius:12px;background:#F1EFE7;border:1px solid var(--line);display:grid;place-items:center;color:var(--g700)}
+.servicio .ico svg{width:22px;height:22px}
+.servicio h3{font-size:1.22rem}
+.servicio > p{color:var(--muted);font-size:.95rem}
+.servicio ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.servicio li{display:flex;gap:9px;font-size:.9rem;align-items:flex-start}
+.servicio li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--g700)}
+.servicio .precio{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.02em;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
+.servicio .precio small{font-family:var(--sans);font-weight:500;font-size:.78rem;color:var(--muted);letter-spacing:0;margin-left:4px}
+.controles{display:grid;grid-template-columns:1fr auto;gap:10px}
+.controles label{font-size:.75rem;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.controles select{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff}
+.cantidad{display:flex;align-items:center;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.cantidad button{width:34px;height:100%;border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.cantidad button:hover{background:#F4F1E8}
+.cantidad input{width:34px;text-align:center;border:0;font-weight:600;-moz-appearance:textfield;background:transparent}
+.cantidad input::-webkit-inner-spin-button{-webkit-appearance:none}
+.servicio .btn{grid-column:1/-1;width:100%}
+.vacio{text-align:center;padding:48px 20px;color:var(--muted)}
+.cat-tag{font-size:.72rem;font-weight:600;color:var(--g700);background:#EEF2E4;border-radius:999px;padding:3px 10px}
+
+/* ---------- Nosotros ---------- */
+.proposito{font-family:var(--display);font-size:clamp(1.8rem,4.2vw,3.2rem);font-weight:500;letter-spacing:-.035em;line-height:1.15;max-width:22ch}
+.proposito em.s{color:var(--g700)}
+.historia{display:grid;gap:40px;margin-top:56px;align-items:start}
+@media(min-width:900px){.historia{grid-template-columns:1fr 1fr;gap:64px}}
+.historia p{color:var(--muted);font-size:1.06rem;margin-bottom:16px}
+.historia .foto{aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:#EEEBE2;border:1px solid var(--line)}
+.historia .foto img{width:100%;height:100%;object-fit:cover}
+.mv{padding:32px}
+.mv .etq{margin-bottom:18px}
+.mv p{font-size:1.12rem;line-height:1.55}
+.mv.verde{background:var(--g900);border-color:var(--g900);color:var(--paper)}
+.mv.verde .etq{background:transparent;border-color:var(--line-dark);color:var(--lime)}
+.razones{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:800px){.razones{grid-template-columns:repeat(4,1fr);border-top:0}}
+.razon{padding:28px 0;border-bottom:1px solid var(--line)}
+@media(min-width:800px){.razon{padding:0 28px;border-bottom:0;border-left:1px solid var(--line)}.razon:first-child{padding-left:0;border-left:0}}
+.razon i{width:42px;height:42px;border-radius:12px;background:var(--g900);color:var(--lime);display:grid;place-items:center;margin-bottom:18px}
+.razon i svg{width:20px;height:20px}
+.razon h3{font-size:1.12rem;margin-bottom:6px}
+.razon p{color:var(--muted);font-size:.95rem}
+.valores{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;counter-reset:v}
+@media(min-width:640px){.valores{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.valores{grid-template-columns:repeat(4,1fr)}}
+.valores li{counter-increment:v;background:#fff;padding:26px 24px;transition:background .3s}
+.valores li:hover{background:#FBFAF5}
+.valores li::before{content:counter(v,decimal-leading-zero);display:block;font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--sage);margin-bottom:16px;line-height:1}
+.valores h3{font-size:1.06rem;margin-bottom:6px}
+.valores p{color:var(--muted);font-size:.92rem}
+.resena{padding:26px}
+.resena blockquote{margin:0 0 20px;font-size:1.02rem}
+.resena .quien{display:flex;align-items:center;gap:12px}
+.inicial{width:40px;height:40px;border-radius:50%;background:var(--g900);color:var(--lime);display:grid;place-items:center;font-weight:600}
+.estrellas{color:var(--g700);font-size:.8rem;letter-spacing:2px}
+.marcas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.marcas{grid-template-columns:repeat(4,1fr)}}
+.marca{height:96px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden}
+
+/* ---------- Preguntas ---------- */
+.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:-.02em;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform .3s var(--curva)}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{padding:0 0 22px;color:var(--muted);max-width:64ch}
+
+/* ---------- Contacto ---------- */
+.contacto{display:grid;gap:20px;align-items:start}
+@media(min-width:960px){.contacto{grid-template-columns:1fr 1.05fr}}
+.datos{padding:28px}
+.datos dl{margin:0;display:grid;gap:0}
+.datos dl > div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.datos dl > div:last-child{border-bottom:0}
+.datos dt{font-size:.82rem;font-weight:600;color:var(--muted);padding-top:2px}
+.datos dd{margin:0}
+.datos .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.redes{display:flex;gap:8px}
+.redes a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .2s}
+.redes a:hover{background:var(--g900);color:var(--lime);border-color:var(--g900)}
+.redes svg{width:17px;height:17px}
+form.formulario{padding:32px;display:grid;gap:16px}
+form.formulario h3{font-size:1.6rem}
+form.formulario > p{color:var(--muted);margin-top:-8px}
+.campo label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.campo textarea{height:auto;min-height:120px;padding:12px 14px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:0;border-color:var(--g700);box-shadow:0 0 0 4px rgba(36,75,56,.1)}
+.campo [aria-invalid="true"]{border-color:#B3261E}
+.error{color:#B3261E;font-size:.82rem;font-weight:500;min-height:1.1em;margin-top:4px}
+
+/* ---------- Panel de cotización ---------- */
+.velo{position:fixed;inset:0;background:rgba(20,41,31,.4);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.velo.abierto{opacity:1;pointer-events:auto}
+aside.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:90;display:flex;flex-direction:column;
+  transform:translateX(102%);transition:transform .5s var(--curva),visibility 0s .5s;visibility:hidden;box-shadow:-30px 0 80px -30px rgba(20,41,31,.4)}
+aside.panel.abierto{transform:none;visibility:visible;transition:transform .5s var(--curva)}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.panel header h2{font-size:1.4rem}
+.panel .lista{flex:1;overflow:auto;padding:20px 24px;display:grid;gap:10px;align-content:start}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.item h3{font-size:1rem;letter-spacing:-.01em}
+.item small{display:block;color:var(--muted);font-size:.82rem}
+.item .quitar{background:none;border:0;font-size:.8rem;color:var(--muted);text-decoration:underline;cursor:pointer;padding:2px}
+.item .quitar:hover{color:#B3261E}
+.panel footer{border-top:1px solid var(--line);padding:18px 24px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;background:#fff}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-weight:600;font-size:1.2rem}
+.nota{font-size:.82rem;color:var(--muted)}
+.panel .campo input{height:42px}
+.cerrar{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.cerrar svg{width:16px;height:16px}
+.aviso{position:fixed;left:50%;bottom:100px;transform:translate(-50%,16px);background:var(--g900);color:var(--paper);border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:500;
+  opacity:0;transition:.4s var(--curva);z-index:95;pointer-events:none;display:flex;align-items:center;gap:8px;box-shadow:var(--sombra-alta)}
+.aviso::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+@media(min-width:960px){.aviso{bottom:32px}}
+
+/* ---------- Pie ---------- */
+footer.pie{background:var(--g900);color:rgba(250,248,242,.7);padding:72px 0 40px;font-size:.92rem}
+.pie-grid{display:grid;gap:40px}
+@media(min-width:800px){.pie-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+footer.pie .logo{animation:none;clip-path:none;color:var(--paper);margin-bottom:16px}
+footer.pie h4{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);font-weight:600;margin-bottom:14px}
+footer.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer.pie a:hover{color:var(--lime)}
+footer.pie .redes a{border-color:var(--line-dark);color:var(--paper)}
+footer.pie .redes a:hover{background:var(--lime);color:var(--g900);border-color:var(--lime)}
+.pie-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line-dark);font-size:.84rem}
+.marca-gigante{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(4rem,17vw,15rem);line-height:.8;color:rgba(250,248,242,.05);margin-top:48px;text-align:center;user-select:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .logo{clip-path:none}
+  .anim,nav.menu a,.acciones,.hero-txt > *,.hero-img,.hero-visual > *,.wa-flota{opacity:1!important;transform:none!important;translate:none!important}
+  .video-fondo video,.video-control{display:none}
+  .ventana{transform:rotateX(8deg)!important}.telefono{transform:rotate(4deg)!important}.tarjeta-flota{transform:rotate(-3deg)!important}
+}

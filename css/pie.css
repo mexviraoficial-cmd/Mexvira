@@ -1,0 +1,21 @@
+/* MEXVIRA · Pie de página */
+/* ===== Pie de página ===== */
+.pie-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:28px;margin-bottom:40px;border-bottom:1px solid var(--line-dark)}
+footer.pie .pie-top .logo{margin:0}
+.migas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem}
+.migas a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.migas .sep{color:var(--sage)}
+.migas>span:last-child{color:var(--lime)}
+.pie-grid{grid-template-columns:repeat(2,1fr)}
+.pie-marca{grid-column:1/-1}
+@media(min-width:900px){.pie-grid{grid-template-columns:1.6fr repeat(5,1fr);gap:32px}.pie-marca{grid-column:auto}}
+.pie-marca p{max-width:36ch;margin:0 0 20px;color:rgba(250,248,242,.75)}
+footer.pie ul a{color:rgba(250,248,242,.8);text-decoration:underline;text-decoration-color:rgba(250,248,242,.25);text-underline-offset:4px}
+.pie-datos li{display:block;color:rgba(250,248,242,.8);font-size:.92rem;line-height:1.45}
+.pie-datos small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+
+/* Párrafos justificados */
+main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:none}
+.encabezado.centro p,.plataformas p,.cta p,.visor p,.vacio p,.sin-foto p{text-align:center;hyphens:manual}
+.proposito{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+@media(max-width:639px){.mv{padding:26px 22px}.mv p{font-size:1rem}}

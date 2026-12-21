@@ -1,0 +1,209 @@
+/* MEXVIRA · DATOS DEL NEGOCIO: WhatsApp, servicios, ejemplos, trabajos, reseñas y valores. Este es el archivo que más vas a editar. */
+/* ====== CONFIGURACIÓN: cambia estos datos ====== */
+const NEGOCIO = {
+  whatsapp: "",            // 52 + 10 dígitos, sin espacios. Ej. "5219991234567" -> [MARCADOR]
+  ciudad: "Mérida, Yucatán"
+};
+
+/* Categorías y servicios. precio: número en pesos (por unidad o por mes) o null para "Cotizar". */
+const CATEGORIAS = [
+  {id:"redes",  nombre:"Redes sociales", icono:"i-redes"},
+  {id:"tiktok", nombre:"TikTok",         icono:"i-video"},
+  {id:"contenido", nombre:"Contenido",   icono:"i-foto"},
+  {id:"web",    nombre:"Páginas web",    icono:"i-web"},
+  {id:"publicidad", nombre:"Publicidad", icono:"i-diana"},
+  {id:"marca",  nombre:"Marca",          icono:"i-pluma"},
+  {id:"asesoria", nombre:"Asesoría y capacitación", icono:"i-libro"}
+];
+const SERVICIOS = [
+  {id:"redes-gestion", cat:"redes", nombre:"Gestión de redes sociales", unidad:"mes",
+   desc:"Planeamos, diseñamos y publicamos en tus redes, y respondemos mensajes.",
+   incluye:["Calendario de publicaciones","Diseño de posts e historias","Reporte mensual"],
+   opciones:[{n:"1 red social",precio:null},{n:"2 redes sociales",precio:null},{n:"3 redes sociales",precio:null}]},
+  {id:"tiktok-gestion", cat:"tiktok", nombre:"TikTok para tu negocio", unidad:"mes",
+   desc:"Ideas, guiones, grabación y edición de videos para TikTok y Reels.",
+   incluye:["Ideas y guiones","Edición con tendencias","Publicación y seguimiento"],
+   opciones:[{n:"Solo edición",precio:null},{n:"Grabación + edición",precio:null},{n:"Gestión completa",precio:null}]},
+  {id:"web-landing", cat:"web", nombre:"Página web", unidad:"proyecto",
+   desc:"Una página rápida, clara y que se ve bien en celular, con botón a WhatsApp y mapa.",
+   incluye:["Diseño adaptado a celular","Botón de WhatsApp","Aparecer en Google"],
+   opciones:[{n:"Página de una sección",precio:null},{n:"Página con varias secciones",precio:null},{n:"Catálogo con pedidos por WhatsApp",precio:null}]},
+  {id:"asesoria-estrategia", cat:"asesoria", nombre:"Asesoría de marketing", unidad:"sesión",
+   desc:"Revisamos tu negocio y tus redes y te damos un plan claro para atraer más clientes.",
+   incluye:["Diagnóstico de tus redes y tu página","Objetivos y plan de acción","Recomendaciones concretas"],
+   opciones:[{n:"Sesión de diagnóstico",precio:null},{n:"Plan de marketing",precio:null}]},
+  {id:"asesoria-capacitacion", cat:"asesoria", nombre:"Capacitación en redes sociales", unidad:"sesión",
+   desc:"Te enseñamos a manejar tus redes, publicar fotos y videos y actualizar tus perfiles tú mismo.",
+   incluye:["Uso de Facebook, Instagram y TikTok","Cómo tomar y editar fotos y videos","Material de apoyo"],
+   opciones:[{n:"Individual",precio:null},{n:"Para tu equipo",precio:null}]},
+  {id:"pub-meta", cat:"publicidad", nombre:"Anuncios en Facebook e Instagram", unidad:"mes",
+   desc:"Campañas para llegar a clientes de tu zona y que te escriban por WhatsApp.",
+   incluye:["Segmentación por zona e intereses","Diseño de anuncios","Reporte de resultados"],
+   opciones:[{n:"1 campaña",precio:null},{n:"2 a 3 campañas",precio:null}]},
+  {id:"contenido-foto", cat:"contenido", nombre:"Sesión de fotos para negocio", unidad:"sesión",
+   desc:"Fotos de tus productos, tu local y tu equipo listas para redes y web.",
+   incluye:["Producción en tu negocio","Fotos editadas"],
+   opciones:[{n:"Sesión de productos",precio:null},{n:"Sesión de local y equipo",precio:null}]},
+  {id:"contenido-video", cat:"contenido", nombre:"Producción de video", unidad:"video",
+   desc:"Videos promocionales, testimoniales o de producto para tus anuncios y redes.",
+   incluye:["Guion","Grabación","Edición y música"],
+   opciones:[{n:"Video corto vertical",precio:null},{n:"Video promocional",precio:null}]},
+  {id:"contenido-diseno", cat:"contenido", nombre:"Diseño gráfico", unidad:"pieza",
+   desc:"Flyers, menús, lonas, tarjetas y publicaciones con tu imagen.",
+   incluye:["Diseño a tu medida","Archivos listos para imprimir o publicar"],
+   opciones:[{n:"Post o historia",precio:null},{n:"Flyer o menú",precio:null},{n:"Lona o espectacular",precio:null}]},
+  {id:"web-google", cat:"web", nombre:"Perfil de Google de tu negocio", unidad:"proyecto",
+   desc:"Damos de alta u optimizamos tu ficha para que te encuentren en Google Maps.",
+   incluye:["Alta u optimización de la ficha","Fotos y horarios","Categorías correctas"],
+   opciones:[{n:"Alta nueva",precio:null},{n:"Optimización",precio:null}]},
+  {id:"pub-tiktok", cat:"publicidad", nombre:"Anuncios en TikTok", unidad:"mes",
+   desc:"Campañas con video para llegar a nuevos clientes en TikTok.",
+   incluye:["Configuración de campaña","Video para anuncio","Seguimiento"],
+   opciones:[{n:"1 campaña",precio:null},{n:"2 a 3 campañas",precio:null}]},
+  {id:"marca-logo", cat:"marca", nombre:"Logo e identidad", unidad:"proyecto",
+   desc:"Creamos o renovamos tu logo, colores y tipografías para que tu negocio se reconozca.",
+   incluye:["Propuestas de logo","Paleta de colores","Manual básico de uso"],
+   opciones:[{n:"Logo",precio:null},{n:"Logo + identidad completa",precio:null}]}
+];
+const PASOS = [
+  ["Arma tu cotización", 'En <a href="#servicios">Servicios</a> elige lo que necesitas, el paquete y por cuánto tiempo.'],
+  ["Platicamos por WhatsApp", "Nos llega tu lista. Hablamos de tu negocio, tus objetivos y tu presupuesto."],
+  ["Plan, trabajo y aprendizaje", "Definimos objetivos y tiempos, preparamos el contenido y te enseñamos a manejarlo."]
+];
+/* Imagen de cada categoría (carpeta img/marketing/) */
+const IMG_CAT = {redes:"redes", tiktok:"reels", contenido:"foto", web:"web", publicidad:"ads", marca:"diseno", asesoria:"capacitacion"};
+/* Galería de la portada: ilustraciones de los servicios. Puedes cambiarlas por fotos reales. */
+const GALERIA = [
+  {f:"img/marketing/redes.webp", t:"Contenido para redes", w:900, h:900},
+  {f:"img/marketing/reels.webp", t:"Reels y TikTok", w:900, h:1125},
+  {f:"img/marketing/diseno.webp", t:"Diseño gráfico", w:900, h:900},
+  {f:"img/marketing/foto.webp", t:"Fotografía de producto", w:900, h:1125},
+  {f:"img/marketing/estrategia.webp", t:"Plan de contenido", w:900, h:900},
+  {f:"img/marketing/ads.webp", t:"Publicidad en redes", w:900, h:1125},
+  {f:"img/marketing/web.webp", t:"Páginas web", w:900, h:900},
+  {f:"img/marketing/capacitacion.webp", t:"Capacitación", w:900, h:900},
+  {f:"img/marketing/whatsapp.webp", t:"Atención por WhatsApp", w:900, h:1125}
+];
+/* Reseñas reales, copiadas tal cual. Ejemplo: {nombre:"Ana López", texto:"...", estrellas:5} */
+const RESENAS = [];
+const ENLACE_RESENAS = "";   // enlace a tus reseñas de Google o Facebook -> [MARCADOR]
+/* Logos de clientes en img/fotos/. Ejemplo: {f:"img/fotos/marca-1", nombre:"Cliente 1"} */
+const MARCAS = [];
+/* Ejemplos de páginas web: tarjeta, página propia y menú.
+   real = ya está en línea (url, foto de computadora, cel = foto de celular). Los demás son diseños de muestra.
+   tema: a = color principal, b = acento, c = fondo claro. incluye: [título, texto, [lista]] */
+const EJEMPLOS = [
+  {id:"esta-perron", real:true, etq:"Página real", icono:"pata", titulo:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida",
+   desc:"Catálogo con más de 120 productos con precio, buscador, carrito y pedidos por WhatsApp.",
+   foto:"img/ejemplos/estaperron.webp", tarjeta:"img/ejemplos/estaperron-cel.webp", cel:"img/ejemplos/estaperron-cel.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/", dominio:"estaperron",
+   incluye:[["Catálogo con precios","Más de 120 productos ordenados para encontrar rápido lo que se busca.",["10 categorías","Filtros por perro, gato y peces","Los más pedidos en la portada"]],
+     ["Venta por kilo o por bulto","El cliente elige la presentación y ve el precio de cada una.",["Presentaciones por producto","Cantidad ajustable","Carrito de compra"]],
+     ["Pedido por WhatsApp","El pedido se arma en la página y se confirma por chat.",["Botón de WhatsApp siempre visible","Sección de cómo pedir","Datos de contacto y cómo llegar"]]]},
+  {id:"hilo-norte", real:true, etq:"En línea", icono:"blusa", titulo:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños",
+   desc:"Catálogo de 40 productos en 10 categorías con tallas, carrito y pedidos por WhatsApp.",
+   foto:"img/ejemplos/hilonorte.webp", tarjeta:"img/ejemplos/hilonorte-cel.webp", cel:"img/ejemplos/hilonorte-cel2.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/", dominio:"Hilo-Norte",
+   nota:"Tienda de ejemplo: los productos y los precios son ficticios, pero la página funciona y la puedes recorrer completa.",
+   incluye:[["Catálogo por categoría","40 productos en 10 categorías, con foto y precio.",["Filtros por categoría","Los más pedidos en la portada","Precio anterior en ofertas"]],
+     ["Tallas en cada prenda","El cliente elige su talla antes de agregar al carrito.",["Tallas por producto","Precio según la talla","Carrito de compra"]],
+     ["Apartado por WhatsApp","El pedido llega por chat para apartarlo.",["Botón de WhatsApp","Sección de cómo pedir","Promociones destacadas"]]]},
+  {id:"tienda", icono:"bolsa", titulo:"Tienda con catálogo", giro:"Boutiques, abarrotes, ferreterías, papelerías",
+   desc:"Tus productos con foto y precio, buscador y carrito que manda el pedido a tu WhatsApp.",
+   tema:{a:"#5B2A6E",b:"#C9558E",c:"#F7ECF2"}, tipo:"catalogo", titular:"Nueva temporada", dominio:"tutienda.mx",
+   mq:{sub:"Elige, agrega al carrito y pide por WhatsApp.", cta:"Ver productos", sec:"Lo más pedido", nav:["Tienda","Ofertas","Contacto"], items:[["bolsa","Bolsa de mano","$249"],["blusa","Blusa básica","$189"],["taza","Taza de barro","$120"],["lentes","Lentes de sol","$155"]]},
+   incluye:[["Catálogo","Tus productos con foto, precio y descripción.",["Categorías","Buscador","Productos destacados"]],
+     ["Carrito","Tus clientes arman su pedido sin preguntar precio por precio.",["Cantidades","Total del pedido","Tallas o presentaciones"]],
+     ["Pedido por WhatsApp","Recibes la lista completa en tu chat.",["Mensaje ya escrito","Formas de entrega","Datos de tu tienda"]]]},
+  {id:"restaurante", icono:"plato", titulo:"Restaurante o cafetería", giro:"Restaurantes, cocinas económicas, cafés, antojitos",
+   desc:"Menú con precios, fotos de tus platillos, horario, mapa y pedidos para llevar por WhatsApp.",
+   tema:{a:"#244B38",b:"#C9772E",c:"#F8EEDD"}, tipo:"menu", titular:"Sabor de casa", dominio:"turestaurante.mx",
+   mq:{sub:"Come aquí o pide para llevar.", cta:"Ver el menú", sec:"Menú de hoy", nav:["Menú","Horario","Cómo llegar"], items:[["","Desayunos","$85"],["","Comida corrida","$110"],["","Especialidad de la casa","$145"],["","Bebidas","$35"],["","Postres","$55"],["","Antojitos","$60"]]},
+   incluye:[["Menú con precios","Tu carta completa, fácil de leer en el celular.",["Secciones del menú","Fotos de tus platillos","Especial del día"]],
+     ["Horario y mapa","Para que sepan cuándo abres y cómo llegar.",["Horario por día","Mapa con tu ubicación","Teléfono"]],
+     ["Pedidos para llevar","Tus clientes piden por WhatsApp desde el menú.",["Botón para pedir","Mensaje ya escrito","Zona de entrega"]]]},
+  {id:"consultorio", icono:"cita", titulo:"Consultorio o estética", giro:"Doctores, dentistas, estéticas, spas, abogados",
+   desc:"Tus servicios, tu experiencia y un botón para agendar cita por WhatsApp con día y hora.",
+   tema:{a:"#1D4766",b:"#2E9C98",c:"#E6F2F3"}, tipo:"citas", titular:"Agenda tu cita", dominio:"tuconsultorio.mx",
+   mq:{sub:"Elige el día y la hora que te queden mejor.", cta:"Agendar cita", sec:"Horarios disponibles", nav:["Servicios","Nosotros","Citas"]},
+   incluye:[["Tus servicios","Lo que ofreces, explicado con palabras claras.",["Lista de servicios","Duración o precio, si quieres","Preguntas frecuentes"]],
+     ["Tu experiencia","Lo que da confianza antes de la primera visita.",["Tu formación","Fotos del lugar","Opiniones de tus clientes"]],
+     ["Citas por WhatsApp","Te llega el día y la hora que eligieron.",["Selección de día y hora","Mensaje ya escrito","Ubicación con mapa"]]]},
+  {id:"promocion", icono:"etiqueta", titulo:"Página de promoción", giro:"Lanzamientos, eventos, ofertas de temporada",
+   desc:"Una sola página enfocada en una oferta, ideal para tus anuncios de Facebook, Instagram o TikTok.",
+   tema:{a:"#14291F",b:"#8FA58B",c:"#C5D86D"}, tipo:"promo", titular:"Solo este mes", dominio:"tupromo.mx",
+   mq:{sub:"Aparta tu lugar antes de que termine.", cta:"Quiero la oferta", sec:"Oferta de lanzamiento", nav:["La oferta","Qué incluye","Preguntas"]},
+   incluye:[["Una sola oferta","Todo en la página lleva a la misma acción.",["Título directo","Qué incluye la oferta","Botón repetido"]],
+     ["Fecha límite","La vigencia queda clara desde el principio.",["Contador","Condiciones","Lugares o piezas disponibles"]],
+     ["Lista para anuncios","Pensada para quien llega desde tus redes.",["Carga rápida en celular","Contacto por WhatsApp","Formulario corto"]]]},
+  {id:"servicios", icono:"llave", titulo:"Negocio de servicios", giro:"Talleres, construcción, limpieza, fotógrafos",
+   desc:"Tus trabajos en galería, lo que ofreces, zona de servicio y un formulario de cotización.",
+   tema:{a:"#33332F",b:"#D9A421",c:"#F3F0E8"}, tipo:"galeria", titular:"Trabajos garantizados", dominio:"tuservicio.mx",
+   mq:{sub:"Cuéntanos qué necesitas y te cotizamos.", cta:"Pedir cotización", sec:"Trabajos recientes", nav:["Trabajos","Servicios","Cotizar"], items:[["llave"],["casa"],["brocha"],["camara"],["casa"],["brocha"],["llave"],["camara"]]},
+   incluye:[["Galería de trabajos","Tus mejores fotos, para que vean cómo trabajas.",["Fotos por tipo de trabajo","Antes y después","Imagen ampliada"]],
+     ["Servicios y zona","Qué haces y hasta dónde llegas.",["Lista de servicios","Colonias o municipios","Horario de atención"]],
+     ["Cotización","El cliente te cuenta lo que necesita.",["Formulario sencillo","Envío a tu WhatsApp","Respuesta directa"]]]},
+  {id:"presentacion", icono:"persona", titulo:"Página de presentación", giro:"Emprendedores, profesionistas, marcas personales",
+   desc:"Quién eres, qué haces y cómo contactarte, con tus redes sociales y aparición en Google.",
+   tema:{a:"#7E3A2C",b:"#C99A47",c:"#F5EBDE"}, tipo:"galeria", titular:"Hola, soy tu marca", dominio:"tumarca.mx",
+   mq:{sub:"Conoce lo que hago y cómo te puedo ayudar.", cta:"Escríbeme", sec:"Lo que hago", nav:["Sobre mí","Proyectos","Contacto"], items:[["camara"],["brocha"],["taza"],["etiqueta"],["brocha"],["camara"],["etiqueta"],["taza"]]},
+   incluye:[["Quién eres","Tu historia y lo que te hace diferente.",["Foto y presentación","Lo que haces","Tu trayectoria"]],
+     ["Tus proyectos","Una muestra de tu trabajo, bien ordenada.",["Galería","Descripción de cada proyecto","Enlaces"]],
+     ["Contacto y redes","Todo en un solo enlace para compartir.",["Enlaces a tus redes","Botón de WhatsApp","Preparada para Google"]]]}
+];
+/* Plataformas: lo que hacemos en cada una y trabajos reales.
+   Para agregar un trabajo: {marca:"Nombre", tipo:"Marca" o "Creador", desc:"Qué hicimos", foto:"img/plataformas/archivo.webp", url:"enlace"} */
+const PLATAFORMAS = [
+  {id:"facebook", nombre:"Facebook", ico:"i-fb", cat:"redes", demo:"fb", fondo:"img/video/equipo.jpg", foto:"img/marketing/ads.webp",
+   titulo:"Tu página de Facebook activa y respondiendo",
+   desc:"Planeamos, diseñamos y publicamos en tu página, atendemos los mensajes y hacemos anuncios para clientes de tu zona.",
+   hace:["Calendario de publicaciones","Diseño de posts e historias","Anuncios por zona e intereses"],
+   msg:"Hola MEXVIRA, quiero ayuda con el Facebook de mi negocio.", trabajos:[]},
+  {id:"instagram", nombre:"Instagram", ico:"i-ig", cat:"redes", demo:"ig", fondo:"img/video/diseno.jpg", foto:"img/marketing/redes.webp",
+   titulo:"Un perfil de Instagram que da ganas de seguir",
+   desc:"Cuidamos que tu perfil se vea ordenado y con tu estilo: publicaciones, historias y reels pensados para tu cliente.",
+   hace:["Diseño de feed e historias","Reels con tu producto","Reporte mensual"],
+   msg:"Hola MEXVIRA, quiero ayuda con el Instagram de mi negocio.", trabajos:[]},
+  {id:"tiktok", nombre:"TikTok", ico:"i-tt", cat:"tiktok", demo:"tt", fondo:"img/video/tienda.jpg", foto:"img/marketing/reels.webp",
+   titulo:"Videos cortos que la gente sí ve",
+   desc:"Te ayudamos con ideas, guiones, grabación y edición de videos para TikTok y Reels, con marcas y creadores.",
+   hace:["Ideas y guiones","Edición con tendencias","Publicación y seguimiento"],
+   msg:"Hola MEXVIRA, quiero hacer videos de TikTok para mi negocio.", trabajos:[]},
+  {id:"google", nombre:"Google", ico:"i-google", cat:"web", demo:"go", fondo:"img/video/laptop.jpg", foto:"img/marketing/web.webp",
+   titulo:"Que te encuentren cuando te buscan",
+   desc:"Damos de alta u optimizamos el perfil de Google de tu negocio para que aparezcas en búsquedas y en Google Maps.",
+   hace:["Alta u optimización de la ficha","Fotos y horarios","Categorías correctas"],
+   msg:"Hola MEXVIRA, quiero aparecer en Google con mi negocio.", trabajos:[]},
+  {id:"whatsapp", nombre:"WhatsApp Business", ico:"i-wa", cat:"web", demo:"wa", fondo:"img/fotos/fondo-portada-chico.webp", foto:"img/marketing/whatsapp.webp",
+   titulo:"Pedidos que llegan directo a tu WhatsApp",
+   desc:"Configuramos tu WhatsApp Business y hacemos páginas con catálogo para que tus clientes te manden su pedido listo.",
+   hace:["Catálogo con pedidos por WhatsApp","Respuestas rápidas","Botón de WhatsApp en tu página"],
+   msg:"Hola MEXVIRA, quiero recibir pedidos por WhatsApp.",
+   trabajos:[{marca:"Esta Perrón", tipo:"Marca", desc:"Tienda de alimento para mascotas: catálogo en línea con pedidos por WhatsApp.", foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"},
+     {marca:"Hilo Norte", tipo:"Marca", desc:"Tienda de ropa: catálogo con tallas y pedidos por WhatsApp.", foto:"img/ejemplos/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}]}
+];
+/* Servicios por categoría: tarjeta, página propia y menú */
+const SERV_CATS = [
+  {cat:"redes", t:"Redes sociales", d:"Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.", img:"img/marketing/redes.webp", fondo:"diseno"},
+  {cat:"tiktok", t:"TikTok y Reels", d:"Ideas, guiones, grabación y edición de video corto.", vid:"equipo", img:"img/marketing/reels.webp", fondo:"equipo"},
+  {cat:"contenido", t:"Contenido", d:"Foto, video y diseño gráfico con la imagen de tu marca.", img:"img/marketing/foto.webp", fondo:"tienda"},
+  {cat:"web", t:"Páginas web", d:"Rápidas, claras y listas para recibir pedidos por WhatsApp.", vid:"laptop", img:"img/marketing/web.webp", fondo:"laptop"},
+  {cat:"publicidad", t:"Publicidad", d:"Anuncios en Meta y TikTok para llegar a clientes de tu zona.", img:"img/marketing/ads.webp", fondo:"equipo"},
+  {cat:"marca", t:"Marca e identidad", d:"Logo, colores y tipografías para que tu negocio se reconozca a primera vista.", vid:"diseno", img:"img/marketing/diseno.webp", fondo:"diseno"},
+  {cat:"asesoria", t:"Asesoría y capacitación", d:"Un plan claro y las herramientas para que manejes tu presencia digital.", img:"img/marketing/capacitacion.webp", fondo:"tienda"}
+];
+/* Trabajos reales con empresas. cats = servicios en los que aparece.
+   Para agregar: {cats:["redes"], marca:"Nombre", giro:"Giro", que:"Qué hicimos", foto:"img/portafolio/archivo.webp", logo:"img/clientes/archivo.webp", url:"enlace"} */
+const TRABAJOS = [
+  {cats:["web"], marca:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida", que:"Página web con catálogo de más de 120 productos, buscador, carrito y pedidos por WhatsApp.", foto:"img/portafolio/estaperron.webp", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
+  ,{cats:["web"], marca:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños", que:"Página web con catálogo de 40 productos en 10 categorías, tallas, carrito y pedidos por WhatsApp.", foto:"img/portafolio/hilonorte.webp", logo:"img/clientes/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}
+];
+const VALORES = [
+  ["Compromiso","Cumplimos los acuerdos, objetivos y tiempos establecidos con cada cliente."],
+  ["Honestidad y transparencia","Comunicamos con claridad nuestros servicios, alcances, limitaciones y resultados."],
+  ["Profesionalismo","Trabajamos con organización, planificación, calidad y responsabilidad."],
+  ["Innovación","Buscamos nuevas ideas, herramientas y métodos para aportar soluciones a los negocios."],
+  ["Cercanía con el cliente","Entendemos las necesidades de cada negocio y te acompañamos de forma atenta y respetuosa."],
+  ["Aprendizaje continuo","Nos formamos constantemente para mejorar nuestros conocimientos y servicios."],
+  ["Autonomía del cliente","Te damos lo necesario para manejar tus redes y tu presencia digital sin depender siempre de una agencia."],
+  ["Adaptabilidad","Ajustamos nuestras soluciones a las necesidades, recursos y objetivos de cada negocio."]
+];
+/* ====== FIN DE CONFIGURACIÓN ====== */

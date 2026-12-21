@@ -1,0 +1,47 @@
+/* MEXVIRA · Lista de servicios y página de cada servicio */
+/* ===== Lista de servicios y página de cada servicio ===== */
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.serv-grid .car-card,.sd-carr .car-card{width:auto;opacity:1;clip-path:none}
+.serv-grid .car-card{aspect-ratio:3/4}
+.sd-carr .car-card{width:clamp(240px,22vw,300px)}
+.sd-hero{position:relative;isolation:isolate;overflow:hidden;color:var(--paper);padding:120px 0 80px}
+.sd-hero .bm-fondo::after{background:rgba(20,41,31,.82)}
+.sd-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.sd-grid{grid-template-columns:7fr 5fr;gap:64px}}
+.migas-sd{display:flex;gap:10px;align-items:center;font-size:.88rem;color:rgba(250,248,242,.7);margin-bottom:20px}
+.migas-sd a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.sd-txt h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.92;letter-spacing:-.035em;margin:20px 0;color:var(--paper)}
+.sd-hero .sd-txt p{font-size:1.15rem;color:rgba(250,248,242,.8);max-width:46ch;text-align:left}
+.sd-txt .botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sd-media{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;rotate:2deg;border:2px solid var(--lime);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.sd-media img,.sd-media video{width:100%;height:100%;object-fit:cover;display:block}
+.sd-chip{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;background:var(--lime);color:var(--g900);font-weight:700;font-size:.85rem;border-radius:999px;padding:8px 14px}
+.sd-chip svg{width:16px;height:16px}
+.sd-items{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sd-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:transform .5s var(--curva),box-shadow .5s var(--curva)}
+.sd-item:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(20,41,31,.4)}
+.sd-n{font-family:var(--serif,inherit);font-style:italic;font-size:1.6rem;color:var(--sage)}
+.sd-item h3{font-family:var(--display);font-size:1.3rem;margin:10px 0 8px}
+.sd-item p{color:var(--muted);text-align:left;margin:0 0 14px}
+.sd-item ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.sd-item li{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.sd-item li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(197,216,109,.3)}
+.sd-trabajo{display:grid;gap:28px;align-items:center;background:rgba(250,248,242,.05);border:1px solid rgba(250,248,242,.12);border-radius:28px;padding:20px}
+@media(min-width:900px){.sd-trabajo{grid-template-columns:7fr 5fr;padding:28px;gap:40px}}
+.sd-trabajo+.sd-trabajo{margin-top:20px}
+.sd-t-img{display:block;border-radius:18px;overflow:hidden}
+.sd-t-img img{width:100%;display:block;transition:transform 1s var(--curva)}
+.sd-t-img:hover img{transform:scale(1.04)}
+.sd-t-logo{width:150px;height:auto;margin-bottom:12px;background:var(--paper);border-radius:14px;padding:8px}
+.sd-t-txt .etq{display:inline-block;background:var(--lime);color:var(--g900);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.sd-t-txt h3{font-family:var(--display);font-size:2rem;margin:12px 0 4px;color:var(--paper)}
+.sd-trabajos .sd-t-txt p{color:rgba(250,248,242,.78);text-align:left}
+.sd-trabajos .sd-t-txt .sd-t-giro{color:var(--lime);font-weight:600;margin-bottom:8px}
+.sd-t-txt .btn{margin-top:12px}
+.sd-t-txt .btn svg{width:16px;height:16px}
+.sd-pend{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sd-pend-card{min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;border:1.5px dashed rgba(250,248,242,.3);border-radius:24px}
+.sd-otros{padding:80px 0}
+.sd-carr{padding-top:0}
+@media(max-width:700px){.sd-hero{padding:96px 0 56px}.sd-media{width:78%}}
+

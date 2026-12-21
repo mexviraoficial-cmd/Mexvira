@@ -1,0 +1,24 @@
+/* MEXVIRA · Menús desplegables */
+/* ===== Menú desplegable de servicios ===== */
+nav.menu .chev{width:14px;height:14px;margin-left:4px;vertical-align:-2px;transition:transform .3s var(--curva)}
+nav.menu a[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.mega{position:fixed;left:50%;top:76px;z-index:60;width:min(1120px,calc(100vw - 48px));display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:20px;border-radius:24px;background:var(--paper);color:var(--ink);
+  box-shadow:0 30px 80px -30px rgba(20,41,31,.55);opacity:0;visibility:hidden;transform:translate(-50%,-10px);transition:opacity .3s var(--curva),transform .4s var(--curva),visibility 0s .3s}
+.mega.abierto{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s var(--curva),transform .4s var(--curva)}
+.mega-lista{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.mega-lista a{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:16px;color:inherit;text-decoration:none;transition:background .25s}
+.mega-lista a:hover,.mega-lista a:focus-visible{background:var(--stone)}
+.mega-lista i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--g900);color:var(--lime);transition:transform .35s var(--curva)}
+.mega-lista a:hover i{transform:rotate(-8deg) scale(1.06)}
+.mega-lista i svg{width:20px;height:20px}
+.mega-lista b{display:block;font-family:var(--display);font-size:1rem}
+.mega-lista small{display:block;font-size:.82rem;color:var(--muted);line-height:1.35}
+.mega-dest{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;min-height:280px;color:var(--paper);text-decoration:none}
+.mega-dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--curva)}
+.mega-dest:hover img{transform:scale(1.06)}
+.mega-dest>span{position:relative;margin:12px;padding:16px;border-radius:14px;background:rgba(20,41,31,.9);display:grid;gap:2px}
+.mega-dest small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.mega-dest b{font-family:var(--display);font-size:1.25rem}
+.mega-dest em{font-style:normal;font-size:.85rem;color:rgba(250,248,242,.75)}
+@media(max-width:999px){.mega{display:none}}
+

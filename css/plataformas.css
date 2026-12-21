@@ -1,0 +1,25 @@
+/* MEXVIRA · Plataformas con fondo que cambia */
+/* ===== Plataformas con fondo que cambia ===== */
+.plataformas{position:relative;isolation:isolate;overflow:hidden;background:var(--g900);color:var(--paper);padding:96px 0}
+.pl-fondos{position:absolute;inset:0;z-index:-1}
+.pl-fondos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.2s var(--curva)}
+.pl-fondos img.on{opacity:1;animation:plZoom 14s linear forwards}
+.pl-fondos::after{content:"";position:absolute;inset:0;background:rgba(20,41,31,.8)}
+@keyframes plZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.plataformas>.wrap>p{color:rgba(250,248,242,.8)}
+.plataformas>.wrap>p b{color:var(--lime)}
+.pl-tabs{background:rgba(250,248,242,.08);border-color:rgba(250,248,242,.16);backdrop-filter:blur(10px)}
+.pl-tab{color:rgba(250,248,242,.78)}
+.pl-tab .pl-ico{background:rgba(250,248,242,.12);color:var(--paper)}
+.pl-tab[aria-selected="true"]{color:var(--g900)}
+.pl-tab[aria-selected="true"] .pl-ico{background:var(--g900);color:var(--lime)}
+.pl-ind{background:var(--lime)}
+.pl-panel{color:var(--ink)}
+.pl-demo{padding:0;min-height:320px}
+.pl-demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:plZoom 10s linear both}
+.pl-demo .pl-etq{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--g900);background:var(--paper)}
+.pl-demo .pl-etq svg{width:14px;height:14px}
+@media(max-width:700px){.plataformas{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){.pl-fondos img.on,.pl-demo img{animation:none;transform:none}}
+
+
