@@ -95,13 +95,13 @@ const MARCAS = [];
    real = ya está en línea (url, foto de computadora, cel = foto de celular). Los demás son diseños de muestra.
    tema: a = color principal, b = acento, c = fondo claro. incluye: [título, texto, [lista]] */
 const EJEMPLOS = [
-  {id:"esta-perron", real:true, etq:"Página real", icono:"pata", titulo:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida",
+  {id:"esta-perron", real:true, colores:["#F28C1B","#7A3F12"], etq:"Página real", icono:"pata", titulo:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida",
    desc:"Catálogo con más de 120 productos con precio, buscador, carrito y pedidos por WhatsApp.",
    foto:"img/ejemplos/estaperron.webp", tarjeta:"img/ejemplos/estaperron-cel.webp", cel:"img/ejemplos/estaperron-cel.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/", dominio:"estaperron",
    incluye:[["Catálogo con precios","Más de 120 productos ordenados para encontrar rápido lo que se busca.",["10 categorías","Filtros por perro, gato y peces","Los más pedidos en la portada"]],
      ["Venta por kilo o por bulto","El cliente elige la presentación y ve el precio de cada una.",["Presentaciones por producto","Cantidad ajustable","Carrito de compra"]],
      ["Pedido por WhatsApp","El pedido se arma en la página y se confirma por chat.",["Botón de WhatsApp siempre visible","Sección de cómo pedir","Datos de contacto y cómo llegar"]]]},
-  {id:"hilo-norte", real:true, etq:"En línea", icono:"blusa", titulo:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños",
+  {id:"hilo-norte", real:true, colores:["#A0472E","#D9A38F"], etq:"En línea", icono:"blusa", titulo:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños",
    desc:"Catálogo de 40 productos en 10 categorías con tallas, carrito y pedidos por WhatsApp.",
    foto:"img/ejemplos/hilonorte.webp", tarjeta:"img/ejemplos/hilonorte-cel.webp", cel:"img/ejemplos/hilonorte-cel2.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/", dominio:"Hilo-Norte",
    nota:"Tienda de ejemplo: los productos y los precios son ficticios, pero la página funciona y la puedes recorrer completa.",

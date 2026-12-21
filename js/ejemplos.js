@@ -15,6 +15,12 @@ const GLIFOS = {
   camara:'<path d="M4 7.500h4L9.500 5h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.500"/>',
   persona:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>'
 };
+/* Insignia de color de cada ejemplo: sus colores, su ícono y un mini WhatsApp si recibe pedidos o citas por ahí */
+const EJ_WA = ["esta-perron","hilo-norte","tienda","restaurante","consultorio"];
+function insEj(e, extra = ""){
+  const [c1, c2] = e.colores || [e.tema.a, e.tema.b];
+  return `<span class="ins ins-ej ${extra}" aria-hidden="true" style="--c1:${c1};--c2:${c2}">${glifo(e.icono)}${EJ_WA.includes(e.id) ? `<b class="ins-mini ins-wa">${ico("i-wa")}</b>` : ""}</span>`;
+}
 function glifo(n){ return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${GLIFOS[n] || GLIFOS.bolsa}</svg>`; }
 function maquetaPagina(e, modo){
   const m = e.mq, t = e.tema; let c = "";
@@ -30,7 +36,7 @@ function maquetaPagina(e, modo){
 }
 const cardEj = (e,i) => `<a class="car-card ej" href="#portafolio?ej=${e.id}">
   ${e.real ? `<img class="ej-foto" src="${e.tarjeta}" alt="" loading="lazy" width="640" height="1385"><span class="car-etq">${esc(e.etq)}</span>` : maquetaPagina(e, "cel")}
-  <span class="car-num">0${i+1}</span>
+  <span class="car-num">0${i+1}</span>${insEj(e, "ins-car")}
   <div class="car-txt"><h3>${esc(e.titulo)}${flechaD}</h3><p>${esc(e.giro)}</p></div></a>`;
 $("#ejGrid").innerHTML = EJEMPLOS.map(cardEj).join("") + `<a class="car-card final ancha" href="#servicios?cat=web"><b>¿Ya sabes cuál te gusta? Mira los paquetes</b><span>${flechaD}</span></a>`;
 function pintarEjemplo(id){
@@ -53,7 +59,7 @@ function pintarEjemplo(id){
         <p class="anim">${esc(e.desc)}</p>
         <div class="botones anim"><a class="btn btn-grande" data-wa data-msg="${esc(msg)}" href="#">${ico("i-wa")}Quiero una así</a>${e.real ? `<a class="btn btn-fantasma" href="${esc(e.url)}" target="_blank" rel="noopener">Ver la página</a>` : `<a class="btn btn-fantasma" href="#servicios?cat=web">Ver paquetes</a>`}</div>
       </div>
-      <div class="sd-media anim">${media}</div>
+      <div class="sd-media anim">${media}<span class="sd-chip">${insEj(e)}${esc(e.titulo)}</span></div>
     </div>
   </div>
   <div class="seccion">

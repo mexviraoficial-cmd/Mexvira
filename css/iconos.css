@@ -38,3 +38,15 @@
 .sd-chip .ins svg{width:14px;height:14px}
 .sd-chip .ins-mini,.filtro .ins-mini{display:none}
 @media(prefers-reduced-motion:reduce){.ins,.ins-mini{transition:none}.anim.visto .ins,.mega.abierto .ins,.ins.ins-tt>svg{animation:none!important}}
+
+/* Ejemplos: cada insignia usa los colores de su página */
+.ins.ins-ej{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.ins.ins-ej>svg{width:24px;height:24px}
+.ins-car{position:absolute;left:62px;top:7px;width:38px;height:38px;border-radius:11px;box-shadow:0 0 0 2px rgba(250,248,242,.18)}
+.ins-car>svg{width:20px!important;height:20px!important}
+.ins-car .ins-mini{width:18px;height:18px;right:-5px;bottom:-5px;border-color:var(--g900)}
+.ins-car .ins-mini svg{width:9px;height:9px}
+.car-card.ej .ins-car{animation:insPop .6s var(--curva) .2s both}
+.car-card.ej:hover .ins-car{transform:rotate(-8deg) scale(1.08)}
+.car-card.ej:hover .ins-car .ins-mini{transform:translate(3px,3px) rotate(14deg)}
+@media(prefers-reduced-motion:reduce){.car-card.ej .ins-car{animation:none}}
