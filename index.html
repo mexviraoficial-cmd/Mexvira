@@ -1087,6 +1087,79 @@ nav.menu a[aria-current="page"],nav.tabs a[aria-current="page"]{background:trans
 @media(max-width:700px){.plataformas{padding:56px 0}}
 @media(prefers-reduced-motion:reduce){.pl-fondos img.on,.pl-demo img{animation:none;transform:none}}
 
+
+/* ===== Nosotros ===== */
+/* Titular que se revela palabra por palabra al abrir la pestaña */
+.nos-h1 .w{display:inline-block}
+.tab.activa .nos-h1 .w{animation:nosPal .55s var(--curva) both;animation-delay:calc(var(--i) * 70ms + .1s)}
+@keyframes nosPal{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.nos-botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.nos-botones .btn svg{width:16px;height:16px}
+/* Tensión */
+.nos-pregunta{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.3;letter-spacing:-.02em;max-width:34ch;margin:0 0 40px;color:var(--g700)}
+.nos-origen .wrap{display:flex;flex-direction:column}
+.nos-vs{list-style:none;margin:0;padding:0;display:grid;gap:12px;order:3}
+.nos-vs-cab{display:none;order:2}
+.nos-fila{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.nos-fila h3{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nos-fila p{margin:0;text-align:left}
+.nos-fila .mal{color:var(--muted);padding-left:28px;position:relative}
+.nos-fila .bien{font-weight:600;padding-left:28px;position:relative}
+.nos-fila .mal::before,.nos-fila .bien::before{content:"";position:absolute;left:0;top:.25em;width:18px;height:18px;border-radius:50%}
+.nos-fila .mal::before{background:var(--stone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8l8 8M16 8l-8 8' stroke='%234E5E55' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.nos-fila .bien::before{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2314291F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+/* La raya cruza lo que vimos en cuanto la fila aparece: así se lee primero el problema y luego la respuesta */
+.nos-fila .mal{background:linear-gradient(currentColor,currentColor) 28px 58%/0 1.5px no-repeat;transition:background-size .5s var(--curva) .25s}
+.nos-fila.visto .mal{background-size:calc(100% - 28px) 1.5px}
+@media(min-width:768px){
+  .nos-vs-cab{display:grid;grid-template-columns:160px 1fr 1fr;gap:24px;padding:0 28px 10px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .nos-vs-cab span:first-child{grid-column:2}
+  .nos-vs{gap:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+  .nos-fila{grid-template-columns:160px 1fr 1fr;gap:24px;align-items:center;border:0;border-radius:0;border-top:1px solid var(--line);padding:22px 28px}
+  .nos-fila:first-child{border-top:0}
+  .nos-fila .mal{background-size:0 1.5px}}
+/* Pruebas */
+.nos-cifras{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0 0 32px;background:rgba(250,248,242,.14);border:1px solid rgba(250,248,242,.14);border-radius:var(--r-lg);overflow:hidden}
+@media(min-width:1000px){.nos-cifras{grid-template-columns:repeat(4,1fr)}}
+.nos-cifras>div{background:var(--g900);padding:24px 20px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+.nos-cifras dt{font-size:.9rem;color:rgba(250,248,242,.75)}
+.nos-cifras dd{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;letter-spacing:-.04em;color:var(--lime);font-variant-numeric:tabular-nums}
+.nos-cifras dd .marcador{font-size:.8rem;letter-spacing:0;font-weight:600}
+.nos-caso{display:grid;gap:24px;align-items:center;background:rgba(250,248,242,.05);border:1px solid rgba(250,248,242,.12);border-radius:28px;padding:16px}
+@media(min-width:900px){.nos-caso{grid-template-columns:7fr 5fr;gap:40px;padding:28px}}
+.nos-caso-img{display:block;border-radius:18px;overflow:hidden}
+.nos-caso-img img{width:100%;transition:transform 1s var(--curva)}
+.nos-caso-img:hover img{transform:scale(1.04)}
+.nos-caso-txt .etq{display:inline-block;background:var(--lime);border-color:var(--lime);color:var(--g900);font-weight:700}
+.nos-caso-txt h3{font-family:var(--display);font-size:2rem;margin:12px 0 4px;color:var(--paper)}
+.nos-caso-txt p{color:rgba(250,248,242,.8);text-align:left;margin:0 0 8px}
+.nos-caso-txt .nos-caso-giro{color:var(--lime);font-weight:600}
+/* Línea de tiempo: la barra avanza con el scroll y cada paso se enciende al alcanzarlo */
+.nos-linea{--p:0;position:relative;list-style:none;margin:0;padding:0 0 0 56px;display:grid;gap:32px}
+.nos-linea::before,.nos-linea::after{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.nos-linea::after{background:var(--g700);transform-origin:top;transform:scaleY(var(--p))}
+.nos-linea li{position:relative}
+.nos-linea b{position:absolute;left:-56px;top:-4px;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--line);font:italic 400 1rem var(--serif);color:var(--muted);transition:background .4s var(--curva),border-color .4s,color .4s}
+.nos-linea li.on b{background:var(--lime);border-color:var(--g700);color:var(--g900)}
+.nos-linea h3{font-size:1.25rem;margin-bottom:6px}
+.nos-linea p{color:var(--muted);text-align:left}
+/* Propósito, misión, visión y valores */
+.nos-guia{padding:40px 0}
+.nos-det{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
+.nos-det summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;cursor:pointer;border-radius:var(--r-lg)}
+.nos-det summary::-webkit-details-marker{display:none}
+.nos-det summary:focus-visible{outline:3px solid var(--g700);outline-offset:2px}
+.nos-det summary b{display:block;font-family:var(--display);font-size:1.2rem;margin-top:4px}
+.nos-det summary i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--g900);position:relative;transition:transform .35s var(--curva)}
+.nos-det summary i::before,.nos-det summary i::after{content:"";position:absolute;inset:19px 12px;background:var(--lime);border-radius:2px}
+.nos-det summary i::after{transform:rotate(90deg)}
+.nos-det[open] summary i{transform:rotate(45deg)}
+.nos-det-in{padding:0 24px 24px;display:grid;gap:24px}
+.nos-pmv{display:grid;gap:16px}
+@media(min-width:900px){.nos-pmv{grid-template-columns:repeat(3,1fr)}}
+.nos-pmv p{margin-top:10px;color:var(--muted);text-align:left}
+@media(prefers-reduced-motion:reduce){.tab.activa .nos-h1 .w{animation:none}.nos-fila .mal,.nos-linea b,.nos-linea::after{transition:none}}
+
 /* ===== Menú desplegable de servicios ===== */
 nav.menu .chev{width:14px;height:14px;margin-left:4px;vertical-align:-2px;transition:transform .3s var(--curva)}
 nav.menu a[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -1634,51 +1707,71 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
 <section class="tab" id="nosotros" aria-label="Nosotros">
   <div class="banda cabecera">
     <div class="wrap cab-grid"><div>
-      <span class="pill anim"><i></i>Nosotros</span>
-      <h1 class="anim">Somos <em class="s">MEXVIRA</em>.</h1>
-      <p class="anim">Agencia de marketing en Mérida, Yucatán.</p></div>
+      <span class="pill anim"><i></i>Nosotros · Mérida, Yucatán</span>
+      <h1 class="nos-h1"><span class="w" style="--i:0">La</span> <span class="w" style="--i:1">agencia</span> <span class="w" style="--i:2">que</span> <span class="w" style="--i:3">te</span> <span class="w" style="--i:4">enseña</span> <span class="w" style="--i:5">a</span> <em class="s"><span class="w" style="--i:6">no</span> <span class="w" style="--i:7">necesitarla</span></em><span class="w" style="--i:7">.</span></h1>
+      <p class="anim">Hacemos tu página, tus redes y tu contenido a un precio justo. Y te enseñamos a manejarlo, para que tu negocio no dependa de nadie. Ni de nosotros.</p>
+      <div class="nos-botones anim"><a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero saber cuánto costaría lo que necesito para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pide tu precio por WhatsApp</a><a class="btn btn-fantasma" href="#portafolio">Ver ejemplos</a></div></div>
       <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/capacitacion.webp" alt="Presentación de capacitación sobre cómo publicar en redes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=asesoria" style="--x:21.11%;--y:82.89%;--w:28.39cqw;--h:10.39cqw;--r:-3deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aprendes a hacerlo</b><small>sin depender de nadie</small></span></a><a class="aviso-flota af-cab af-notas" data-wa data-msg="Hola MEXVIRA, me interesa la capacitación para manejar mis redes." href="#" style="--x:75.6%;--y:72%;--w:35cqw;--h:26cqw;--r:3deg;--d:.8s;--dur:7s"><span><b>Mis notas</b><i class="lineas" aria-hidden="true"><s></s><s></s><s></s><s></s></i><em class="s">¡Yo puedo!</em></span></a></div></div></div>
     </div>
   </div>
-  <div class="seccion apretada">
-    <div class="wrap g12 alinear-centro">
-      <div class="col-7">
-        <span class="eyebrow anim">Propósito</span>
-        <p class="proposito anim">Impulsar el crecimiento de los negocios con conocimientos, herramientas y soluciones que les permitan <em class="s">desarrollar su potencial</em> y conectar con sus audiencias.</p>
-        <div class="historia-txt anim">
-          <p>MEXVIRA busca construir relaciones profesionales y duraderas con sus clientes, con un servicio basado en la confianza, el compromiso, la transparencia y el aprendizaje.</p>
-          <p>Nuestro trabajo no se limita a ejecutar servicios: buscamos que cada cliente entienda las herramientas que usa y aprenda lo básico para seguir manejando sus plataformas digitales.</p>
-          <p>Cada proyecto tiene objetivos definidos, tiempos establecidos, responsabilidades claras y acompañamiento profesional durante el periodo contratado.</p>
-        </div>
-      </div>
-      <div class="col-5 foto-lado anim"><img data-foto="img/fotos/equipo" data-respaldo="img/marketing/diseno.webp" alt="El equipo de MEXVIRA"></div>
+  <!-- Nosotros, bloque 2 · TENSIÓN: por qué existimos y la diferencia, fila por fila -->
+  <div class="seccion nos-origen">
+    <div class="wrap">
+      <div class="encabezado anim"><span class="eyebrow">Por qué existimos</span><h2>Vimos a negocios <em class="s">pagar de más</em>.</h2>
+        <p>Agencias cobrando mucho por páginas web que se pueden hacer por mucho menos. Así empezó MEXVIRA.</p></div>
+      <p class="nos-pregunta anim">¿Te suena? Te cotizan una fortuna. No sabes bien qué incluye. Y cuando por fin está lista, dependes de alguien hasta para cambiar un precio.</p>
+      <ul class="nos-vs" aria-label="Lo que vimos en otras agencias comparado con lo que hacemos en MEXVIRA">
+        <li class="nos-fila anim"><h3>El precio</h3><p class="mal"><span class="sr">Lo que vimos: </span>Cotizaciones infladas por cosas sencillas.</p><p class="bien"><span class="sr">En MEXVIRA: </span>Un precio justo por lo que de verdad necesitas. Página web desde <span class="marcador">[DATO PENDIENTE: precio]</span>.</p></li>
+        <li class="nos-fila anim"><h3>Lo que pagas</h3><p class="mal"><span class="sr">Lo que vimos: </span>Paquetes confusos y letras chiquitas.</p><p class="bien"><span class="sr">En MEXVIRA: </span>Desde el inicio sabes qué incluye, qué no y qué resultado esperar.</p></li>
+        <li class="nos-fila anim"><h3>Los tiempos</h3><p class="mal"><span class="sr">Lo que vimos: </span>“Ya casi está”, semana tras semana.</p><p class="bien"><span class="sr">En MEXVIRA: </span>Fechas y responsables definidos antes de empezar.</p></li>
+        <li class="nos-fila anim"><h3>Al terminar</h3><p class="mal"><span class="sr">Lo que vimos: </span>Dependes de la agencia para todo.</p><p class="bien"><span class="sr">En MEXVIRA: </span>Te enseñamos a actualizar tu página y tus redes tú mismo.</p></li>
+      </ul>
+      <div class="nos-vs-cab" aria-hidden="true"><span>Lo que vimos</span><span>Lo que hacemos</span></div>
     </div>
-  </div>
-  <div class="banda-media solo-frase">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/equipo.jpg" data-src="img/video/equipo.mp4" data-src-cel="img/video/equipo-cel.mp4"></video></div>
-    <div class="wrap"><span class="eyebrow frase-eb">Nuestra forma de trabajar</span><h2 class="frase" data-claves="contigo,">Trabajamos contigo, no solo para ti.</h2></div>
   </div>
 
-  <div class="seccion suave">
+  <!-- Nosotros, bloque 3 · CREDIBILIDAD: cifras y un trabajo real -->
+  <div class="banda-cinta nos-pruebas">
     <div class="wrap">
-      <div class="encabezado anim"><span class="eyebrow">Por qué elegirnos</span><h2>Trabajamos <em class="s">contigo</em>, no solo para ti.</h2></div>
-      <div class="bento-nos">
-        <div class="tarjeta mv anim"><span class="etq">Misión</span><p>Ofrecer asesoría estratégica, servicios de marketing y soluciones digitales que ayuden a los negocios a fortalecer su presencia, alcanzar sus objetivos y desarrollar las capacidades necesarias para gestionar su propio crecimiento.</p></div>
-        <div class="tarjeta mv verde anim"><span class="etq">Visión</span><p>Convertirnos en una agencia reconocida por impulsar el desarrollo de los negocios, construir relaciones de confianza con nuestros clientes y contribuir a que sean capaces de crecer y adaptarse a un entorno digital en constante evolución.</p></div>
-        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-libro"/></svg></i><h3>Te enseñamos a hacerlo</h3><p>Conocimientos y herramientas para que manejes tus redes, publiques fotos y videos y no dependas siempre de una agencia.</p></div>
-        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-escudo"/></svg></i><h3>Claros desde el inicio</h3><p>Qué incluye cada servicio, sus alcances, sus límites y los resultados.</p></div>
-        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-diana"/></svg></i><h3>Objetivos y tiempos</h3><p>Metas definidas, fechas y responsables. Cumplimos lo que acordamos.</p></div>
-        <div class="razon tarjeta anim"><i><svg aria-hidden="true"><use href="#i-ajuste"/></svg></i><h3>A la medida</h3><p>Soluciones ajustadas a las necesidades, recursos y objetivos de tu negocio.</p></div>
+      <div class="cinta-cab"><span class="eyebrow">Pruebas, no promesas</span><h2>Lo que ya está <em class="s">funcionando</em>.</h2></div>
+      <dl class="nos-cifras">
+        <div class="anim"><dt>Productos en línea de Esta Perrón</dt><dd><span data-n="120">120</span>+</dd></div>
+        <div class="anim"><dt>Negocios atendidos</dt><dd><span class="marcador">[DATO PENDIENTE]</span></dd></div>
+        <div class="anim"><dt>Años de experiencia</dt><dd><span class="marcador">[DATO PENDIENTE]</span></dd></div>
+        <div class="anim"><dt>Horas al día para responderte</dt><dd><span data-n="12">12</span></dd></div>
+      </dl>
+      <article class="nos-caso anim">
+        <a class="nos-caso-img" href="#portafolio?ej=esta-perron"><img src="img/ejemplos/estaperron.webp" alt="Portada de la página de Esta Perrón con croquetas por kilo o por bulto" width="960" height="600" loading="lazy"></a>
+        <div class="nos-caso-txt">
+          <span class="etq">Trabajo real</span>
+          <h3>Esta Perrón</h3>
+          <p class="nos-caso-giro">Tienda de mascotas en Las Palmas, Centro de Mérida</p>
+          <p>Antes: <span class="marcador">[DATO PENDIENTE: cómo vendían antes de la página]</span></p>
+          <p>Ahora: un catálogo con más de 120 productos con precio, carrito y pedidos que llegan por WhatsApp.</p>
+          <p>Resultado: <span class="marcador">[DATO PENDIENTE: pedidos al mes u otra cifra del cliente]</span></p>
+          <div class="nos-botones"><a class="btn" href="https://mexviraoficial-cmd.github.io/estaperron/" target="_blank" rel="noopener">Ver la página <svg aria-hidden="true"><use href="#i-diag"/></svg></a><a class="btn btn-fantasma" href="#portafolio">Más ejemplos</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Nosotros, bloque 4 · HUMANIZACIÓN: el camino, con progreso ligado al scroll -->
+  <div class="seccion">
+    <div class="wrap g12">
+      <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Cómo termina un proyecto</span><h2>Al final, el control <em class="s">es tuyo</em>.</h2><p>Trabajamos contigo, no solo para ti.</p></div></div>
+      <div class="col-8">
+        <ol class="nos-linea" id="nosLinea">
+          <li class="anim"><b>01</b><h3>Nos cuentas de tu negocio</h3><p>Por WhatsApp, todos los días de 10:00 a 22:00.</p></li>
+          <li class="anim"><b>02</b><h3>Sabes el precio antes de empezar</h3><p>Qué incluye, qué no, las fechas y quién hace qué.</p></li>
+          <li class="anim"><b>03</b><h3>Lo hacemos contigo</h3><p>Te enseñamos los avances y los ajustamos a tu negocio.</p></li>
+          <li class="anim"><b>04</b><h3>Te enseñamos a manejarlo</h3><p>Lo básico para publicar, cambiar precios y actualizar tus redes. Sin depender de nadie.</p></li>
+        </ol>
       </div>
     </div>
   </div>
-  <div class="seccion">
-    <div class="wrap g12">
-      <div class="col-4"><div class="encabezado pila pegado anim"><span class="eyebrow">Valores</span><h2>Lo que nos guía.</h2><p>Ocho principios que aplicamos en cada proyecto, de la primera plática a la entrega.</p></div></div>
-      <div class="col-8"><ol class="valores" id="valores"></ol></div>
-    </div>
-  </div>
-  <div class="seccion suave">
+
+  <!-- Reseñas: solo aparecen cuando hay reseñas reales en RESENAS -->
+  <div class="seccion suave" id="bloqueResenas" hidden>
     <div class="wrap g12 alinear-centro">
       <div class="col-4"><div class="encabezado pila anim"><span class="eyebrow">Reseñas</span><h2>Lo que dicen nuestros clientes</h2></div></div>
       <div class="col-8"><div class="grid g2" id="resenas"></div></div>
@@ -1690,19 +1783,33 @@ main p{text-align:justify;text-justify:inter-word;-webkit-hyphens:none;hyphens:n
       <div class="marcas anim" id="marcas"></div>
     </div>
   </div>
-  <div class="banda-cinta">
-    <div class="wrap clientes" style="margin-top:0"><h3>Con quiénes trabajamos</h3></div>
-    <div class="cinta cinta-logos"><div class="cinta-pista cinta-logos-pista" data-vel="35"></div></div>
+
+  <!-- Propósito, misión, visión y valores: a la mano, sin estorbar la lectura -->
+  <div class="seccion suave nos-guia">
+    <div class="wrap">
+      <details class="nos-det anim">
+        <summary><span><span class="eyebrow">Lo que nos guía</span><b>Propósito, misión, visión y 8 valores</b></span><i aria-hidden="true"></i></summary>
+        <div class="nos-det-in">
+          <div class="nos-pmv">
+            <div><span class="etq">Propósito</span><p>Impulsar el crecimiento de los negocios con conocimientos, herramientas y soluciones que les permitan desarrollar su potencial y conectar con sus audiencias.</p></div>
+            <div><span class="etq">Misión</span><p>Ofrecer asesoría estratégica, servicios de marketing y soluciones digitales que ayuden a los negocios a fortalecer su presencia, alcanzar sus objetivos y desarrollar las capacidades necesarias para gestionar su propio crecimiento.</p></div>
+            <div><span class="etq">Visión</span><p>Convertirnos en una agencia reconocida por impulsar el desarrollo de los negocios, construir relaciones de confianza con nuestros clientes y contribuir a que sean capaces de crecer y adaptarse a un entorno digital en constante evolución.</p></div>
+          </div>
+          <ol class="valores" id="valores"></ol>
+        </div>
+      </details>
+    </div>
   </div>
 
+  <!-- Nosotros, bloque 5 · ACCIÓN -->
   <div class="banda-cta">
     <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/equipo.jpg" data-src="img/video/equipo.mp4" data-src-cel="img/video/equipo-cel.mp4"></video></div>
     <div class="wrap cta-txt">
-      <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
-      <h2 class="anim">¿Quieres trabajar <em class="s">con nosotros</em>?</h2>
-      <p class="anim">Cuéntanos de tu negocio y te proponemos un plan a tu medida.</p>
+      <span class="pill anim"><i></i>Respondemos de 10:00 a 22:00</span>
+      <h2 class="anim">¿Cuánto costaría <em class="s">lo tuyo</em>?</h2>
+      <p class="anim">Cuéntanos qué necesitas. Te respondemos con el precio, lo que incluye y los tiempos.</p>
       <div class="botones anim">
-        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablemos por WhatsApp</a>
+        <a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero saber cuánto costaría lo que necesito para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pide tu precio por WhatsApp</a>
         <a class="btn btn-fantasma" href="#servicios">Ver servicios</a>
       </div>
     </div>
@@ -2208,6 +2315,7 @@ $("#resenas").innerHTML = RESENAS.length ? RESENAS.map(r => `
   </figure>`).join("") :
   `<div class="vacio-card anim" style="grid-column:1/-1"><h3>¿Ya trabajaste con nosotros?</h3><p>Tu opinión ayuda a otros negocios a conocernos.</p>
    ${ENLACE_RESENAS ? `<a class="btn btn-verde btn-chico" href="${esc(ENLACE_RESENAS)}" target="_blank" rel="noopener">${ico("i-google")}Déjanos tu reseña</a>` : '<span class="marcador">[MARCADOR: enlace a tus reseñas de Google o Facebook en ENLACE_RESENAS]</span>'}</div>`;
+if(RESENAS.length) $("#bloqueResenas").hidden = false;
 if(MARCAS.length){ $("#bloqueMarcas").hidden = false; $("#marcas").innerHTML = MARCAS.map(m => `<div class="marca"><img data-foto="${esc(m.f)}" alt="${esc(m.nombre)}"></div>`).join(""); }
 
 /* Galería con visor */
@@ -2687,6 +2795,40 @@ $("#megaLista").innerHTML = SERV_CATS.map(c => `<a href="#servicios?cat=${c.cat}
 $("#megaEjLista").innerHTML = EJEMPLOS.map(e => `<a href="#portafolio?ej=${e.id}"><i>${glifo(e.icono)}</i><span><b>${esc(e.titulo)}</b><small>${esc(e.giro)}</small></span></a>`).join("");
 menuDesplegable($("#linkServ"), $("#mega"));
 menuDesplegable($("#linkEj"), $("#megaEj"));
+
+/* Nosotros: contadores y línea de tiempo ligada al scroll */
+(() => {
+  const sec = document.getElementById("nosotros"), linea = document.getElementById("nosLinea");
+  if(!sec) return;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Contadores: solo los datos reales (data-n); los pendientes se quedan como marcador */
+  const contar = el => {
+    const fin = +el.dataset.n; if(quieto) return;
+    const t0 = performance.now(), dur = 900;
+    const paso = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  };
+  if("IntersectionObserver" in window){
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ contar(e.target); io.unobserve(e.target); } }), {threshold:.6});
+    sec.querySelectorAll("[data-n]").forEach(el => io.observe(el));
+  }
+  if(!linea) return;
+  const pasos = [...linea.children];
+  let pendiente = false;
+  const medir = () => {
+    pendiente = false;
+    if(!sec.classList.contains("activa")) return;
+    const r = linea.getBoundingClientRect(), meta = innerHeight * .65;
+    const p = Math.max(0, Math.min(1, (meta - r.top) / r.height));
+    linea.style.setProperty("--p", p.toFixed(3));
+    pasos.forEach(li => li.classList.toggle("on", li.getBoundingClientRect().top < meta));
+  };
+  const pedir = () => { if(!pendiente){ pendiente = true; requestAnimationFrame(medir); } };
+  addEventListener("scroll", pedir, {passive:true});
+  addEventListener("resize", pedir);
+  addEventListener("hashchange", () => setTimeout(medir, 80));
+  medir();
+})();
 
 /* Pestañas por hash (#servicios?cat=redes, #portafolio?ej=restaurante) */
 const TABS = ["inicio","servicios","portafolio","nosotros","como-trabajamos","contacto"];
