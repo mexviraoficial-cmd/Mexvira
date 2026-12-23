@@ -38,7 +38,8 @@ function enlazarWa(raiz=document){
     a.target = "_blank"; a.rel = "noopener";
   });
 }
-if(NEGOCIO.whatsapp){ $("#telTexto").textContent = "+" + NEGOCIO.whatsapp; $("#pieTel").textContent = "+" + NEGOCIO.whatsapp; }
+/* El renglón de WhatsApp (Contacto y pie) solo se muestra cuando hay número */
+if(NEGOCIO.whatsapp){ document.querySelectorAll("[data-con-wa]").forEach(el => el.hidden = false); $("#telTexto").textContent = "+" + NEGOCIO.whatsapp; $("#pieTel").textContent = "+" + NEGOCIO.whatsapp; }
 $("#pieServ").innerHTML = SERV_CATS.map(c => `<li><a href="#servicios?cat=${c.cat}">${esc(c.t)}</a></li>`).join("");
 
 $("#anio").textContent = new Date().getFullYear();

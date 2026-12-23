@@ -1,7 +1,7 @@
 /* MEXVIRA · DATOS DEL NEGOCIO: WhatsApp, servicios, ejemplos, trabajos, reseñas y valores. Este es el archivo que más vas a editar. */
 /* ====== CONFIGURACIÓN: cambia estos datos ====== */
 const NEGOCIO = {
-  whatsapp: "",            // 52 + 10 dígitos, sin espacios. Ej. "5219991234567" -> [MARCADOR]
+  whatsapp: "",            // 52 + 10 dígitos, sin espacios. Ej. "529991234567". Vacío = los botones no llegan a ti
   ciudad: "Mérida, Yucatán"
 };
 
@@ -88,7 +88,7 @@ const GALERIA = [
 ];
 /* Reseñas reales, copiadas tal cual. Ejemplo: {nombre:"Ana López", texto:"...", estrellas:5} */
 const RESENAS = [];
-const ENLACE_RESENAS = "";   // enlace a tus reseñas de Google o Facebook -> [MARCADOR]
+const ENLACE_RESENAS = "";   // enlace a tus reseñas de Google o Facebook. Vacío = no se muestra
 /* Logos de clientes en img/fotos/. Ejemplo: {f:"img/fotos/marca-1", nombre:"Cliente 1"} */
 const MARCAS = [];
 /* Ejemplos de páginas web: tarjeta, página propia y menú.
@@ -101,7 +101,7 @@ const EJEMPLOS = [
    incluye:[["Catálogo con precios","Más de 120 productos ordenados para encontrar rápido lo que se busca.",["10 categorías","Filtros por perro, gato y peces","Los más pedidos en la portada"]],
      ["Venta por kilo o por bulto","El cliente elige la presentación y ve el precio de cada una.",["Presentaciones por producto","Cantidad ajustable","Carrito de compra"]],
      ["Pedido por WhatsApp","El pedido se arma en la página y se confirma por chat.",["Botón de WhatsApp siempre visible","Sección de cómo pedir","Datos de contacto y cómo llegar"]]]},
-  {id:"hilo-norte", real:true, colores:["#A0472E","#D9A38F"], etq:"En línea", icono:"blusa", titulo:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños",
+  {id:"hilo-norte", real:true, colores:["#A0472E","#D9A38F"], etq:"Tienda de ejemplo", icono:"blusa", titulo:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños",
    desc:"Catálogo de 40 productos en 10 categorías con tallas, carrito y pedidos por WhatsApp.",
    foto:"img/ejemplos/hilonorte.webp", tarjeta:"img/ejemplos/hilonorte-cel.webp", cel:"img/ejemplos/hilonorte-cel2.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/", dominio:"Hilo-Norte",
    nota:"Tienda de ejemplo: los productos y los precios son ficticios, pero la página funciona y la puedes recorrer completa.",
@@ -179,8 +179,7 @@ const PLATAFORMAS = [
    desc:"Configuramos tu WhatsApp Business y hacemos páginas con catálogo para que tus clientes te manden su pedido listo.",
    hace:["Catálogo con pedidos por WhatsApp","Respuestas rápidas","Botón de WhatsApp en tu página"],
    msg:"Hola MEXVIRA, quiero recibir pedidos por WhatsApp.",
-   trabajos:[{marca:"Esta Perrón", tipo:"Marca", desc:"Tienda de alimento para mascotas: catálogo en línea con pedidos por WhatsApp.", foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"},
-     {marca:"Hilo Norte", tipo:"Marca", desc:"Tienda de ropa: catálogo con tallas y pedidos por WhatsApp.", foto:"img/ejemplos/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}]}
+   trabajos:[{marca:"Esta Perrón", tipo:"Marca", desc:"Tienda de alimento para mascotas: catálogo en línea con pedidos por WhatsApp.", foto:"img/ejemplos/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}]}
 ];
 /* Servicios por categoría: tarjeta, página propia y menú */
 const SERV_CATS = [
@@ -196,7 +195,6 @@ const SERV_CATS = [
    Para agregar: {cats:["redes"], marca:"Nombre", giro:"Giro", que:"Qué hicimos", foto:"img/portafolio/archivo.webp", logo:"img/clientes/archivo.webp", url:"enlace"} */
 const TRABAJOS = [
   {cats:["web"], marca:"Esta Perrón", giro:"Tienda de alimento para mascotas en Mérida", que:"Página web con catálogo de más de 120 productos, buscador, carrito y pedidos por WhatsApp.", foto:"img/portafolio/estaperron.webp", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
-  ,{cats:["web"], marca:"Hilo Norte", giro:"Tienda de ropa para dama, caballero y niños", que:"Página web con catálogo de 40 productos en 10 categorías, tallas, carrito y pedidos por WhatsApp.", foto:"img/portafolio/hilonorte.webp", logo:"img/clientes/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}
 ];
 const VALORES = [
   ["Compromiso","Cumplimos los acuerdos, objetivos y tiempos establecidos con cada cliente."],

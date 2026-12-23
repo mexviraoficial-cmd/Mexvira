@@ -40,13 +40,12 @@ function pintarDetalle(cat){
       <div class="sd-items">${lista.map((x,i) => `<article class="sd-item anim"><span class="sd-n">0${i+1}</span><h3>${esc(x.nombre)}</h3><p>${esc(x.desc)}</p><ul>${x.incluye.map(k => `<li>${esc(k)}</li>`).join("")}</ul></article>`).join("")}</div>
     </div>
   </div>
-  <div class="banda-cinta sd-trabajos">
+  ${trabajos.length ? `<div class="banda-cinta sd-trabajos">
     <div class="wrap">
-      <div class="cinta-cab"><span class="eyebrow">Trabajos con empresas</span><h2>${trabajos.length ? `Lo que ya hicimos en <em class="s">${esc(info.t.toLowerCase())}</em>.` : `Aquí van nuestros trabajos de <em class="s">${esc(info.t.toLowerCase())}</em>.`}</h2></div>
+      <div class="cinta-cab"><span class="eyebrow">Trabajos con empresas</span><h2>Lo que ya hicimos en <em class="s">${esc(info.t.toLowerCase())}</em>.</h2></div>
       ${trabajos.map(trabajoHTML).join("")}
-      ${trabajos.length ? "" : `<div class="sd-pend anim">${[1,2].map(() => `<div class="sd-pend-card">${marc("[PENDIENTE: trabajo de " + info.t.toLowerCase() + " con una empresa: logo, imagen y qué se hizo]")}</div>`).join("")}</div>`}
     </div>
-  </div>`;
+  </div>` : ""}`;
   otros.innerHTML = `<div class="banda-cinta sd-otros"><div class="wrap cinta-cab"><span class="eyebrow">Otros servicios</span><h2>También te puede <em class="s">interesar</em>.</h2></div>
     <div class="carrusel ver sd-carr">${SERV_CATS.filter(c => c.cat !== cat).map(c => cardServ(c, SERV_CATS.indexOf(c))).join("")}</div></div>`;
   $("#paqTit").innerHTML = `Paquetes de <em class="s">${esc(info.t.toLowerCase())}</em>.`;

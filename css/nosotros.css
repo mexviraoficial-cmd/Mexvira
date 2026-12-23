@@ -31,7 +31,7 @@
   .nos-fila .mal{background-size:0 1.5px}}
 /* Pruebas */
 .nos-cifras{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0 0 32px;background:rgba(250,248,242,.14);border:1px solid rgba(250,248,242,.14);border-radius:var(--r-lg);overflow:hidden}
-@media(min-width:1000px){.nos-cifras{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.nos-cifras{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 .nos-cifras>div{background:var(--g900);padding:24px 20px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
 .nos-cifras dt{font-size:.9rem;color:rgba(250,248,242,.75)}
 .nos-cifras dd{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;letter-spacing:-.04em;color:var(--lime);font-variant-numeric:tabular-nums}

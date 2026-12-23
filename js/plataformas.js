@@ -25,7 +25,6 @@
     ind.style.translate = `${b.offsetLeft}px ${b.offsetTop}px`;
   }
   function trabajosHTML(p){
-    if(!p.trabajos.length) return `<div class="pl-vacio"><p>${marc("[PENDIENTE: trabajos en " + p.nombre + " con marcas o creadores]")}</p><p>Pídenos ejemplos por WhatsApp y te los enseñamos.</p></div>`;
     return p.trabajos.map(t => `<a class="pl-trabajo" href="${esc(t.url||"#")}" ${t.url ? 'target="_blank" rel="noopener"' : ""}><img src="${esc(t.foto)}" alt="${esc(t.marca)}" width="96" height="72" loading="lazy"><span><small>${esc(t.tipo)}</small><b>${esc(t.marca)}</b><p>${esc(t.desc)}</p></span></a>`).join("");
   }
   function elegir(i, foco){
@@ -37,7 +36,7 @@
     panel.innerHTML = `<div class="pl-info pl-entra"><span class="pl-chip">${ico(p.ico)}${esc(p.nombre)}</span><h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><ul>${p.hace.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
       <div class="pl-botones"><a class="btn btn-verde" data-wa data-msg="${esc(p.msg)}" href="#">${ico("i-wa")}Lo quiero</a><a class="btn btn-borde" href="#servicios?cat=${p.cat}">Ver servicios</a></div></div>
       <div class="pl-lado pl-entra"><div class="pl-demo"><img src="${p.foto}" alt="" width="900" height="1125"><span class="pl-etq">${ico(p.ico)}${esc(p.nombre)}</span></div>
-      <div class="pl-trabajos"><h4>Trabajos en ${esc(p.nombre)}</h4>${trabajosHTML(p)}</div></div>`;
+      ${p.trabajos.length ? `<div class="pl-trabajos"><h4>Trabajos en ${esc(p.nombre)}</h4>${trabajosHTML(p)}</div>` : ""}</div>`;
     enlazarWa(panel);
     mover();
     if(foco) tabs[i].focus({preventScroll:true});

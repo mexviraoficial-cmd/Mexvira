@@ -74,7 +74,7 @@ $("#resenas").innerHTML = RESENAS.length ? RESENAS.map(r => `
     <figcaption class="quien"><span class="inicial" aria-hidden="true">${esc(r.nombre.charAt(0))}</span><strong>${esc(r.nombre)}</strong></figcaption>
   </figure>`).join("") :
   `<div class="vacio-card anim" style="grid-column:1/-1"><h3>¿Ya trabajaste con nosotros?</h3><p>Tu opinión ayuda a otros negocios a conocernos.</p>
-   ${ENLACE_RESENAS ? `<a class="btn btn-verde btn-chico" href="${esc(ENLACE_RESENAS)}" target="_blank" rel="noopener">${ico("i-google")}Déjanos tu reseña</a>` : '<span class="marcador">[MARCADOR: enlace a tus reseñas de Google o Facebook en ENLACE_RESENAS]</span>'}</div>`;
+   ${ENLACE_RESENAS ? `<a class="btn btn-verde btn-chico" href="${esc(ENLACE_RESENAS)}" target="_blank" rel="noopener">${ico("i-google")}Déjanos tu reseña</a>` : ""}</div>`;
 if(RESENAS.length) $("#bloqueResenas").hidden = false;
 if(MARCAS.length){ $("#bloqueMarcas").hidden = false; $("#marcas").innerHTML = MARCAS.map(m => `<div class="marca"><img data-foto="${esc(m.f)}" alt="${esc(m.nombre)}"></div>`).join(""); }
 
@@ -98,6 +98,11 @@ $("#orden").onchange = pintarServicios;
 $("#verMas").onclick = () => { mostrados += POR_PAGINA; pintarServicios(); };
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const minPrecio = s => { const p = s.opciones.map(o => o.precio).filter(x => x != null); return p.length ? Math.min(...p) : null; };
+/* "Desde $..." en los textos: toma el precio más bajo de ese servicio en datos.js */
+document.querySelectorAll("[data-precio-desde]").forEach(el => {
+  const s = SERVICIOS.find(x => x.id === el.dataset.precioDesde), p = s && minPrecio(s);
+  if(p != null) el.textContent = pesos(p);
+});
 function pintarServicios(){
   document.querySelectorAll(".filtro").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === filtroCat));
   const t = norm($("#buscar").value.trim());

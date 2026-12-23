@@ -63,17 +63,16 @@
   /* Cintas en movimiento */
   /* Clientes reales. Para agregar: {nombre:"Marca", logo:"img/clientes/archivo.webp", url:"enlace"} */
   const CLIENTES = [
-    {nombre:"Esta Perrón", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"},
-    {nombre:"Hilo Norte", logo:"img/clientes/hilonorte.webp", url:"https://mexviraoficial-cmd.github.io/Hilo-Norte/"}
+    {nombre:"Esta Perrón", logo:"img/clientes/estaperron.webp", url:"https://mexviraoficial-cmd.github.io/estaperron/"}
   ];
   document.querySelectorAll(".cinta-txt .cinta-pista[data-items]").forEach(p => { const h = p.dataset.items.split("|").map(t => `<span>${esc(t)}${estrella}</span>`).join(""); p.innerHTML = h + h + h + h; });
   const ci = document.getElementById("cintaImg");
   if(ci){ const h = GALERIA.map(g => `<div class="c-tile"><img src="${esc(g.f)}" alt="${esc(g.t)}" loading="lazy" width="${g.w}" height="${g.h}"><span>${esc(g.t)}</span></div>`).join(""); ci.innerHTML = h + h.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"'); }
   document.querySelectorAll(".cinta-logos-pista").forEach(cl => {
     const reales = CLIENTES.map(c => `<a class="c-logo" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.nombre)}"><img src="${esc(c.logo)}" alt="${esc(c.nombre)}" loading="lazy"></a>`);
-    const vacios = Array.from({length: Math.max(0, 5 - CLIENTES.length)}, () => `<div class="c-logo vacio">${marc("[PENDIENTE: logo de cliente]")}</div>`);
-    const h = [...reales, ...vacios].join("");
-    cl.innerHTML = h + h + h;
+    /* Con pocos clientes se muestran fijos, sin repetirlos; desde 6 vuelven a pasar en movimiento */
+    if(CLIENTES.length < 6){ cl.classList.add("fija"); cl.innerHTML = reales.join(""); return; }
+    cl.innerHTML = reales.join("") + reales.join("");
   });
   document.querySelectorAll(".cinta-pista").forEach(p => p.style.setProperty("--t", (p.dataset.vel || 40) + "s"));
 

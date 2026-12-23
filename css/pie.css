@@ -8,7 +8,7 @@ footer.pie .pie-top .logo{margin:0}
 .migas>span:last-child{color:var(--lime)}
 .pie-grid{grid-template-columns:repeat(2,1fr)}
 .pie-marca{grid-column:1/-1}
-@media(min-width:900px){.pie-grid{grid-template-columns:1.6fr repeat(5,1fr);gap:32px}.pie-marca{grid-column:auto}}
+@media(min-width:900px){.pie-grid{grid-template-columns:1.6fr;grid-auto-flow:column;grid-auto-columns:1fr;gap:32px}.pie-marca{grid-column:auto}}
 .pie-marca p{max-width:36ch;margin:0 0 20px;color:rgba(250,248,242,.75)}
 footer.pie ul a{color:rgba(250,248,242,.8);text-decoration:underline;text-decoration-color:rgba(250,248,242,.25);text-underline-offset:4px}
 .pie-datos li{display:block;color:rgba(250,248,242,.8);font-size:.92rem;line-height:1.45}

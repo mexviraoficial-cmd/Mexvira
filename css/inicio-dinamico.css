@@ -89,6 +89,7 @@
 .clientes{margin-top:64px}
 .clientes h3{font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,248,242,.6);margin:0 0 20px}
 .cinta-logos .cinta-pista{gap:16px;padding-right:16px}
+.cinta-logos .cinta-pista.fija{animation:none;width:auto;flex-wrap:wrap;justify-content:center;padding:6px 24px}
 .c-logo{flex:none;display:grid;place-items:center;width:210px;height:116px;border-radius:18px;background:var(--paper);color:var(--g900);padding:14px;text-align:center;font-size:.8rem;text-decoration:none;transition:transform .4s var(--curva)}
 .c-logo:hover{transform:translateY(-4px) rotate(-1.5deg)}
 .c-logo img{max-width:100%;max-height:86px;object-fit:contain}
