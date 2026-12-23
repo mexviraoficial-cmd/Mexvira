@@ -48,7 +48,7 @@ Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.
 |---|---|
 | `datos.js` | Datos del negocio (ver arriba) |
 | `base.js` | Funciones de apoyo, fotos y enlaces de WhatsApp |
-| `secciones.js` | Servicios, ejemplos, galería, filtros, cotización y animaciones |
+| `secciones.js` | Servicios, ejemplos, filtros, cotización y animaciones |
 | `inicio.js` | Bandas con video, carrusel, mosaico y cintas del inicio |
 | `plataformas.js` | Plataformas interactivas |
 | `servicio.js` | Página de cada servicio |

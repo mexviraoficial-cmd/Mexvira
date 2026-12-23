@@ -74,7 +74,7 @@ const PASOS = [
 ];
 /* Imagen de cada categoría (carpeta img/marketing/) */
 const IMG_CAT = {redes:"redes", tiktok:"reels", contenido:"foto", web:"web", publicidad:"ads", marca:"diseno", asesoria:"capacitacion"};
-/* Galería de la portada: ilustraciones de los servicios. Puedes cambiarlas por fotos reales. */
+/* Imágenes de la cinta de Proyectos en el inicio: ilustraciones de los servicios. Puedes cambiarlas por fotos reales. */
 const GALERIA = [
   {f:"img/marketing/redes.webp", t:"Contenido para redes", w:900, h:900},
   {f:"img/marketing/reels.webp", t:"Reels y TikTok", w:900, h:1125},

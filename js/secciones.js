@@ -1,4 +1,4 @@
-/* MEXVIRA · Servicios, ejemplos, galería, filtros, cotización, formulario y animaciones */
+/* MEXVIRA · Servicios, ejemplos, filtros, cotización, formulario y animaciones */
 /* Servicios */
 const unidadTxt = (s, n) => s.unidad === "mes" ? (n === 1 ? "mes" : "meses") : (n === 1 ? s.unidad : s.unidad.replace("ó","o") + (/[aeiou]$/.test(s.unidad) ? "s" : "es"));
 function precioHTML(s, op){
@@ -65,7 +65,7 @@ $("#ejemplosInicio").innerHTML = EJEMPLOS.slice(0,3).map(tarjetaEjemplo).join(""
 
 /* Pasos, valores, portafolio y reseñas */
 const pasosHTML = PASOS.map((p,i) => `<div class="paso anim"><div class="n">0${i+1}</div><h3>${esc(p[0])}</h3><p>${p[1]}</p></div>`).join("");
-$("#pasos").innerHTML = pasosHTML; $("#pasosInicio").innerHTML = pasosHTML;
+$("#pasos").innerHTML = pasosHTML;
 $("#valores").innerHTML = VALORES.map(v => `<li class="anim"><h3>${esc(v[0])}</h3><p>${esc(v[1])}</p></li>`).join("");
 $("#resenas").innerHTML = RESENAS.length ? RESENAS.map(r => `
   <figure class="tarjeta resena anim" style="margin:0">
@@ -77,15 +77,6 @@ $("#resenas").innerHTML = RESENAS.length ? RESENAS.map(r => `
    ${ENLACE_RESENAS ? `<a class="btn btn-verde btn-chico" href="${esc(ENLACE_RESENAS)}" target="_blank" rel="noopener">${ico("i-google")}Déjanos tu reseña</a>` : ""}</div>`;
 if(RESENAS.length) $("#bloqueResenas").hidden = false;
 if(MARCAS.length){ $("#bloqueMarcas").hidden = false; $("#marcas").innerHTML = MARCAS.map(m => `<div class="marca"><img data-foto="${esc(m.f)}" alt="${esc(m.nombre)}"></div>`).join(""); }
-
-/* Galería con visor */
-$("#galeria").innerHTML = GALERIA.map((g,i) => `<button class="g-item anim" type="button" data-i="${i}" aria-label="Ver ${esc(g.t)} en grande"><img src="${esc(g.f)}" alt="${esc(g.t)}" width="${g.w}" height="${g.h}" loading="lazy"><span>${esc(g.t)}</span></button>`).join("");
-const visor = $("#visor");
-$("#galeria").onclick = e => { const b = e.target.closest(".g-item"); if(!b) return; const g = GALERIA[+b.dataset.i];
-  $("#visorImg").src = g.f; $("#visorImg").alt = g.t; $("#visorTxt").textContent = g.t;
-  if(visor.showModal) visor.showModal(); else window.open(g.f, "_blank"); };
-$("#cerrarVisor").onclick = () => visor.close();
-visor.addEventListener("click", e => { if(e.target === visor) visor.close(); });
 
 /* Filtros, búsqueda, orden y "Ver más" */
 const POR_PAGINA = 12;
