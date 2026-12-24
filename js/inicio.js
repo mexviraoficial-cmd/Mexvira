@@ -27,7 +27,7 @@
   const car = document.getElementById("carrusel");
   if(car){
     car.innerHTML = CARRUSEL.map((c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}" style="transition-delay:${i*.08}s">
-      ${c.vid ? `<video muted loop playsinline preload="none" poster="img/video/${c.vid}-cel.jpg" data-src="img/video/${c.vid}-cel.mp4"></video><span class="car-video">Video</span>` : `<img src="${c.img}" alt="" loading="lazy" width="900" height="1125">`}
+      ${c.vid ? `<video muted loop playsinline preload="none" ${vidAttr(c.vid, true)}></video><span class="car-video">Video</span>` : `<img src="${c.img}" alt="" loading="lazy" width="900" height="1125">`}
       <span class="car-num">0${i+1}</span>
       <div class="car-txt"><h3>${esc(c.t)}${flecha}</h3><p>${esc(c.d)}</p></div></a>`).join("")
       + `<a class="car-card final" href="#servicios" style="transition-delay:${CARRUSEL.length*.08}s"><b>Ver todos los servicios y paquetes</b><span>${flecha}</span></a>`;

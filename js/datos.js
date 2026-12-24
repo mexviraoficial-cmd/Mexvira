@@ -94,6 +94,34 @@ const MARCAS = [];
 /* Ejemplos de páginas web: tarjeta, página propia y menú.
    real = ya está en línea (url, foto de computadora, cel = foto de celular). Los demás son diseños de muestra.
    tema: a = color principal, b = acento, c = fondo claro. incluye: [título, texto, [lista]] */
+/* Videos de fondo del sitio: nombre -> [computadora, celular, imagen fija].
+   Los que empiezan con https son de Pexels (uso comercial permitido). Para cambiar un fondo, cambia su nombre donde se usa. */
+const VIDEOS = {
+  "equipo":["img/video/equipo.mp4","img/video/equipo-cel.mp4","img/video/equipo.jpg"],
+  "laptop":["img/video/laptop.mp4","img/video/laptop-cel.mp4","img/video/laptop.jpg"],
+  "diseno":["img/video/diseno.mp4","img/video/diseno-cel.mp4","img/video/diseno.jpg"],
+  "tienda":["img/video/tienda.mp4","img/video/tienda-cel.mp4","img/video/tienda.jpg"],
+  "merida":["https://videos.pexels.com/video-files/11608068/11608068-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/11608068/11608068-sd_640_360_30fps.mp4","https://images.pexels.com/videos/11608068/mexico-tourism-11608068.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "merida-centro":["https://videos.pexels.com/video-files/40182602/17165262_960_540_30fps.mp4","https://videos.pexels.com/video-files/40182602/17165261_640_360_30fps.mp4","https://images.pexels.com/videos/40182602/pexels-photo-40182602.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "duenas":["https://videos.pexels.com/video-files/5103987/5103987-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/5103987/5103987-sd_640_360_30fps.mp4","https://images.pexels.com/videos/5103987/pexels-photo-5103987.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "plan":["https://videos.pexels.com/video-files/4629797/4629797-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/4629797/4629797-sd_640_360_25fps.mp4","https://images.pexels.com/videos/4629797/pexels-photo-4629797.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "mapa":["https://videos.pexels.com/video-files/10374917/10374917-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/10374917/10374917-sd_640_360_24fps.mp4","https://images.pexels.com/videos/10374917/pexels-photo-10374917.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "elegir":["https://videos.pexels.com/video-files/5700371/5700371-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/5700371/5700371-sd_640_360_24fps.mp4","https://images.pexels.com/videos/5700371/pexels-photo-5700371.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "cuaderno":["https://videos.pexels.com/video-files/7279195/7279195-sd_960_506_24fps.mp4","https://videos.pexels.com/video-files/7279195/7279195-sd_640_338_24fps.mp4","https://images.pexels.com/videos/7279195/adult-analytics-arts-and-crafts-beautiful-women-7279195.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "compra":["https://videos.pexels.com/video-files/7568745/7568745-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/7568745/7568745-sd_640_360_25fps.mp4","https://images.pexels.com/videos/7568745/pexels-photo-7568745.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "notas":["https://videos.pexels.com/video-files/4832134/4832134-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/4832134/4832134-sd_640_360_24fps.mp4","https://images.pexels.com/videos/4832134/hand-note-post-it-reminders-4832134.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "abierto":["https://videos.pexels.com/video-files/6229611/6229611-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/6229611/6229611-sd_640_360_25fps.mp4","https://images.pexels.com/videos/6229611/pexels-photo-6229611.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "redes":["https://videos.pexels.com/video-files/10238038/10238038-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/10238038/10238038-sd_640_360_25fps.mp4","https://images.pexels.com/videos/10238038/pexels-photo-10238038.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "aro":["https://videos.pexels.com/video-files/7963110/7963110-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/7963110/7963110-sd_640_360_25fps.mp4","https://images.pexels.com/videos/7963110/pexels-photo-7963110.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "grabar":["https://videos.pexels.com/video-files/8275798/8275798-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/8275798/8275798-sd_640_360_30fps.mp4","https://images.pexels.com/videos/8275798/adult-architecture-art-beautiful-8275798.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "producto":["https://videos.pexels.com/video-files/9218139/9218139-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/9218139/9218139-sd_640_360_30fps.mp4","https://images.pexels.com/videos/9218139/adult-architecture-art-blogging-9218139.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "codigo":["https://videos.pexels.com/video-files/11274341/11274341-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/11274341/11274341-sd_640_360_25fps.mp4","https://images.pexels.com/videos/11274341/code-css-html-javascript-11274341.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "megafono":["https://videos.pexels.com/video-files/8847598/8847598-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/8847598/8847598-sd_640_360_25fps.mp4","https://images.pexels.com/videos/8847598/pexels-photo-8847598.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "bocetos":["https://videos.pexels.com/video-files/6248648/6248648-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/6248648/6248648-sd_640_360_25fps.mp4","https://images.pexels.com/videos/6248648/pexels-photo-6248648.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "curso":["https://videos.pexels.com/video-files/9034405/9034405-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/9034405/9034405-sd_640_360_24fps.mp4","https://images.pexels.com/videos/9034405/pexels-photo-9034405.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+};
+/* Atributos de <video> para un nombre de la lista */
+const vidAttr = (n, chico) => { const v = VIDEOS[n] || VIDEOS.equipo; return `poster="${chico ? v[2].replace("w=1280","w=640").replace(/(img\/video\/\w+)\.jpg/,"$1-cel.jpg") : v[2]}" data-src="${chico ? v[1] : v[0]}" data-src-cel="${v[1]}"`; };
 /* Video de fondo de cada ejemplo: [computadora, celular, imagen fija]. Todos son de Pexels (uso comercial permitido).
    Autores: Kampus Production, Ron Lach, Sururi Ballıdağ, Alena Darmel, Nadezhda Moryak, kaboompics, ver pexels.com/video/4957773 y Jakub Zerdzicki. */
 const VIDEOS_EJ = {
@@ -168,22 +196,22 @@ const EJEMPLOS = [
 /* Plataformas: lo que hacemos en cada una y trabajos reales.
    Para agregar un trabajo: {marca:"Nombre", tipo:"Marca" o "Creador", desc:"Qué hicimos", foto:"img/plataformas/archivo.webp", url:"enlace"} */
 const PLATAFORMAS = [
-  {id:"facebook", nombre:"Facebook", ico:"i-fb", cat:"redes", demo:"fb", fondo:"img/video/equipo.jpg", foto:"img/marketing/ads.webp",
+  {id:"facebook", nombre:"Facebook", ico:"i-fb", cat:"redes", demo:"fb", fondo:"https://images.pexels.com/videos/5920137/pexels-photo-5920137.jpeg?auto=compress&cs=tinysrgb&w=1280", foto:"img/marketing/ads.webp",
    titulo:"Tu página de Facebook activa y respondiendo",
    desc:"Planeamos, diseñamos y publicamos en tu página, atendemos los mensajes y hacemos anuncios para clientes de tu zona.",
    hace:["Calendario de publicaciones","Diseño de posts e historias","Anuncios por zona e intereses"],
    msg:"Hola MEXVIRA, quiero ayuda con el Facebook de mi negocio.", trabajos:[]},
-  {id:"instagram", nombre:"Instagram", ico:"i-ig", cat:"redes", demo:"ig", fondo:"img/video/diseno.jpg", foto:"img/marketing/redes.webp",
+  {id:"instagram", nombre:"Instagram", ico:"i-ig", cat:"redes", demo:"ig", fondo:"https://images.pexels.com/videos/6953896/at-home-at-table-beverages-cosy-6953896.jpeg?auto=compress&cs=tinysrgb&w=1280", foto:"img/marketing/redes.webp",
    titulo:"Un perfil de Instagram que da ganas de seguir",
    desc:"Cuidamos que tu perfil se vea ordenado y con tu estilo: publicaciones, historias y reels pensados para tu cliente.",
    hace:["Diseño de feed e historias","Reels con tu producto","Reporte mensual"],
    msg:"Hola MEXVIRA, quiero ayuda con el Instagram de mi negocio.", trabajos:[]},
-  {id:"tiktok", nombre:"TikTok", ico:"i-tt", cat:"tiktok", demo:"tt", fondo:"img/video/tienda.jpg", foto:"img/marketing/reels.webp",
+  {id:"tiktok", nombre:"TikTok", ico:"i-tt", cat:"tiktok", demo:"tt", fondo:"https://images.pexels.com/videos/7788775/pexels-photo-7788775.jpeg?auto=compress&cs=tinysrgb&w=1280", foto:"img/marketing/reels.webp",
    titulo:"Videos cortos que la gente sí ve",
    desc:"Te ayudamos con ideas, guiones, grabación y edición de videos para TikTok y Reels, con marcas y creadores.",
    hace:["Ideas y guiones","Edición con tendencias","Publicación y seguimiento"],
    msg:"Hola MEXVIRA, quiero hacer videos de TikTok para mi negocio.", trabajos:[]},
-  {id:"google", nombre:"Google", ico:"i-google", cat:"web", demo:"go", fondo:"img/video/laptop.jpg", foto:"img/marketing/web.webp",
+  {id:"google", nombre:"Google", ico:"i-google", cat:"web", demo:"go", fondo:"https://images.pexels.com/videos/7487633/pexels-photo-7487633.jpeg?auto=compress&cs=tinysrgb&w=1280", foto:"img/marketing/web.webp",
    titulo:"Que te encuentren cuando te buscan",
    desc:"Damos de alta u optimizamos el perfil de Google de tu negocio para que aparezcas en búsquedas y en Google Maps.",
    hace:["Alta u optimización de la ficha","Fotos y horarios","Categorías correctas"],
@@ -197,13 +225,13 @@ const PLATAFORMAS = [
 ];
 /* Servicios por categoría: tarjeta, página propia y menú */
 const SERV_CATS = [
-  {cat:"redes", t:"Redes sociales", d:"Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.", img:"img/marketing/redes.webp", fondo:"diseno"},
-  {cat:"tiktok", t:"TikTok y Reels", d:"Ideas, guiones, grabación y edición de video corto.", vid:"equipo", img:"img/marketing/reels.webp", fondo:"equipo"},
-  {cat:"contenido", t:"Contenido", d:"Foto, video y diseño gráfico con la imagen de tu marca.", img:"img/marketing/foto.webp", fondo:"tienda"},
-  {cat:"web", t:"Páginas web", d:"Rápidas, claras y listas para recibir pedidos por WhatsApp.", vid:"laptop", img:"img/marketing/web.webp", fondo:"laptop"},
-  {cat:"publicidad", t:"Publicidad", d:"Anuncios en Meta y TikTok para llegar a clientes de tu zona.", img:"img/marketing/ads.webp", fondo:"equipo"},
-  {cat:"marca", t:"Marca e identidad", d:"Logo, colores y tipografías para que tu negocio se reconozca a primera vista.", vid:"diseno", img:"img/marketing/diseno.webp", fondo:"diseno"},
-  {cat:"asesoria", t:"Asesoría y capacitación", d:"Un plan claro y las herramientas para que manejes tu presencia digital.", img:"img/marketing/capacitacion.webp", fondo:"tienda"}
+  {cat:"redes", t:"Redes sociales", d:"Planeamos, diseñamos y publicamos en Facebook e Instagram, y atendemos tus mensajes.", img:"img/marketing/redes.webp", fondo:"redes"},
+  {cat:"tiktok", t:"TikTok y Reels", d:"Ideas, guiones, grabación y edición de video corto.", vid:"aro", img:"img/marketing/reels.webp", fondo:"grabar"},
+  {cat:"contenido", t:"Contenido", d:"Foto, video y diseño gráfico con la imagen de tu marca.", img:"img/marketing/foto.webp", fondo:"producto"},
+  {cat:"web", t:"Páginas web", d:"Rápidas, claras y listas para recibir pedidos por WhatsApp.", vid:"laptop", img:"img/marketing/web.webp", fondo:"codigo"},
+  {cat:"publicidad", t:"Publicidad", d:"Anuncios en Meta y TikTok para llegar a clientes de tu zona.", img:"img/marketing/ads.webp", fondo:"megafono"},
+  {cat:"marca", t:"Marca e identidad", d:"Logo, colores y tipografías para que tu negocio se reconozca a primera vista.", vid:"diseno", img:"img/marketing/diseno.webp", fondo:"bocetos"},
+  {cat:"asesoria", t:"Asesoría y capacitación", d:"Un plan claro y las herramientas para que manejes tu presencia digital.", img:"img/marketing/capacitacion.webp", fondo:"curso"}
 ];
 /* Trabajos reales con empresas. cats = servicios en los que aparece.
    Para agregar: {cats:["redes"], marca:"Nombre", giro:"Giro", que:"Qué hicimos", foto:"img/portafolio/archivo.webp", logo:"img/clientes/archivo.webp", url:"enlace"} */

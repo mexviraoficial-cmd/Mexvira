@@ -21,6 +21,7 @@ Ahí están los datos del negocio, separados del resto del código:
 - `EJEMPLOS`: ejemplos de páginas, con su página de detalle.
 - `TRABAJOS`: trabajos reales con empresas que aparecen en cada servicio.
 - `RESENAS`, `ENLACE_RESENAS`, `MARCAS`: reseñas y logos de clientes.
+- `VIDEOS`: videos de fondo del sitio, con un nombre corto cada uno. `VIDEOS_EJ`: los de cada ejemplo.
 - `VALORES`: los valores de la sección Nosotros.
 
 ### `css/`

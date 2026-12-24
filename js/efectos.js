@@ -5,7 +5,7 @@
   if(!caja || !b) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData){ b.hidden = true; return; }
   const cel = matchMedia("(max-width: 700px)").matches;
-  const lista = ["equipo","diseno","tienda","laptop"].map(n => "img/video/" + n + (cel ? "-cel" : "") + ".mp4");
+  const lista = ["equipo","merida","duenas","tienda"].map(n => VIDEOS[n][cel ? 1 : 0]);
   const [v1, v2] = caja.querySelectorAll("video");
   let i = 0, actual = v1, siguiente = v2, pausado = false;
   const cargar = (v, k) => { v.src = lista[k % lista.length]; v.load(); };
