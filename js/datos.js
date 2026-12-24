@@ -94,6 +94,18 @@ const MARCAS = [];
 /* Ejemplos de páginas web: tarjeta, página propia y menú.
    real = ya está en línea (url, foto de computadora, cel = foto de celular). Los demás son diseños de muestra.
    tema: a = color principal, b = acento, c = fondo claro. incluye: [título, texto, [lista]] */
+/* Video de fondo de cada ejemplo: [computadora, celular, imagen fija]. Todos son de Pexels (uso comercial permitido).
+   Autores: Kampus Production, Ron Lach, Sururi Ballıdağ, Alena Darmel, Nadezhda Moryak, kaboompics, ver pexels.com/video/4957773 y Jakub Zerdzicki. */
+const VIDEOS_EJ = {
+  "esta-perron":["img/video/ej-esta-perron.mp4","img/video/ej-esta-perron-cel.mp4","img/video/ej-esta-perron.jpg"],
+  "hilo-norte":["https://videos.pexels.com/video-files/8306450/8306450-sd_960_506_25fps.mp4","https://videos.pexels.com/video-files/8306450/8306450-sd_640_338_25fps.mp4","https://images.pexels.com/videos/8306450/pexels-photo-8306450.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "tienda":["https://videos.pexels.com/video-files/39307640/16725979_960_540_25fps.mp4","https://videos.pexels.com/video-files/39307640/16725976_640_360_25fps.mp4","https://images.pexels.com/videos/39307640/gift-shops-39307640.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "restaurante":["https://videos.pexels.com/video-files/8161003/8161003-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/8161003/8161003-sd_640_360_25fps.mp4","https://images.pexels.com/videos/8161003/adult-bowl-bread-breakfast-8161003.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "consultorio":["https://videos.pexels.com/video-files/7803281/7803281-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/7803281/7803281-sd_640_360_30fps.mp4","https://images.pexels.com/videos/7803281/adult-chair-clinic-dental-7803281.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "promocion":["https://videos.pexels.com/video-files/5644312/5644312-sd_960_506_25fps.mp4","https://videos.pexels.com/video-files/5644312/5644312-sd_640_338_25fps.mp4","https://images.pexels.com/videos/5644312/gift-bag-sale-5644312.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "servicios":["https://videos.pexels.com/video-files/4957773/4957773-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/4957773/4957773-sd_640_360_25fps.mp4","https://images.pexels.com/videos/4957773/pexels-photo-4957773.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "presentacion":["https://videos.pexels.com/video-files/33891312/14383260_960_540_25fps.mp4","https://videos.pexels.com/video-files/33891312/14383259_640_360_25fps.mp4","https://images.pexels.com/videos/33891312/analog-background-camera-classic-33891312.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+};
 /* piel = colores de la sección al abrir ese ejemplo. estilo: suave (esquinas redondas), editorial (título con serifa),
    limpio (sobrio, sin mayúsculas) o fuerte (esquinas rectas, imagen más inclinada). Ver css/temas-ejemplos.css */
 const EJEMPLOS = [
