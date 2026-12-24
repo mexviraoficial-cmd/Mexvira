@@ -40,6 +40,7 @@ Ahí están los datos del negocio, separados del resto del código:
 | `pie.css` | Pie de página |
 | `iconos.css` | Íconos de color de cada servicio y categoría |
 | `alineacion.css` | Alineación de textos, tarjetas y botones |
+| `temas-ejemplos.css` | Colores y estilo de la sección al abrir cada ejemplo (los colores están en `js/datos.js`, `piel`) |
 | `mejoras.css` | Ajustes de portada, servicios en celular, paquetes y Nosotros |
 
 Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.).

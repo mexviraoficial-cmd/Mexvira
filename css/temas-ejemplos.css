@@ -1,0 +1,26 @@
+/* MEXVIRA · Al abrir un ejemplo, la sección toma los colores de esa página y un toque de su estilo.
+   Los colores se cambian en js/datos.js (piel). El menú y el pie conservan los colores de MEXVIRA. */
+#portafolio[data-piel]{--g900:var(--piel-osc);--g800:var(--piel-osc);--g700:var(--piel-medio);--lime:var(--piel-acento);--sage:var(--piel-medio);--paper:#FFFDF9;
+  --ink:color-mix(in srgb,var(--piel-osc) 88%,#000);background:var(--piel-fondo);color:var(--ink)}
+#portafolio[data-piel] .banda-cinta{background:var(--piel-osc)}
+#portafolio[data-piel] .bm-fondo::after{background:color-mix(in srgb,var(--piel-osc) 84%,transparent)}
+#portafolio[data-piel] .sd-item{border-color:color-mix(in srgb,var(--piel-medio) 22%,transparent);border-top:4px solid var(--piel-medio)}
+#portafolio[data-piel] .sd-item li::before,#portafolio[data-piel] .pill i{background:var(--piel-acento);box-shadow:0 0 0 3px color-mix(in srgb,var(--piel-acento) 32%,transparent)}
+#portafolio[data-piel] .btn:not(.btn-fantasma):not(.btn-borde).btn-grande{box-shadow:0 0 0 6px color-mix(in srgb,var(--piel-acento) 18%,transparent),0 14px 34px -14px var(--piel-acento)}
+#portafolio[data-piel] .car-txt{background:color-mix(in srgb,var(--piel-osc) 92%,transparent)}
+
+/* Suave: esquinas muy redondas */
+[data-piel=suave] .sd-item{border-radius:32px}
+[data-piel=suave] .sd-media{border-radius:44px;rotate:-2deg}
+[data-piel=suave] .sd-txt h1{text-transform:none;letter-spacing:-.045em}
+/* Editorial: título con serifa, esquinas rectas, sin inclinar */
+[data-piel=editorial] .sd-txt h1{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:-.02em;line-height:1}
+[data-piel=editorial] .sd-media{border-radius:4px;rotate:0deg}
+[data-piel=editorial] .sd-item,[data-piel=editorial] .ej-pc{border-radius:4px}
+[data-piel=editorial] .sd-item h3{font-family:var(--serif);font-weight:400;font-size:1.7rem}
+/* Limpio: sobrio, sin mayúsculas ni inclinación */
+[data-piel=limpio] .sd-txt h1{text-transform:none;font-weight:700;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1}
+[data-piel=limpio] .sd-media{border-radius:20px;rotate:0deg}
+/* Fuerte: esquinas casi rectas e imagen más inclinada */
+[data-piel=fuerte] .sd-media{border-radius:10px;rotate:4deg}
+[data-piel=fuerte] .sd-item,[data-piel=fuerte] .ej-pc{border-radius:8px}

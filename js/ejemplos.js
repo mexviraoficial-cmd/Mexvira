@@ -43,6 +43,9 @@ function pintarEjemplo(id){
   const gen = $("#ejGeneral"), det = $("#ejDetalle"), otros = $("#ejOtros");
   const e = EJEMPLOS.find(x => x.id === id);
   gen.hidden = !!e; det.hidden = otros.hidden = !e;
+  const seccion = $("#portafolio");
+  ["osc","medio","acento","fondo"].forEach(c => e ? seccion.style.setProperty("--piel-" + c, e.piel[c]) : seccion.style.removeProperty("--piel-" + c));
+  if(e) seccion.dataset.piel = e.piel.estilo; else delete seccion.dataset.piel;
   if(!e){ det.innerHTML = otros.innerHTML = ""; return null; }
   const msg = e.real ? "Hola MEXVIRA, me gustó la página de " + e.titulo + ". Quiero una así para mi negocio." : "Hola MEXVIRA, me interesa una página web tipo " + e.titulo.toLowerCase() + " para mi negocio.";
   const pc = e.real ? `<img src="${e.foto}" alt="Página de ${esc(e.titulo)} en computadora" width="960" height="600" loading="lazy">` : maquetaPagina(e, "pc");
