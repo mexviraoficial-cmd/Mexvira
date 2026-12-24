@@ -1,0 +1,40 @@
+/* MEXVIRA · Fluidez: quita lo que obliga al navegador a redibujar mientras se desliza. Se carga al final. */
+
+/* 1. Sin desenfoques: fondos más sólidos en su lugar */
+header.top,header.top.solido,.btn-fantasma,.car-num,.car-txt,.pl-tabs,.velo,.visor::backdrop,.video-control{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.top{transition:background-color .25s,border-color .25s}
+header.top.solido{background:rgba(20,41,31,.96)}
+.btn-fantasma{--bg:rgba(250,248,242,.12)}
+.car-txt{background:rgba(20,41,31,.95)}
+.car-num,.video-control{background:rgba(20,41,31,.85)}
+.velo{background:rgba(20,41,31,.55)}
+.hero-img img{filter:none}
+
+/* 2. Portada: el difuminado del video es una capa encima, no un recorte del video */
+.video-fondo{-webkit-mask-image:none!important;mask-image:none!important;contain:paint}
+.video-fondo::after{background:linear-gradient(180deg,rgba(20,41,31,.72) 0 35%,rgb(20,41,31) 100%)}
+@media(min-width:1000px){.video-fondo::after{background:linear-gradient(90deg,rgb(20,41,31) 0,rgba(20,41,31,.72) 22%,rgba(20,41,31,.5) 45%)}}
+.video-fondo video{transition-duration:.6s}
+#inicio .hero{background:rgb(20,41,31)}
+#inicio .hero::before,#inicio .hero::after{background-image:none}
+
+/* 3. Fondos con video: cada uno se dibuja aparte */
+.bm-fondo{contain:paint}
+
+/* 4. Letras: entran juntas, una sola vez y con poco movimiento */
+.frase .pal{display:inline;opacity:1;transform:none;transition:none}
+.frase .pal.clave{color:var(--lime)}
+.frase{opacity:0;transform:translateY(12px);transition:opacity .45s ease-out,transform .45s ease-out}
+.frase.ver{opacity:1;transform:none}
+.anim{transform:translateY(12px)}
+.anim.visto{transition:opacity .4s ease-out,transform .4s ease-out}
+.tab.activa .nos-h1 .w{animation-duration:.4s;animation-delay:0s}
+
+/* 5. Adornos quietos y movimientos continuos solo cuando se ven */
+.aviso-flota{animation:afEntra .5s ease-out calc(.3s + var(--d) * .2) forwards}
+.forma,.pl-fondos img.on,.pl-demo img{animation:none}
+.fuera,.fuera *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.frase{opacity:1;transform:none;transition:none}}
+
+/* 6. Celular: los paquetes se dibujan al acercarse, no todos de golpe */
+@media(max-width:700px){#listaServicios .servicio{content-visibility:auto;contain-intrinsic-size:auto 600px}}

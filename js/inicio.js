@@ -6,21 +6,18 @@
   const cel = matchMedia("(max-width:700px)").matches;
   const ahorro = navigator.connection && navigator.connection.saveData;
 
-  /* Frases que se iluminan palabra por palabra */
-  const frases = [...document.querySelectorAll(".frase")].map(f => {
+  /* Frases grandes: aparecen completas, una sola vez */
+  const verFrase = "IntersectionObserver" in window && !reducir ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("ver"); verFrase.unobserve(e.target); } }), {threshold:.15}) : null;
+  document.querySelectorAll(".frase").forEach(f => {
     const claves = (f.dataset.claves || "").split("|");
     f.innerHTML = f.textContent.trim().split(/\s+/).map(w => `<span class="pal${claves.includes(w) ? " clave" : ""}">${esc(w)}</span>`).join(" ");
-    return [f, [...f.querySelectorAll(".pal")]];
+    if(verFrase) verFrase.observe(f); else f.classList.add("ver");
   });
-  const pintar = () => frases.forEach(([f, pals]) => {
-    if(reducir){ pals.forEach(p => p.classList.add("on")); return; }
-    const r = f.getBoundingClientRect(), vh = innerHeight;
-    if(!r.height) return;
-    const prog = Math.min(1, Math.max(0, (vh * .9 - r.top) / (vh * .5)));
-    const n = Math.round(prog * pals.length);
-    pals.forEach((p,i) => p.classList.toggle("on", i < n));
-  });
-  addEventListener("scroll", pintar, {passive:true}); addEventListener("resize", pintar); addEventListener("hashchange", () => setTimeout(pintar, 80)); pintar();
+  /* Cintas, mosaico y demos: solo se mueven cuando se ven */
+  if("IntersectionObserver" in window){
+    const mov = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("fuera", !e.isIntersecting)), {rootMargin:"80px"});
+    document.querySelectorAll(".mosaico, .cinta-pista, .plataformas, .carrusel").forEach(x => mov.observe(x));
+  }
 
   /* Carrusel de servicios */
   const CARRUSEL = SERV_CATS;
@@ -76,19 +73,35 @@
   });
   document.querySelectorAll(".cinta-pista").forEach(p => p.style.setProperty("--t", (p.dataset.vel || 40) + "s"));
 
-  /* Videos de fondo y de tarjetas: solo se reproducen cuando se ven y su pestaña está abierta */
+  /* Videos de fondo y de tarjetas: máximo uno de fondo y uno de tarjeta a la vez. Esperan a que dejes
+     de deslizar y a tener carga suficiente; mientras tanto se ve su imagen fija. */
   const activa = v => { const t = v.closest("section.tab"); return t && t.classList.contains("activa"); };
-  const vids = new Set();
-  let ov = null;
-  if(!reducir && !ahorro && "IntersectionObserver" in window){
-    ov = new IntersectionObserver(es => es.forEach(e => {
-      const v = e.target;
-      if(e.isIntersecting && activa(v)){
-        if(!v.src) v.src = (cel && v.dataset.srcCel) || v.dataset.src;
-        v.play().catch(() => {});
-      } else v.pause();
-    }), {threshold:.2});
-    addEventListener("hashchange", () => setTimeout(() => vids.forEach(v => { if(!v.isConnected){ ov.unobserve(v); vids.delete(v); return; } if(!activa(v)) v.pause(); else { ov.unobserve(v); ov.observe(v); } }), 60));
+  const lento = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2;
+  const vids = new Set(), vistos = new Set();
+  let ov = null, tVid;
+  const fuente = v => {
+    /* Los fondos de Pexels van muy oscuros: basta la versión ligera. Los ejemplos usan la grande en computadora. */
+    const ligera = cel || (/^https/.test(v.dataset.src) && !v.closest("#ejDetalle"));
+    return (ligera && v.dataset.srcCel) || v.dataset.src;
+  };
+  const reproducir = v => {
+    if(!v.src){ v.preload = "auto"; v.src = fuente(v); }
+    if(v.readyState >= 4) v.play().catch(() => {});
+    else v.oncanplaythrough = () => { v.oncanplaythrough = null; if(v.dataset.toca) v.play().catch(() => {}); };
+  };
+  const elegir = () => {
+    const centro = innerHeight / 2, cerca = [...vistos].filter(v => v.isConnected && activa(v)).map(v => { const r = v.getBoundingClientRect(); return [Math.abs(r.top + r.height / 2 - centro), v]; }).sort((a,b) => a[0] - b[0]).map(x => x[1]);
+    const fondo = cerca.find(v => v.closest(".bm-fondo")), tarjeta = cerca.find(v => !v.closest(".bm-fondo"));
+    vids.forEach(v => {
+      if(!v.isConnected){ if(ov) ov.unobserve(v); vids.delete(v); vistos.delete(v); return; }
+      if(v === fondo || v === tarjeta){ v.dataset.toca = "1"; reproducir(v); } else { delete v.dataset.toca; v.pause(); }
+    });
+  };
+  const programar = () => { clearTimeout(tVid); tVid = setTimeout(elegir, 220); };
+  if(!reducir && !ahorro && !lento && "IntersectionObserver" in window){
+    ov = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting) vistos.add(e.target); else { vistos.delete(e.target); delete e.target.dataset.toca; e.target.pause(); } }); programar(); }, {threshold:.25});
+    addEventListener("scroll", programar, {passive:true});
+    addEventListener("hashchange", programar);
   }
   window.mxVideos = raices => raices.forEach(r => r.querySelectorAll("video[data-src]").forEach(v => { if(ov && !vids.has(v)){ vids.add(v); ov.observe(v); } }));
   window.mxVideos([document]);

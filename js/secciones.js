@@ -192,7 +192,7 @@ addEventListener("scroll", revisarTop, {passive:true});
 const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io = "IntersectionObserver" in window ? new IntersectionObserver(ents => {
   let k = 0;
-  ents.forEach(en => { if(en.isIntersecting){ const el = en.target; el.style.transitionDelay = Math.min(k++ * 110, 440) + "ms"; el.classList.add("visto"); io.unobserve(el); } });
+  ents.forEach(en => { if(en.isIntersecting){ const el = en.target; el.style.transitionDelay = Math.min(k++ * 50, 150) + "ms"; el.classList.add("visto"); io.unobserve(el); } });
 }, {threshold:.12, rootMargin:"0px 0px -40px 0px"}) : null;
 function animar(raiz){
   raiz.querySelectorAll(".anim:not(.visto)").forEach(el => { if(reducir || !io) el.classList.add("visto"); else io.observe(el); });

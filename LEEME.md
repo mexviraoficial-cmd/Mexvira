@@ -42,6 +42,7 @@ Ahí están los datos del negocio, separados del resto del código:
 | `iconos.css` | Íconos de color de cada servicio y categoría |
 | `alineacion.css` | Alineación de textos, tarjetas y botones |
 | `temas-ejemplos.css` | Colores y estilo de la sección al abrir cada ejemplo (los colores están en `js/datos.js`, `piel`) |
+| `fluidez.css` | Animaciones ligeras: letras, videos y adornos |
 | `mejoras.css` | Ajustes de portada, servicios en celular, paquetes y Nosotros |
 
 Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.).
@@ -60,7 +61,7 @@ Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.
 | `navegacion.js` | Ruta del pie, enlaces internos y menús desplegables |
 | `nosotros.js` | Contadores y línea de tiempo de Nosotros |
 | `pestanas.js` | Cambio de pestaña según la dirección (`#servicios`, `#portafolio`...) |
-| `efectos.js` | Videos de la portada, avisos flotantes y ajuste de textos |
+| `efectos.js` | Videos de la portada, avisos flotantes y botón de WhatsApp |
 
 **Importante:** en `index.html` los archivos se cargan en un orden fijo. No lo cambies: cada archivo usa cosas de los anteriores.
 
