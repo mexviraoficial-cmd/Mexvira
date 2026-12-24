@@ -113,3 +113,14 @@ addEventListener("hashchange", programarAjuste);
 new MutationObserver(programarAjuste).observe(document.querySelector("main"), {childList: true, subtree: true});
 if(document.fonts) document.fonts.ready.then(programarAjuste);
 programarAjuste();
+
+/* Botón flotante de WhatsApp: en Inicio espera a que pase la portada, que ya tiene su propio botón */
+(() => {
+  const flota = document.querySelector(".wa-flota"), inicio = document.getElementById("inicio"), botones = document.querySelector("#inicio .hero .botones");
+  if(!flota || !inicio || !botones) return;
+  const revisar = () => flota.classList.toggle("espera", inicio.classList.contains("activa") && botones.getBoundingClientRect().bottom > 68);
+  addEventListener("scroll", revisar, {passive:true});
+  addEventListener("resize", revisar);
+  new MutationObserver(revisar).observe(inicio, {attributes:true, attributeFilter:["class"]});
+  revisar();
+})();

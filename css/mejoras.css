@@ -1,0 +1,25 @@
+/* MEXVIRA · Mejoras de diseño: portada, servicios, paquetes, Nosotros y clientes. Se carga al final. */
+/* 1. Portada: "se vea, se siga" en una sola línea */
+.hero-txt h1 em.s{display:block;white-space:nowrap}
+@media(max-width:959px){.hero-txt h1{font-size:clamp(2.1rem,10vw,3.4rem)}}
+/* 2. El botón flotante de WhatsApp espera a que pase la portada */
+.wa-flota{transition:opacity .3s,visibility .3s}
+.wa-flota.espera{opacity:0!important;visibility:hidden;pointer-events:none}
+/* 3. Paquetes: sin foto repetida, precio como protagonista */
+.servicio .precio{font-size:1.75rem;line-height:1.2}
+.servicio .precio .aprox{margin-left:0}
+/* 4. Servicios en celular: dos por fila */
+@media(max-width:599px){
+  #servGrid{grid-template-columns:1fr 1fr;gap:12px}
+  #servGrid .car-card{aspect-ratio:3/3.7;border-radius:18px}
+  #servGrid .car-txt{left:8px;right:8px;bottom:8px;padding:10px 12px;border-radius:12px}
+  #servGrid .car-txt h3{font-size:1rem;margin:0}
+  #servGrid .car-txt p,#servGrid .car-txt h3 svg{display:none}
+  #servGrid .car-card.final{padding:16px}
+  #servGrid .car-card.final b{font-size:1.2rem;line-height:1.1}
+  #servGrid .car-card.final span{width:44px;height:44px}
+}
+/* 5. Nosotros: el tachado sigue cada renglón */
+.nos-fila .mal,.nos-fila.visto .mal{background:none;text-decoration:line-through;text-decoration-thickness:1.5px}
+/* 6. Clientes: título y logo juntos, a la izquierda */
+.cinta-logos .cinta-pista.fija{justify-content:flex-start;max-width:1296px;margin-inline:auto}

@@ -10,7 +10,6 @@ function tarjetaServicio(s){
   const el = document.createElement("article");
   el.className = "tarjeta servicio anim";
   el.innerHTML = `
-    <div class="s-img"><img src="img/marketing/${IMG_CAT[s.cat]}.webp" alt="" loading="lazy" width="900" height="900"></div>
     <div class="cab">${insignia(INS_SERV[s.id])}<span class="cat-tag">${esc(cat.nombre)}</span></div>
     <h3>${esc(s.nombre)}</h3>
     <p>${esc(s.desc)}</p>

@@ -39,6 +39,8 @@ Ahí están los datos del negocio, separados del resto del código:
 | `ejemplos.css` | Lista de ejemplos y página de cada ejemplo |
 | `pie.css` | Pie de página |
 | `iconos.css` | Íconos de color de cada servicio y categoría |
+| `alineacion.css` | Alineación de textos, tarjetas y botones |
+| `mejoras.css` | Ajustes de portada, servicios en celular, paquetes y Nosotros |
 
 Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.).
 
