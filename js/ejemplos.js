@@ -14,11 +14,11 @@ const GLIFOS = {
   brocha:'<path d="M5 4h14v6H5zM12 10v4M10 14h4v6.500h-4z"/>',
   camara:'<path d="M4 7.500h4L9.500 5h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.500"/>',
   coche:'<path d="M3.500 16.500v-4l2-1 2-4.500h9l2 4.500 2 1v4zM5.500 11.500h13"/><circle cx="7.500" cy="16.500" r="1.900"/><circle cx="16.500" cy="16.500" r="1.900"/>',
-  trofeo:'<path d="M7.500 4h9v5.500a4.500 4.500 0 01-9 0zM7.500 5.500H4.500c0 3 1 4.800 3.300 5.200M16.500 5.500h3c0 3-1 4.800-3.300 5.200M12 14v3.500M8.500 20h7M9.500 20c0-1.600 1-2.500 2.500-2.500s2.500.9 2.500 2.500"/>',
+  pesa:'<path d="M8.500 12h7M6.500 6.500v11M17.500 6.500v11M3.800 9v6M20.200 9v6"/>',
   persona:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>'
 };
 /* Insignia de color de cada ejemplo: sus colores, su ícono y un mini WhatsApp si recibe pedidos o citas por ahí */
-const EJ_WA = ["esta-perron","hilo-norte","taller-circuito","tienda","restaurante","consultorio"];
+const EJ_WA = ["esta-perron","hilo-norte","taller-circuito","bodega-45","tienda","restaurante","consultorio"];
 function insEj(e, extra = ""){
   const [c1, c2] = e.colores || [e.tema.a, e.tema.b];
   return `<span class="ins ins-ej ${extra}" aria-hidden="true" style="--c1:${c1};--c2:${c2}">${glifo(e.icono)}${EJ_WA.includes(e.id) ? `<b class="ins-mini ins-wa">${ico("i-wa")}</b>` : ""}</span>`;

@@ -123,12 +123,12 @@ const VIDEOS = {
 /* Atributos de <video> para un nombre de la lista */
 const vidAttr = (n, chico) => { const v = VIDEOS[n] || VIDEOS.equipo; return `poster="${chico ? v[2].replace("w=1280","w=640").replace(/(img\/video\/\w+)\.jpg/,"$1-cel.jpg") : v[2]}" data-src="${chico ? v[1] : v[0]}" data-src-cel="${v[1]}"`; };
 /* Video de fondo de cada ejemplo: [computadora, celular, imagen fija]. Todos son de Pexels (uso comercial permitido).
-   Autores: Kampus Production, Ron Lach, Sururi Ballıdağ, Alena Darmel, Nadezhda Moryak, kaboompics, ver pexels.com/video/4957773 y 9071220, Anastasia Shuraeva y Jakub Zerdzicki. */
+   Autores: Kampus Production, Ron Lach, Sururi Ballıdağ, Alena Darmel, Nadezhda Moryak, kaboompics, ver pexels.com/video/4957773 y 9945104, Anastasia Shuraeva y Jakub Zerdzicki. */
 const VIDEOS_EJ = {
   "esta-perron":["img/video/ej-esta-perron.mp4","img/video/ej-esta-perron-cel.mp4","img/video/ej-esta-perron.jpg"],
   "hilo-norte":["https://videos.pexels.com/video-files/8306450/8306450-sd_960_506_25fps.mp4","https://videos.pexels.com/video-files/8306450/8306450-sd_640_338_25fps.mp4","https://images.pexels.com/videos/8306450/pexels-photo-8306450.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "taller-circuito":["https://videos.pexels.com/video-files/8469674/8469674-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/8469674/8469674-sd_640_360_25fps.mp4","https://images.pexels.com/videos/8469674/breakdown-car-painting-car-repair-driver-8469674.jpeg?auto=compress&cs=tinysrgb&w=1280"],
-  "rainor-fc":["https://videos.pexels.com/video-files/9071220/9071220-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/9071220/9071220-sd_640_360_25fps.mp4","https://images.pexels.com/videos/9071220/pexels-photo-9071220.jpeg?auto=compress&cs=tinysrgb&w=1280"],
+  "bodega-45":["https://videos.pexels.com/video-files/9945104/9945104-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/9945104/9945104-sd_640_360_24fps.mp4","https://images.pexels.com/videos/9945104/pexels-photo-9945104.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "tienda":["https://videos.pexels.com/video-files/39307640/16725979_960_540_25fps.mp4","https://videos.pexels.com/video-files/39307640/16725976_640_360_25fps.mp4","https://images.pexels.com/videos/39307640/gift-shops-39307640.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "restaurante":["https://videos.pexels.com/video-files/8161003/8161003-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/8161003/8161003-sd_640_360_25fps.mp4","https://images.pexels.com/videos/8161003/adult-bowl-bread-breakfast-8161003.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "consultorio":["https://videos.pexels.com/video-files/7803281/7803281-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/7803281/7803281-sd_640_360_30fps.mp4","https://images.pexels.com/videos/7803281/adult-chair-clinic-dental-7803281.jpeg?auto=compress&cs=tinysrgb&w=1280"],
@@ -159,12 +159,13 @@ const EJEMPLOS = [
    incluye:[["Servicios explicados","8 servicios, cada uno con su propia página.",["Precio desde","Qué se revisa","Señales de que algo falla"]],
      ["Guía para el cliente","Le ayuda a saber qué le pasa a su coche antes de escribir.",["Buscador de fallas","Mantenimiento por kilometraje","Preguntas frecuentes"]],
      ["Cotización por WhatsApp","El cliente llena sus datos y el mensaje sale listo.",["Marca, modelo y año","Horario de atención","Ubicación y cómo llegar"]]]},
-  {id:"rainor-fc", piel:{osc:"#080A16",medio:"#2A43D8",acento:"#9AABFF",fondo:"#F1F3FD",estilo:"fuerte"}, real:true, colores:["#1F3BFF","#0A0C18"], etq:"Página real", icono:"trofeo", titulo:"Rainor FC", giro:"Comunidad y torneos de FC Mobile",
-   desc:"Torneos con grupos y tablas, eventos y noticias del juego, y acceso directo a su Discord.",
-   foto:"img/ejemplos/rainorfc.webp", tarjeta:"img/ejemplos/rainorfc-cel.webp", cel:"img/ejemplos/rainorfc-cel.webp", url:"https://mexviraoficial-cmd.github.io/rainor-fc./", dominio:"rainor-fc.",
-   incluye:[["Torneos","Toda la competencia ordenada en un solo lugar.",["Grupos y tablas de posiciones","Llaves hasta la final","Historial de campeones"]],
-     ["Eventos y noticias","Lo que pasa en el juego, fácil de actualizar.",["Eventos activos y próximos","Noticias por categoría","Fecha de cada torneo"]],
-     ["Comunidad","Lleva a cada visitante a donde está la gente.",["Botón para unirse a Discord","Enlaces a TikTok, YouTube e Instagram","Preguntas frecuentes"]]]},
+  {id:"bodega-45", piel:{osc:"#141112",medio:"#A81C1C",acento:"#FF8A80",fondo:"#F6F4F1",estilo:"fuerte"}, real:true, colores:["#D8241F","#1A1213"], etq:"Gimnasio de ejemplo", icono:"pesa", titulo:"Bodega 45", giro:"Gimnasio de pesas y box en Mérida",
+   desc:"Clases con horario de toda la semana, precio según los días que vienes y clase de prueba por WhatsApp.",
+   foto:"img/ejemplos/bodega45.webp", tarjeta:"img/ejemplos/bodega45-cel.webp", cel:"img/ejemplos/bodega45-cel.webp", url:"https://mexviraoficial-cmd.github.io/Bodega-45/", dominio:"Bodega-45",
+   nota:"Gimnasio de ejemplo: el negocio, los precios y los entrenadores son ficticios, pero la página funciona y la puedes recorrer completa.",
+   incluye:[["Clases y horario","Fuerza, box, funcional y movilidad, cada una con su página.",["Horario de toda la semana","Comparación entre clases","Ayuda para elegir la tuya"]],
+     ["Precios claros","El cliente ve cuánto paga según los días que entrena.",["Barra interactiva de precios","Planes por mes","Qué incluye cada plan"]],
+     ["Clase de prueba por WhatsApp","El cliente elige su clase y el mensaje sale listo.",["Nombre y clase","Qué llevar el primer día","Ubicación y cómo llegar"]]]},
   {id:"tienda", piel:{osc:"#35163F",medio:"#7A3590",acento:"#F5A9CB",fondo:"#FAF2F7",estilo:"suave"}, icono:"bolsa", titulo:"Tienda con catálogo", giro:"Boutiques, abarrotes, ferreterías, papelerías",
    desc:"Tus productos con foto y precio, buscador y carrito que manda el pedido a tu WhatsApp.",
    tema:{a:"#5B2A6E",b:"#C9558E",c:"#F7ECF2"}, tipo:"catalogo", titular:"Nueva temporada", dominio:"tutienda.mx",
