@@ -176,7 +176,7 @@ const EJEMPLOS = [
      ["Pedidos y mesas","Los dos llegan por WhatsApp con los datos completos.",["Pedido para llevar","Mesa con día y hora","Horario y cómo llegar"]]]},
   {id:"dental-ceiba", piel:{osc:"#1F1B4B",medio:"#4A3F9E",acento:"#F7A093",fondo:"#F4F3FB",estilo:"limpio"}, real:true, colores:["#2A2468","#EE7B6C"], etq:"Consultorio de ejemplo", icono:"diente", titulo:"Dental Ceiba", giro:"Consultorio dental en Mérida",
    desc:"Tratamientos con precio desde, guía de molestias y citas por WhatsApp con día y hora.",
-   foto:"img/ejemplos/dentalceiba.webp", tarjeta:"img/ejemplos/dentalceiba-cel.webp", cel:"img/ejemplos/dentalceiba-cel.webp", url:"https://mexviraoficial-cmd.github.io/Dental/index%20.html", dominio:"Dental",
+   foto:"img/ejemplos/dentalceiba.webp", tarjeta:"img/ejemplos/dentalceiba-cel.webp", cel:"img/ejemplos/dentalceiba-cel.webp", url:"https://mexviraoficial-cmd.github.io/Dental/", dominio:"Dental",
    nota:"Consultorio de ejemplo: el negocio y los precios son ficticios, pero la página funciona y la puedes recorrer completa.",
    incluye:[["Tratamientos con precio","Cada tratamiento explicado con palabras claras.",["Precio desde","Qué cambia el precio","Comparación de tratamientos"]],
      ["Señala tu molestia","El paciente toca el diente que le duele y lo manda por chat.",["Mapa de dientes interactivo","Qué puede esperar y qué no","Aviso de urgencias"]],
