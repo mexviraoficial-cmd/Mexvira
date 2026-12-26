@@ -1,5 +1,5 @@
 /* MEXVIRA · Página de cada ejemplo */
-/* Página de cada ejemplo (#portafolio?ej=restaurante) */
+/* Página de cada ejemplo (#portafolio?ej=la-panga) */
 const GLIFOS = {
   pata:'<circle cx="6" cy="11" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="11" r="1.8"/><path d="M12.2 11.5c-2.6 0-5 3-5 5.2 0 1.6 1.2 2.3 2.500 2.300 1 0 1.600-.5 2.500-.5s1.500.5 2.500.5c1.300 0 2.500-.7 2.500-2.300 0-2.200-2.400-5.200-5-5.200z"/>',
   blusa:'<path d="M8.500 4L3.500 7l2 4 2-1v10h9V10l2 1 2-4-5-3c-.5 1.800-1.800 2.800-3.500 2.800S9 5.800 8.500 4z"/>',
@@ -15,10 +15,14 @@ const GLIFOS = {
   camara:'<path d="M4 7.500h4L9.500 5h5L16 7.500h4V19H4z"/><circle cx="12" cy="13" r="3.500"/>',
   coche:'<path d="M3.500 16.500v-4l2-1 2-4.500h9l2 4.500 2 1v4zM5.500 11.500h13"/><circle cx="7.500" cy="16.500" r="1.900"/><circle cx="16.500" cy="16.500" r="1.900"/>',
   pesa:'<path d="M8.500 12h7M6.500 6.500v11M17.500 6.500v11M3.800 9v6M20.200 9v6"/>',
+  pez:'<path d="M3.500 12c2.500-4 6-5.500 9-5.500 2.500 0 4.300 1.700 5.300 3.500L21 7.500v9L17.800 14c-1 1.800-2.800 3.500-5.300 3.500-3 0-6.500-1.500-9-5.500z"/><path d="M8 11.300v.1"/>',
+  diente:'<path d="M12 6c-1.600-1.300-3-1.900-4.500-1.700C5.200 4.600 4 6.500 4.300 9c.3 2.200 1.300 3.300 1.700 6 .3 2.200.6 5 2 5 1.700 0 1.400-5.500 4-5.500s2.300 5.500 4 5.500c1.400 0 1.700-2.800 2-5 .4-2.700 1.400-3.800 1.700-6 .3-2.500-.9-4.400-3.200-4.700C15 4.100 13.600 4.700 12 6z"/>',
+  tijeras:'<circle cx="6.500" cy="6.500" r="2.700"/><circle cx="6.500" cy="17.500" r="2.700"/><path d="M8.800 8L20 17M8.800 16L20 7"/>',
+  pastel:'<path d="M4.500 20v-7.500a2 2 0 012-2h11a2 2 0 012 2V20zM3 20h18M4.500 14.500c1.300 1.500 2.500 1.500 3.750 0 1.250 1.500 2.500 1.500 3.750 0 1.250 1.500 2.500 1.500 3.750 0 1.250 1.500 2.500 1.500 3.750 0M12 10.500V7"/><circle cx="12" cy="5" r="1.400"/>',
   persona:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>'
 };
 /* Insignia de color de cada ejemplo: sus colores, su ícono y un mini WhatsApp si recibe pedidos o citas por ahí */
-const EJ_WA = ["esta-perron","hilo-norte","taller-circuito","bodega-45","tienda","restaurante","consultorio"];
+const EJ_WA = EJEMPLOS.filter(e => e.real).map(e => e.id);
 function insEj(e, extra = ""){
   const [c1, c2] = e.colores || [e.tema.a, e.tema.b];
   return `<span class="ins ins-ej ${extra}" aria-hidden="true" style="--c1:${c1};--c2:${c2}">${glifo(e.icono)}${EJ_WA.includes(e.id) ? `<b class="ins-mini ins-wa">${ico("i-wa")}</b>` : ""}</span>`;
@@ -37,7 +41,7 @@ function maquetaPagina(e, modo){
     <div class="mq-sec"><h6>${esc(m.sec)}</h6>${c}</div></div></div>`;
 }
 const cardEj = (e,i) => `<a class="car-card ej" href="#portafolio?ej=${e.id}">
-  ${e.real ? `<img class="ej-foto" src="${e.tarjeta}" alt="" loading="lazy" width="640" height="1385"><span class="car-etq">${esc(e.etq)}</span>` : maquetaPagina(e, "cel")}
+  ${e.real ? `<img class="ej-foto" src="${e.tarjeta}" alt="" loading="lazy" width="640" height="1385"><span class="car-etq">${e.etq.endsWith("de ejemplo") ? "De ejemplo" : esc(e.etq)}</span>` : maquetaPagina(e, "cel")}
   <span class="car-num">${String(i+1).padStart(2,"0")}</span>${insEj(e, "ins-car")}
   <div class="car-txt"><h3>${esc(e.titulo)}${flechaD}</h3><p>${esc(e.giro)}</p></div></a>`;
 $("#ejGrid").innerHTML = EJEMPLOS.map(cardEj).join("") + `<a class="car-card final ancha" href="#servicios?cat=web"><b>¿Ya sabes cuál te gusta? Mira los paquetes</b><span>${flechaD}</span></a>`;

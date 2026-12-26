@@ -9,6 +9,7 @@ index.html        Estructura de la página: textos fijos de cada pestaña
 css/              Estilos (colores, tamaños, acomodo)
 js/               Código y datos
 img/              Imágenes, logos y videos
+paginas/          Copias de ejemplos cuyo repositorio aún no está publicado (La Panga y Navaja y Toalla)
 favicon.ico       Ícono de la pestaña del navegador
 ```
 

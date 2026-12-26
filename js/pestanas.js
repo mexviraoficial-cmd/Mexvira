@@ -1,5 +1,5 @@
 /* MEXVIRA · Cambio de pestaña según la dirección (#servicios, #portafolio...) */
-/* Pestañas por hash (#servicios?cat=redes, #portafolio?ej=restaurante) */
+/* Pestañas por hash (#servicios?cat=redes, #portafolio?ej=la-panga) */
 const TABS = ["inicio","servicios","portafolio","nosotros","como-trabajamos","contacto"];
 const TITULOS = {inicio:"", servicios:"Servicios", portafolio:"Ejemplos de páginas", nosotros:"Nosotros", "como-trabajamos":"Cómo trabajamos", contacto:"Contacto"};
 const tituloBase = document.title;
