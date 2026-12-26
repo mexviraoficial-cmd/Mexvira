@@ -169,7 +169,7 @@ const EJEMPLOS = [
      ["Clase de prueba por WhatsApp","El cliente elige su clase y el mensaje sale listo.",["Nombre y clase","Qué llevar el primer día","Ubicación y cómo llegar"]]]},
   {id:"la-panga", piel:{osc:"#071B33",medio:"#A92A14",acento:"#FFC93C",fondo:"#EEF8F6",estilo:"fuerte"}, real:true, colores:["#D62E1A","#071B33"], etq:"Restaurante de ejemplo", icono:"pez", titulo:"La Panga", giro:"Restaurante de mariscos en Mérida",
    desc:"Carta con precios, pescado por kilo y pedidos para llevar o mesa apartada por WhatsApp.",
-   foto:"img/ejemplos/lapanga.webp", tarjeta:"img/ejemplos/lapanga-cel.webp", cel:"img/ejemplos/lapanga-cel.webp", url:"paginas/la-panga/", dominio:"la-panga",
+   foto:"img/ejemplos/lapanga.webp", tarjeta:"img/ejemplos/lapanga-cel.webp", cel:"img/ejemplos/lapanga-cel.webp", url:"https://mexviraoficial-cmd.github.io/Restaurante/", dominio:"Restaurante",
    nota:"Restaurante de ejemplo: el negocio, los platillos y los precios son ficticios, pero la página funciona y la puedes recorrer completa.",
    incluye:[["Carta con precios","Todos los platillos ordenados y fáciles de sumar al pedido.",["Filtros por tipo de platillo","Los más pedidos en la portada","Cantidad por platillo"]],
      ["Pescado por kilo","El cliente mueve el peso y ve el precio al momento.",["Báscula interactiva","Para cuántos alcanza","Forma de preparación"]],
