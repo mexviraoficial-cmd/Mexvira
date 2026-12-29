@@ -3,20 +3,20 @@
 (() => {
   const caja = document.querySelector(".video-fondo"), b = document.getElementById("videoControl");
   if(!caja || !b) return;
-  const lento = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || lento){ b.hidden = true; return; }
-  const cel = matchMedia("(max-width: 700px)").matches;
-  /* En celular se queda un solo video; en computadora se turnan */
-  const lista = (cel ? ["equipo"] : ["equipo","merida","duenas","tienda"]).map(n => VIDEOS[n][cel ? 1 : 0]);
+  /* En celular y en la versión quieta se queda la foto */
+  if(esCel || quieto()){ b.hidden = true; return; }
+  const lista = ["equipo","merida","duenas","tienda"].map(n => VIDEOS[n][0]);
   let [actual, siguiente] = caja.querySelectorAll("video");
   let i = 0, pausado = false, enVista = true, cambiando = false;
   const inicio = document.getElementById("inicio");
-  const puede = () => !pausado && enVista && !document.hidden && inicio.classList.contains("activa");
+  const puede = () => !quieto() && !pausado && enVista && !document.hidden && inicio.classList.contains("activa");
   const cargar = (v, k) => { v.preload = "auto"; v.src = lista[k % lista.length]; v.load(); };
   const revisar = () => { if(puede()) actual.play().catch(() => {}); else actual.pause(); };
   actual.classList.remove("activo");
   actual.addEventListener("canplaythrough", () => { actual.classList.add("activo"); revisar(); if(lista.length > 1) setTimeout(() => cargar(siguiente, 1), 2500); }, {once:true});
-  if(document.readyState === "complete") cargar(actual, 0); else addEventListener("load", () => cargar(actual, 0));
+  /* Se descarga cuando la página ya cargó y solo si se está viendo Inicio */
+  const empezar = () => { if(!actual.src && document.readyState === "complete" && inicio.classList.contains("activa")) cargar(actual, 0); };
+  empezar(); addEventListener("load", empezar); addEventListener("hashchange", () => setTimeout(empezar, 600));
   /* Cambia solo si el siguiente ya cargó; si no, repite el actual */
   const alTerminar = v => () => {
     if(v !== actual || cambiando) return;
@@ -36,20 +36,9 @@
   document.addEventListener("visibilitychange", revisar);
   addEventListener("hashchange", () => setTimeout(revisar, 50));
 })();
-/* Avisos flotantes: siguen un poco al cursor y llevan a su sección */
+/* Avisos flotantes: llevan a su sección */
 (() => {
-  const mov = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(mov && matchMedia("(pointer: fine)").matches){
-    document.querySelectorAll(".hero-img, .cab-img").forEach(caja => {
-      const zona = caja.closest(".banda") || caja;
-      zona.addEventListener("pointermove", e => {
-        const r = zona.getBoundingClientRect();
-        caja.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5) * 2);
-        caja.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5) * 2);
-      });
-      zona.addEventListener("pointerleave", () => { caja.style.setProperty("--px", 0); caja.style.setProperty("--py", 0); });
-    });
-  }
+  const mov = !quieto();
   document.querySelectorAll(".aviso-flota[data-ir]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     const destino = document.getElementById(a.dataset.ir);

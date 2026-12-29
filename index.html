@@ -11,10 +11,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mexviraoficial-cmd.github.io/Mexvira/">
 <meta property="og:image" content="https://mexviraoficial-cmd.github.io/Mexvira/img/fotos/fondo-portada.jpg">
+<script>
+/* Antes de dibujar: qué sección se pidió, si va la versión quieta y qué foto de portada bajar primero */
+(function(d,n){var h=location.hash.slice(1).split("?"),t=["servicios","portafolio","nosotros","como-trabajamos","contacto"].indexOf(h[0])<0?"inicio":h[0],c=n.connection||{};
+d.dataset.tab=h[1]?"x":t;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||c.saveData||/2g/.test(c.effectiveType||"")||(n.hardwareConcurrency||8)<=2||(n.deviceMemory||8)<=2)d.classList.add("quieto");
+var cel=matchMedia("(max-width:700px)").matches,l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";
+l.href="img/"+(t=="inicio"?(cel?"video/portada-cel.webp":"video/portada.webp"):(cel?"fotos/fondo-portada-chico.webp":"fotos/fondo-portada.webp"));document.head.appendChild(l);
+addEventListener("load",function(){setTimeout(function(){d.classList.add("listo")},200)})})(document.documentElement,navigator)
+</script>
 <link rel="preload" href="css/fuentes/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="css/fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="css/fuentes/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fuentes.css?v=20261229">
+<link rel="stylesheet" href="css/fuentes.css?v=20261229b">
 <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
@@ -38,22 +46,22 @@
 
 <!-- Estilos: el orden importa, cada archivo puede ajustar al anterior -->
 <link rel="preconnect" href="https://videos.pexels.com">
-<link rel="stylesheet" href="css/base.css?v=20261229">
-<link rel="stylesheet" href="css/inicio.css?v=20261229">
-<link rel="stylesheet" href="css/secciones.css?v=20261229">
-<link rel="stylesheet" href="css/diseno.css?v=20261229">
-<link rel="stylesheet" href="css/inicio-dinamico.css?v=20261229">
-<link rel="stylesheet" href="css/plataformas.css?v=20261229">
-<link rel="stylesheet" href="css/nosotros.css?v=20261229">
-<link rel="stylesheet" href="css/menu.css?v=20261229">
-<link rel="stylesheet" href="css/servicios.css?v=20261229">
-<link rel="stylesheet" href="css/ejemplos.css?v=20261229">
-<link rel="stylesheet" href="css/pie.css?v=20261229">
-<link rel="stylesheet" href="css/iconos.css?v=20261229">
-<link rel="stylesheet" href="css/alineacion.css?v=20261229">
-<link rel="stylesheet" href="css/mejoras.css?v=20261229">
-<link rel="stylesheet" href="css/temas-ejemplos.css?v=20261229">
-<link rel="stylesheet" href="css/fluidez.css?v=20261229">
+<link rel="stylesheet" href="css/base.css?v=20261229b">
+<link rel="stylesheet" href="css/inicio.css?v=20261229b">
+<link rel="stylesheet" href="css/secciones.css?v=20261229b">
+<link rel="stylesheet" href="css/diseno.css?v=20261229b">
+<link rel="stylesheet" href="css/inicio-dinamico.css?v=20261229b">
+<link rel="stylesheet" href="css/plataformas.css?v=20261229b">
+<link rel="stylesheet" href="css/nosotros.css?v=20261229b">
+<link rel="stylesheet" href="css/menu.css?v=20261229b">
+<link rel="stylesheet" href="css/servicios.css?v=20261229b">
+<link rel="stylesheet" href="css/ejemplos.css?v=20261229b">
+<link rel="stylesheet" href="css/pie.css?v=20261229b">
+<link rel="stylesheet" href="css/iconos.css?v=20261229b">
+<link rel="stylesheet" href="css/alineacion.css?v=20261229b">
+<link rel="stylesheet" href="css/mejoras.css?v=20261229b">
+<link rel="stylesheet" href="css/temas-ejemplos.css?v=20261229b">
+<link rel="stylesheet" href="css/fluidez.css?v=20261229b">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -110,11 +118,11 @@
     </nav>
     <div class="mega" id="mega" aria-label="Servicios">
       <div class="mega-lista" id="megaLista"></div>
-      <a class="mega-dest" href="#servicios"><img src="img/marketing/estrategia.webp" alt="" width="900" height="900" loading="lazy"><span><small>Servicios</small><b>Ver todos los servicios</b><em>Y arma tu cotización con los paquetes</em></span></a>
+      <a class="mega-dest" href="#servicios"><img src="img/marketing/estrategia.webp" srcset="img/marketing/estrategia-chico.webp 600w, img/marketing/estrategia.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="" width="900" height="900" loading="lazy"><span><small>Servicios</small><b>Ver todos los servicios</b><em>Y arma tu cotización con los paquetes</em></span></a>
     </div>
     <div class="mega" id="megaEj" aria-label="Ejemplos">
       <div class="mega-lista" id="megaEjLista"></div>
-      <a class="mega-dest" href="#portafolio"><img src="img/marketing/web.webp" alt="" width="900" height="900" loading="lazy"><span><small>Ejemplos</small><b>Ver todos los ejemplos</b><em>Páginas en línea y diseños para tu giro</em></span></a>
+      <a class="mega-dest" href="#portafolio"><img src="img/marketing/web.webp" srcset="img/marketing/web-chico.webp 600w, img/marketing/web.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="" width="900" height="900" loading="lazy"><span><small>Ejemplos</small><b>Ver todos los ejemplos</b><em>Páginas en línea y diseños para tu giro</em></span></a>
     </div>
     <div class="acciones">
       <button class="btn btn-fantasma cot-btn" id="abrirCotizacion" aria-label="Ver mi cotización"><svg aria-hidden="true"><use href="#i-bolsa"/></svg><span class="cuenta" id="cuenta" hidden>0</span></button>
@@ -313,7 +321,7 @@
       <span class="pill anim"><i></i>Servicios</span>
       <h1 class="anim">Nuestros <em class="s">servicios</em>.</h1>
       <p class="anim">Conoce cada servicio a detalle, mira lo que incluye y los trabajos que hemos hecho, y arma tu cotización.</p></div>
-      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/redes.webp" alt="Publicación de Instagram con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:18.33%;--y:26.00%;--w:25.06cqw;--h:9.94cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true"><use href="#i-gente"/></svg></i><span><b>Nuevo seguidor</b><small>hace 2 min</small></span></a><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:79.00%;--y:50.33%;--w:32.61cqw;--h:10.17cqw;--r:2.5deg;--d:0.7s;--dur:6.7s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-chat"/></svg></i><span><b>Mensaje nuevo</b><small>"¿Tienen servicio a domicilio?"</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:23.33%;--y:83.11%;--w:30.61cqw;--h:9.50cqw;--r:-1.5deg;--d:1.4s;--dur:7.4s"><i class="af-ico af-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></i><span><b>A tus clientes les gustó</b><small>tu publicación</small></span></a></div></div></div>
+      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/redes.webp" srcset="img/marketing/redes-chico.webp 600w, img/marketing/redes.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="Publicación de Instagram con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:18.33%;--y:26.00%;--w:25.06cqw;--h:9.94cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true"><use href="#i-gente"/></svg></i><span><b>Nuevo seguidor</b><small>hace 2 min</small></span></a><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:79.00%;--y:50.33%;--w:32.61cqw;--h:10.17cqw;--r:2.5deg;--d:0.7s;--dur:6.7s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-chat"/></svg></i><span><b>Mensaje nuevo</b><small>"¿Tienen servicio a domicilio?"</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:23.33%;--y:83.11%;--w:30.61cqw;--h:9.50cqw;--r:-1.5deg;--d:1.4s;--dur:7.4s"><i class="af-ico af-rosa"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2 0 3.5 1.1 5.1 3 1.6-1.9 3.1-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></i><span><b>A tus clientes les gustó</b><small>tu publicación</small></span></a></div></div></div>
     </div>
   </div>
   <div class="banda-cinta mini">
@@ -382,7 +390,7 @@
       <span class="pill anim"><i></i>Ejemplos</span>
       <h1 class="anim">Páginas que <em class="s">hacemos</em>.</h1>
       <p class="anim">Entra a cada ejemplo, mira cómo se ve en computadora y en celular, y elige el que le queda a tu negocio.</p></div>
-      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/web.webp" alt="Página web adaptada a laptop y celular, con un aviso que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=web" style="--x:22.67%;--y:13.78%;--w:29.28cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Se ve bien en celular</b><small>y en computadora</small></span></a></div></div></div>
+      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/web.webp" srcset="img/marketing/web-chico.webp 600w, img/marketing/web.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="Página web adaptada a laptop y celular, con un aviso que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=web" style="--x:22.67%;--y:13.78%;--w:29.28cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Se ve bien en celular</b><small>y en computadora</small></span></a></div></div></div>
     </div>
   </div>
   <div class="banda-cinta mini">
@@ -402,7 +410,7 @@
   <div id="ejDetalle" hidden></div>
   <div id="ejOtros" hidden></div>
   <div class="banda-media solo-frase">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="img/video/laptop.jpg" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="img/video/laptop.webp" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
     <div class="wrap"><span class="eyebrow frase-eb">Páginas web</span><h2 class="frase" data-claves="rápidas,|claras|vender.">Páginas rápidas, claras y listas para vender.</h2></div>
   </div>
 
@@ -429,7 +437,7 @@
       <h1 class="nos-h1"><span class="w" style="--i:0">La</span> <span class="w" style="--i:1">agencia</span> <span class="w" style="--i:2">que</span> <span class="w" style="--i:3">te</span> <span class="w" style="--i:4">enseña</span> <span class="w" style="--i:5">a</span> <em class="s"><span class="w" style="--i:6">no</span> <span class="w" style="--i:7">necesitarla</span></em><span class="w" style="--i:7">.</span></h1>
       <p class="anim">Hacemos tu página, tus redes y tu contenido a un precio justo. Y te enseñamos a manejarlo, para que tu negocio no dependa de nadie. Ni de nosotros.</p>
       <div class="nos-botones anim"><a class="btn btn-grande" data-wa data-msg="Hola MEXVIRA, quiero saber cuánto costaría lo que necesito para mi negocio." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pide tu precio por WhatsApp</a><a class="btn btn-fantasma" href="#portafolio">Ver ejemplos</a></div></div>
-      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/capacitacion.webp" alt="Presentación de capacitación sobre cómo publicar en redes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=asesoria" style="--x:21.11%;--y:82.89%;--w:28.39cqw;--h:10.39cqw;--r:-3deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aprendes a hacerlo</b><small>sin depender de nadie</small></span></a><a class="aviso-flota af-cab af-notas" data-wa data-msg="Hola MEXVIRA, me interesa la capacitación para manejar mis redes." href="#" style="--x:75.6%;--y:72%;--w:35cqw;--h:26cqw;--r:3deg;--d:.8s;--dur:7s"><span><b>Mis notas</b><i class="lineas" aria-hidden="true"><s></s><s></s><s></s><s></s></i><em class="s">¡Yo puedo!</em></span></a></div></div></div>
+      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/capacitacion.webp" srcset="img/marketing/capacitacion-chico.webp 600w, img/marketing/capacitacion.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="Presentación de capacitación sobre cómo publicar en redes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" href="#servicios?cat=asesoria" style="--x:21.11%;--y:82.89%;--w:28.39cqw;--h:10.39cqw;--r:-3deg;--d:0s;--dur:6.0s"><i class="af-ico af-lima"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Aprendes a hacerlo</b><small>sin depender de nadie</small></span></a><a class="aviso-flota af-cab af-notas" data-wa data-msg="Hola MEXVIRA, me interesa la capacitación para manejar mis redes." href="#" style="--x:75.6%;--y:72%;--w:35cqw;--h:26cqw;--r:3deg;--d:.8s;--dur:7s"><span><b>Mis notas</b><i class="lineas" aria-hidden="true"><s></s><s></s><s></s><s></s></i><em class="s">¡Yo puedo!</em></span></a></div></div></div>
     </div>
   </div>
   <!-- Nosotros, bloque 2 · TENSIÓN: por qué existimos y la diferencia, fila por fila -->
@@ -463,7 +471,7 @@
         <div class="anim"><dt>Horas al día para responderte</dt><dd><span data-n="12">12</span></dd></div>
       </dl>
       <article class="nos-caso anim">
-        <a class="nos-caso-img" href="#portafolio?ej=esta-perron"><img src="img/ejemplos/estaperron.webp" alt="Portada de la página de Esta Perrón con croquetas por kilo o por bulto" width="960" height="600" loading="lazy"></a>
+        <a class="nos-caso-img" href="#portafolio?ej=esta-perron"><img src="img/ejemplos/estaperron.webp" srcset="img/ejemplos/estaperron-chico.webp 600w, img/ejemplos/estaperron.webp 960w" sizes="(max-width:700px) 92vw, 620px" alt="Portada de la página de Esta Perrón con croquetas por kilo o por bulto" width="960" height="600" loading="lazy"></a>
         <div class="nos-caso-txt">
           <span class="etq">Trabajo real</span>
           <h3>Esta Perrón</h3>
@@ -550,7 +558,7 @@
       <span class="pill anim"><i></i>Proceso</span>
       <h1 class="anim">Cómo <em class="s">trabajamos</em>.</h1>
       <p class="anim">Tres pasos y tu negocio ya está en movimiento.</p></div>
-      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/estrategia.webp" alt="Tablero con el plan de contenido del mes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero un plan de contenido para mi negocio." href="#" style="--x:27.78%;--y:79.11%;--w:34.83cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18l5-6 4 3 7-8M4 21h16"/></svg></i><span><b>Objetivo del mes</b><small>Más mensajes por WhatsApp</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:71.11%;--y:77.78%;--w:34.83cqw;--h:9.72cqw;--r:2.5deg;--d:0.8s;--dur:6.8s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span><b>Publicaciones</b><small>Lunes, miércoles y viernes</small></span></a></div></div></div>
+      <div class="cab-img anim" style="--mt:-10.94%"><div class="cab-marco"><img src="img/marketing/estrategia.webp" srcset="img/marketing/estrategia-chico.webp 600w, img/marketing/estrategia.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="Tablero con el plan de contenido del mes, con avisos que puedes tocar" width="900" height="900" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/900"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero un plan de contenido para mi negocio." href="#" style="--x:27.78%;--y:79.11%;--w:34.83cqw;--h:9.72cqw;--r:-2.5deg;--d:0s;--dur:6.0s"><i class="af-ico af-oscuro"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 18l5-6 4 3 7-8M4 21h16"/></svg></i><span><b>Objetivo del mes</b><small>Más mensajes por WhatsApp</small></span></a><a class="aviso-flota af-cab" href="#servicios?cat=redes" style="--x:71.11%;--y:77.78%;--w:34.83cqw;--h:9.72cqw;--r:2.5deg;--d:0.8s;--dur:6.8s"><i class="af-ico af-lima"><svg aria-hidden="true"><use href="#i-cal"/></svg></i><span><b>Publicaciones</b><small>Lunes, miércoles y viernes</small></span></a></div></div></div>
     </div>
   </div>
   <div class="seccion apretada">
@@ -609,7 +617,7 @@
       <span class="pill anim"><i></i>Contacto</span>
       <h1 class="anim">Hablemos de <em class="s">tu negocio</em>.</h1>
       <p class="anim">Escríbenos y te proponemos un plan a tu medida.</p></div>
-      <div class="cab-img anim" style="--mt:-19.69%"><div class="cab-marco"><img src="img/marketing/whatsapp.webp" alt="Conversación de WhatsApp con MEXVIRA, con un aviso que puedes tocar" width="900" height="1125" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/1125"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:20.00%;--y:29.69%;--w:29.50cqw;--h:10.61cqw;--r:-4deg;--d:0s;--dur:6.0s"><i class="af-ico af-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span><b>Cotiza por WhatsApp</b><small>sin compromiso</small></span></a></div></div></div>
+      <div class="cab-img anim" style="--mt:-19.69%"><div class="cab-marco"><img src="img/marketing/whatsapp.webp" srcset="img/marketing/whatsapp-chico.webp 600w, img/marketing/whatsapp.webp 900w" sizes="(max-width:700px) 92vw, 560px" alt="Conversación de WhatsApp con MEXVIRA, con un aviso que puedes tocar" width="900" height="1125" loading="lazy"></div><div class="cab-capa"><div class="cab-lienzo" style="aspect-ratio:900/1125"><a class="aviso-flota af-cab" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" style="--x:20.00%;--y:29.69%;--w:29.50cqw;--h:10.61cqw;--r:-4deg;--d:0s;--dur:6.0s"><i class="af-ico af-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></i><span><b>Cotiza por WhatsApp</b><small>sin compromiso</small></span></a></div></div></div>
     </div>
   </div>
   <div class="banda-cinta mini">
@@ -724,16 +732,17 @@
 <a class="wa-flota" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" aria-label="Cotiza por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Cotiza por WhatsApp</span></a>
 
 <!-- Código: primero datos.js (lo que editas), luego el resto en este orden -->
-<script src="js/datos.js?v=20261229"></script>
-<script src="js/base.js?v=20261229"></script>
-<script src="js/secciones.js?v=20261229"></script>
-<script src="js/inicio.js?v=20261229"></script>
-<script src="js/plataformas.js?v=20261229"></script>
-<script src="js/servicio.js?v=20261229"></script>
-<script src="js/ejemplos.js?v=20261229"></script>
-<script src="js/navegacion.js?v=20261229"></script>
-<script src="js/nosotros.js?v=20261229"></script>
-<script src="js/pestanas.js?v=20261229"></script>
-<script src="js/efectos.js?v=20261229"></script>
+<script src="js/datos.js?v=20261229b"></script>
+<script src="js/base.js?v=20261229b"></script>
+<script src="js/movimiento.js?v=20261229b"></script>
+<script src="js/secciones.js?v=20261229b"></script>
+<script src="js/inicio.js?v=20261229b"></script>
+<script src="js/plataformas.js?v=20261229b"></script>
+<script src="js/servicio.js?v=20261229b"></script>
+<script src="js/ejemplos.js?v=20261229b"></script>
+<script src="js/navegacion.js?v=20261229b"></script>
+<script src="js/nosotros.js?v=20261229b"></script>
+<script src="js/pestanas.js?v=20261229b"></script>
+<script src="js/efectos.js?v=20261229b"></script>
 </body>
 </html>

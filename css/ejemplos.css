@@ -4,7 +4,7 @@
 .car-card.final.ancha span{align-self:center;flex:none}
 .car-card.ej{background:var(--g900);border:1px solid rgba(250,248,242,.14)}
 .car-card.ej .car-num,.car-card.ej .car-etq{top:12px}
-.car-card>.mq{position:absolute;inset:52px 0 0;transition:transform 1.2s var(--curva);transform-origin:50% 0}
+.car-card>.mq{position:absolute;inset:52px 0 0;transition:transform .6s var(--curva);transform-origin:50% 0}
 .car-card:hover>.mq{transform:scale(1.05)}
 .car-card>img.ej-foto{object-position:top;top:52px;height:calc(100% - 52px);transform-origin:50% 0}
 .car-etq{position:absolute;right:16px;top:16px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:var(--g900);border-radius:999px;padding:4px 10px}

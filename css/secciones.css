@@ -2,19 +2,19 @@
 /* ---------- Servicios ---------- */
 .barra-filtros{display:grid;gap:12px;margin-bottom:16px}
 @media(min-width:800px){.barra-filtros{grid-template-columns:1fr auto}}
-.buscador{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;transition:border-color .2s,box-shadow .2s}
+.buscador{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;transition:border-color .2s}
 .buscador:focus-within{border-color:var(--g700);box-shadow:0 0 0 4px rgba(36,75,56,.1)}
 .buscador input{border:0;outline:0;background:transparent;width:100%;height:100%}
 .buscador svg{width:18px;height:18px;color:var(--muted);flex:none}
 .orden{height:48px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-weight:500}
 .filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;margin-bottom:12px;scrollbar-width:none}
 .filtros::-webkit-scrollbar{display:none}
-.filtro{flex:none;height:36px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s}
+.filtro{flex:none;height:36px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:.88rem;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .filtro:hover{border-color:#CFCABD}
 .filtro[aria-pressed="true"]{background:var(--g900);border-color:var(--g900);color:var(--paper)}
 .servicio{display:flex;flex-direction:column;padding:26px;gap:14px}
 .servicio .s-img{margin:-26px -26px 4px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#EEEBE2}
-.servicio .s-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--curva)}
+.servicio .s-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--curva)}
 .servicio:hover .s-img img{transform:scale(1.04)}
 .servicio .cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .servicio .ico{width:46px;height:46px;border-radius:12px;background:#F1EFE7;border:1px solid var(--line);display:grid;place-items:center;color:var(--g700)}
@@ -96,14 +96,14 @@
 .datos dd{margin:0}
 .datos .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .redes{display:flex;gap:8px}
-.redes a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .2s}
+.redes a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background-color .2s,color .2s,border-color .2s}
 .redes a:hover{background:var(--g900);color:var(--lime);border-color:var(--g900)}
 .redes svg{width:17px;height:17px}
 form.formulario{padding:32px;display:grid;gap:16px}
 form.formulario h3{font-size:1.6rem}
 form.formulario > p{color:var(--muted);margin-top:-8px}
 .campo label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px}
-.campo input,.campo select,.campo textarea{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.campo input,.campo select,.campo textarea{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;transition:border-color .2s}
 .campo textarea{height:auto;min-height:120px;padding:12px 14px;resize:vertical}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:0;border-color:var(--g700);box-shadow:0 0 0 4px rgba(36,75,56,.1)}
 .campo [aria-invalid="true"]{border-color:#B3261E}

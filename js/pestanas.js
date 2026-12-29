@@ -23,8 +23,9 @@ function mostrar(){
   document.title = titulo ? titulo + " | MEXVIRA" : tituloBase;
   pintarMigas(id, titulo);
   const sec = document.getElementById(id);
+  delete document.documentElement.dataset.tab;
   /* Reinicia las animaciones de entrada cada vez que se abre la pestaña */
-  sec.querySelectorAll(".anim.visto").forEach(el => { el.classList.remove("visto"); el.style.transitionDelay = ""; });
+  sec.querySelectorAll(".anim.visto").forEach(el => { el.classList.remove("visto", "mueve"); });
   void sec.offsetHeight;
   fotos(sec); animar(sec); moverIndicador();
   if(panel.classList.contains("abierto")) cerrarPanel();

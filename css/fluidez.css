@@ -21,34 +21,38 @@ header.top.solido{background:rgba(20,41,31,.96)}
 /* 3. Fondos con video: cada uno se dibuja aparte */
 .bm-fondo{contain:paint}
 
-/* 4. Letras: entran juntas, una sola vez y con poco movimiento */
-.frase .pal{display:inline;opacity:1;transform:none;transition:none}
+/* 4. Todo se ve desde el principio. La entrada es un deslizamiento corto que se agrega con .mueve (js/movimiento.js) */
+.frase,.frase .pal,.anim,.hero-txt > *,.hero-img,.acciones,nav.menu a,nav.menu .indicador,.hero-visual > *,.car-card,.forma,.forma.entra{opacity:1;transform:none;scale:1;transition:none;animation:none!important}
+.frase .pal{display:inline}
 .frase .pal.clave{color:var(--lime)}
-.frase{opacity:0;transform:translateY(12px);transition:opacity .45s ease-out,transform .45s ease-out}
-.frase.ver{opacity:1;transform:none}
-.anim{transform:translateY(12px)}
-.anim.visto{transition:opacity .4s ease-out,transform .4s ease-out}
-.tab.activa .nos-h1 .w{animation-duration:.4s;animation-delay:0s}
+.logo,.car-card{clip-path:none;animation:none}
+.mueve{will-change:transform;animation:desliza .4s ease-out!important}
+@keyframes desliza{from{transform:translateY(12px)}to{transform:none}}
+.car-card{transition:transform .3s ease-out}
+.pl-panel .pl-entra{animation:none}
+.pl-panel .pl-lado.pl-entra{animation:desliza .3s ease-out}
 
-/* 5. Adornos quietos y movimientos continuos solo cuando se ven */
-.aviso-flota{animation:afEntra .5s ease-out calc(.3s + var(--d) * .2) forwards}
-.forma,.pl-fondos img.on,.pl-demo img{animation:none}
+/* 5. Avisos de adorno: aparecen cuando la página ya cargó, de dos en dos */
+.aviso-flota{opacity:0}
+.listo .aviso-flota{opacity:1;animation:afEntra .4s ease-out .5s both}
+.listo .aviso-flota:nth-of-type(n+3){animation-delay:.95s}
+.wa-flota{transition:none!important;animation:none!important}
+.wa-flota:not(.espera){opacity:1}
+
+/* 6. Movimiento continuo: uno a la vez, y se detiene al salir de la pantalla */
+.mo-col:not(.baja) .mo-pista{animation:none}
 .fuera,.fuera *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.frase{opacity:1;transform:none;transition:none}}
 
-/* 6. Celular: los paquetes se dibujan al acercarse, no todos de golpe */
-@media(max-width:700px){#listaServicios .servicio{content-visibility:auto;contain-intrinsic-size:auto 600px}}
+/* 7. Celular: sin video de fondo; los paquetes se dibujan al acercarse */
+@media(max-width:700px){.video-fondo video,.video-control,.car-video{display:none!important}
+  #listaServicios .servicio{content-visibility:auto;contain-intrinsic-size:auto 600px}}
 
-/* 7. Nada empieza invisible: el contenido siempre se ve y la animación es solo un deslizamiento corto */
-.anim,.frase,.hero-txt > *,.hero-img,.acciones,nav.menu a,nav.menu .indicador,.hero-visual > *{opacity:1}
-.anim,.frase{transform:translateY(10px)}
-.anim.visto,.frase.ver{opacity:1;transform:none;transition:transform .4s ease-out}
-.hero-txt > *{transform:translateY(12px);animation:subir .5s ease-out both!important}
-.hero-img{transform:translateY(14px);animation:subirImg .6s ease-out both}
-.logo{clip-path:none;animation:none}
-nav.menu a{transform:none;animation:none!important}
-.acciones,nav.menu .indicador,.vitrina.visto .hero-visual > *{animation:none}
-.car-card{opacity:1;clip-path:none;transition:transform .3s ease-out!important;transition-delay:0s!important}
-.pl-panel .pl-entra{animation:plDesliza .3s ease-out both!important}
-@keyframes plDesliza{from{transform:translateY(8px)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.anim,.frase,.hero-txt > *,.hero-img{transform:none;animation:none!important;transition:none}}
+/* 8. Mientras se arma la página: la sección pedida se ve de inmediato y el pie espera, para que nada brinque */
+html[data-tab="inicio"] #inicio,html[data-tab="servicios"] #servicios,html[data-tab="portafolio"] #portafolio,html[data-tab="nosotros"] #nosotros,html[data-tab="como-trabajamos"] #como-trabajamos,html[data-tab="contacto"] #contacto{display:block}
+html[data-tab] footer.pie,html[data-tab] section.tab:not(#inicio) > :not(.cabecera){display:none}
+
+/* 9. Versión quieta: la persona pide menos movimiento, ahorra datos o su equipo va lento */
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.quieto .aviso-flota{opacity:1}
+.quieto .cinta{overflow-x:auto}
+.quieto .video-fondo video,.quieto .video-control{display:none!important}

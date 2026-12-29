@@ -21,12 +21,9 @@
 .ins.ins-diana,.ins-mini.ins-diana{background:linear-gradient(135deg,#F43F5E,#F59E0B);color:#fff}
 .ins.ins-marca{background:var(--g900);color:var(--lime)}
 /* Movimiento: aparecen con un pequeño salto y reaccionan al pasar el cursor o tocar */
-.anim.visto .ins,.mega.abierto .ins{animation:insPop .6s var(--curva) .15s both}
-@keyframes insPop{from{transform:scale(.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.anim.visto .ins,.mega.abierto .ins{}
 .servicio:hover .ins,.mega-lista a:hover .ins,.mega-lista a:focus-visible .ins,.filtro:hover .ins{transform:rotate(-8deg) scale(1.08)}
 .servicio:hover .ins-mini,.mega-lista a:hover .ins-mini{transform:translate(3px,3px) rotate(14deg)}
-.servicio:hover .ins.ins-tt>svg,.mega-lista a:hover .ins.ins-tt>svg{animation:insTt .5s steps(2) 2}
-@keyframes insTt{50%{filter:drop-shadow(1.5px 1px 0 #25F4EE) drop-shadow(-1.5px -1px 0 #FE2C55)}}
 /* Tamaños por lugar */
 .mega-lista i.ins{width:42px;height:42px;border-radius:12px}
 .mega-lista i.ins svg{width:20px;height:20px}
@@ -46,7 +43,7 @@
 .ins-car>svg{width:20px!important;height:20px!important}
 .ins-car .ins-mini{width:18px;height:18px;right:-5px;bottom:-5px;border-color:var(--g900)}
 .ins-car .ins-mini svg{width:9px;height:9px}
-.car-card.ej .ins-car{animation:insPop .6s var(--curva) .2s both}
+.car-card.ej .ins-car{}
 .car-card.ej:hover .ins-car{transform:rotate(-8deg) scale(1.08)}
 .car-card.ej:hover .ins-car .ins-mini{transform:translate(3px,3px) rotate(14deg)}
 @media(prefers-reduced-motion:reduce){.car-card.ej .ins-car{animation:none}}

@@ -3,7 +3,7 @@
 const flechaD = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const icoCat = c => (CATEGORIAS.find(x => x.id === c) || {}).icono || "i-capas";
 const cardServ = (c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}">
-  ${c.vid ? `<video muted loop playsinline preload="none" ${vidAttr(c.vid, true)}></video><span class="car-video">Video</span>` : `<img src="${c.img}" alt="" loading="lazy" width="900" height="1125">`}
+  ${c.vid ? `<video muted loop playsinline preload="none" ${vidAttr(c.vid, true)}></video><span class="car-video">Video</span>` : `<img ${tam(c.img, 900, 600, "(max-width:700px) 78vw, 350px")} alt="" loading="lazy" width="900" height="1125">`}
   <span class="car-num">0${i+1}</span>
   <div class="car-txt"><h3>${esc(c.t)}${flechaD}</h3><p>${esc(c.d)}</p></div></a>`;
 $("#servGrid").innerHTML = SERV_CATS.map(cardServ).join("") + `<a class="car-card final" href="#servPaquetes" data-ir="servPaquetes"><b>Arma tu cotización con todos los paquetes</b><span>${flechaD}</span></a>`;
@@ -19,7 +19,7 @@ function pintarDetalle(cat){
   if(!info){ gen.hidden = false; det.hidden = true; otros.hidden = true; det.innerHTML = ""; $("#paqTit").innerHTML = 'Arma tu <em class="s">cotización</em>.'; return null; }
   const lista = SERVICIOS.filter(x => x.cat === cat);
   const trabajos = TRABAJOS.filter(w => w.cats.includes(cat));
-  const media = info.vid ? `<video muted loop playsinline preload="none" ${vidAttr(info.vid, true)}></video>` : `<img src="${info.img}" alt="" width="900" height="1125">`;
+  const media = info.vid ? `<video muted loop playsinline preload="none" ${vidAttr(info.vid, true)}></video>` : `<img ${tam(info.img, 900, 600, "(max-width:700px) 78vw, 350px")} alt="" width="900" height="1125">`;
   det.innerHTML = `
   <div class="sd-hero">
     <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" ${vidAttr(info.fondo)}></video></div>

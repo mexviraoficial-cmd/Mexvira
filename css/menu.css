@@ -14,7 +14,7 @@ nav.menu a[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .mega-lista b{display:block;font-family:var(--display);font-size:1rem}
 .mega-lista small{display:block;font-size:.82rem;color:var(--muted);line-height:1.35}
 .mega-dest{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;min-height:280px;color:var(--paper);text-decoration:none}
-.mega-dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--curva)}
+.mega-dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--curva)}
 .mega-dest:hover img{transform:scale(1.06)}
 .mega-dest>span{position:relative;margin:12px;padding:16px;border-radius:14px;background:rgba(20,41,31,.9);display:grid;gap:2px}
 .mega-dest small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}

@@ -18,7 +18,7 @@
 .sd-chip{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;align-items:center;background:var(--lime);color:var(--g900);font-weight:700;font-size:.85rem;border-radius:999px;padding:8px 14px}
 .sd-chip svg{width:16px;height:16px}
 .sd-items{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.sd-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:transform .5s var(--curva),box-shadow .5s var(--curva)}
+.sd-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:transform .5s var(--curva)}
 .sd-item:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(20,41,31,.4)}
 .sd-n{font-family:var(--serif,inherit);font-style:italic;font-size:1.6rem;color:var(--sage)}
 .sd-item h3{font-family:var(--display);font-size:1.3rem;margin:10px 0 8px}
@@ -30,7 +30,7 @@
 @media(min-width:900px){.sd-trabajo{grid-template-columns:7fr 5fr;padding:28px;gap:40px}}
 .sd-trabajo+.sd-trabajo{margin-top:20px}
 .sd-t-img{display:block;border-radius:18px;overflow:hidden}
-.sd-t-img img{width:100%;display:block;transition:transform 1s var(--curva)}
+.sd-t-img img{width:100%;display:block;transition:transform .6s var(--curva)}
 .sd-t-img:hover img{transform:scale(1.04)}
 .sd-t-logo{width:150px;height:auto;margin-bottom:12px;background:var(--paper);border-radius:14px;padding:8px}
 .sd-t-txt .etq{display:inline-block;background:var(--lime);color:var(--g900);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}

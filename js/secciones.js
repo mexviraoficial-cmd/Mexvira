@@ -50,7 +50,7 @@ function maqueta(e){
 const tarjetaEjemplo = e => e.real ? `<article class="tarjeta ejemplo real anim">
   <a class="demo demo-real" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Ver la página de ${esc(e.titulo)}"><div class="demo-win">
     <div class="demo-barra"><i></i><i></i><i></i><span>${esc(e.dominio)}</span></div>
-    <img src="${esc(e.foto)}" alt="Portada de la página de ${esc(e.titulo)}" width="960" height="600" loading="lazy"></div></a>
+    <img ${tam(esc(e.foto), 960, 600, "(max-width:700px) 86vw, 400px")} alt="Portada de la página de ${esc(e.titulo)}" width="960" height="600" loading="lazy"></div></a>
   <div class="cuerpo"><span class="etq etq-real">${esc(e.etq)}</span>
     <h3><a href="#portafolio?ej=${e.id}">${esc(e.titulo)}</a></h3><span class="para">Para: ${esc(e.giro)}</span><p>${esc(e.desc)}</p>
     <div class="botones"><a class="btn btn-verde btn-chico" href="${esc(e.url)}" target="_blank" rel="noopener">Ver la página ${ico("i-diag")}</a>
@@ -189,11 +189,12 @@ const revisarTop = () => top_.classList.toggle("solido", scrollY > 24);
 addEventListener("scroll", revisarTop, {passive:true});
 
 /* Animaciones de entrada (una sola vez, hacia arriba) */
-const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducir = quieto();
 const io = "IntersectionObserver" in window ? new IntersectionObserver(ents => {
-  let k = 0;
-  ents.forEach(en => { if(en.isIntersecting){ const el = en.target; el.style.transitionDelay = Math.min(k++ * 50, 150) + "ms"; el.classList.add("visto"); io.unobserve(el); } });
-}, {threshold:.12, rootMargin:"0px 0px -40px 0px"}) : null;
+  const nuevos = ents.filter(e => e.isIntersecting).map(e => e.target);
+  nuevos.forEach(el => io.unobserve(el));
+  if(nuevos.length) entrar(nuevos);
+}, {threshold:.01}) : null;
 function animar(raiz){
   raiz.querySelectorAll(".anim:not(.visto)").forEach(el => { if(reducir || !io) el.classList.add("visto"); else io.observe(el); });
 }

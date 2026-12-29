@@ -41,7 +41,7 @@ function maquetaPagina(e, modo){
     <div class="mq-sec"><h6>${esc(m.sec)}</h6>${c}</div></div></div>`;
 }
 const cardEj = (e,i) => `<a class="car-card ej" href="#portafolio?ej=${e.id}">
-  ${e.real ? `<img class="ej-foto" src="${e.tarjeta}" alt="" loading="lazy" width="640" height="1385"><span class="car-etq">${e.etq.endsWith("de ejemplo") ? "De ejemplo" : esc(e.etq)}</span>` : maquetaPagina(e, "cel")}
+  ${e.real ? `<img class="ej-foto" ${tam(e.tarjeta, 640, 420, "(max-width:700px) 92vw, 310px")} alt="" loading="lazy" width="640" height="1385"><span class="car-etq">${e.etq.endsWith("de ejemplo") ? "De ejemplo" : esc(e.etq)}</span>` : maquetaPagina(e, "cel")}
   <span class="car-num">${String(i+1).padStart(2,"0")}</span>${insEj(e, "ins-car")}
   <div class="car-txt"><h3>${esc(e.titulo)}${flechaD}</h3><p>${esc(e.giro)}</p></div></a>`;
 $("#ejGrid").innerHTML = EJEMPLOS.map(cardEj).join("") + `<a class="car-card final ancha" href="#servicios?cat=web"><b>¿Ya sabes cuál te gusta? Mira los paquetes</b><span>${flechaD}</span></a>`;
@@ -53,14 +53,14 @@ function pintarEjemplo(id){
   ["osc","medio","acento","fondo"].forEach(c => e ? seccion.style.setProperty("--piel-" + c, e.piel[c]) : seccion.style.removeProperty("--piel-" + c));
   if(e) seccion.dataset.piel = e.piel.estilo; else delete seccion.dataset.piel;
   if(!e){ det.innerHTML = otros.innerHTML = ""; return null; }
-  const vid = VIDEOS_EJ[e.id] || ["img/video/laptop.mp4","img/video/laptop-cel.mp4","img/video/laptop.jpg"];
+  const vid = VIDEOS_EJ[e.id] || ["img/video/laptop.mp4","img/video/laptop-cel.mp4","img/video/laptop.webp"];
   const msg = e.real ? "Hola MEXVIRA, me gustó la página de " + e.titulo + ". Quiero una así para mi negocio." : "Hola MEXVIRA, me interesa una página web tipo " + e.titulo.toLowerCase() + " para mi negocio.";
-  const pc = e.real ? `<img src="${e.foto}" alt="Página de ${esc(e.titulo)} en computadora" width="960" height="600" loading="lazy">` : maquetaPagina(e, "pc");
-  const cel = e.real ? `<img src="${e.cel}" alt="Página de ${esc(e.titulo)} en celular" width="640" height="1385" loading="lazy">` : maquetaPagina(e, "cel");
-  const media = e.real ? `<img class="ej-foto" src="${e.cel}" alt="" width="640" height="1385">` : maquetaPagina(e, "cel");
+  const pc = e.real ? `<img ${tam(e.foto, 960, 600, "(max-width:700px) 92vw, 900px")} alt="Página de ${esc(e.titulo)} en computadora" width="960" height="600" loading="lazy">` : maquetaPagina(e, "pc");
+  const cel = e.real ? `<img ${tam(e.cel, 640, 420, "230px")} alt="Página de ${esc(e.titulo)} en celular" width="640" height="1385" loading="lazy">` : maquetaPagina(e, "cel");
+  const media = e.real ? `<img class="ej-foto" ${tam(e.cel, 640, 420, "(max-width:700px) 80vw, 380px")} alt="" width="640" height="1385">` : maquetaPagina(e, "cel");
   det.innerHTML = `
   <div class="sd-hero">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="${esc(vid[2])}" data-src="${esc(vid[0])}" data-src-cel="${esc(vid[1])}"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="${esc(vid[2])}" data-src="${esc(vid[0])}" data-src-cel="${esc(vid[1])}"></video></div>
     <div class="wrap sd-grid">
       <div class="sd-txt">
         <nav class="migas-sd anim" aria-label="Ruta"><a href="#portafolio">Ejemplos</a><span aria-hidden="true">›</span><span>${esc(e.titulo)}</span></nav>

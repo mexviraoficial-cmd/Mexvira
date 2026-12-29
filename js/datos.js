@@ -97,10 +97,10 @@ const MARCAS = [];
 /* Videos de fondo del sitio: nombre -> [computadora, celular, imagen fija].
    Los que empiezan con https son de Pexels (uso comercial permitido). Para cambiar un fondo, cambia su nombre donde se usa. */
 const VIDEOS = {
-  "equipo":["img/video/equipo.mp4","img/video/equipo-cel.mp4","img/video/equipo.jpg"],
-  "laptop":["img/video/laptop.mp4","img/video/laptop-cel.mp4","img/video/laptop.jpg"],
-  "diseno":["img/video/diseno.mp4","img/video/diseno-cel.mp4","img/video/diseno.jpg"],
-  "tienda":["img/video/tienda.mp4","img/video/tienda-cel.mp4","img/video/tienda.jpg"],
+  "equipo":["img/video/equipo.mp4","img/video/equipo-cel.mp4","img/video/equipo.webp"],
+  "laptop":["img/video/laptop.mp4","img/video/laptop-cel.mp4","img/video/laptop.webp"],
+  "diseno":["img/video/diseno.mp4","img/video/diseno-cel.mp4","img/video/diseno.webp"],
+  "tienda":["img/video/tienda.mp4","img/video/tienda-cel.mp4","img/video/tienda.webp"],
   "merida":["https://videos.pexels.com/video-files/11608068/11608068-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/11608068/11608068-sd_640_360_30fps.mp4","https://images.pexels.com/videos/11608068/mexico-tourism-11608068.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "merida-centro":["https://videos.pexels.com/video-files/40182602/17165262_960_540_30fps.mp4","https://videos.pexels.com/video-files/40182602/17165261_640_360_30fps.mp4","https://images.pexels.com/videos/40182602/pexels-photo-40182602.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "duenas":["https://videos.pexels.com/video-files/5103987/5103987-sd_960_540_30fps.mp4","https://videos.pexels.com/video-files/5103987/5103987-sd_640_360_30fps.mp4","https://images.pexels.com/videos/5103987/pexels-photo-5103987.jpeg?auto=compress&cs=tinysrgb&w=1280"],
@@ -121,11 +121,11 @@ const VIDEOS = {
   "curso":["https://videos.pexels.com/video-files/9034405/9034405-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/9034405/9034405-sd_640_360_24fps.mp4","https://images.pexels.com/videos/9034405/pexels-photo-9034405.jpeg?auto=compress&cs=tinysrgb&w=1280"],
 };
 /* Atributos de <video> para un nombre de la lista */
-const vidAttr = (n, chico) => { const v = VIDEOS[n] || VIDEOS.equipo; return `data-poster="${chico ? v[2].replace("w=1280","w=640").replace(/(img\/video\/\w+)\.jpg/,"$1-cel.jpg") : v[2]}" data-src="${chico ? v[1] : v[0]}" data-src-cel="${v[1]}"`; };
+const vidAttr = (n, chico) => { const v = VIDEOS[n] || VIDEOS.equipo; return `data-poster="${chico ? v[2].replace("w=1280","w=640").replace(/(img\/video\/[\w-]+)\.webp/,"$1-cel.webp") : v[2]}" data-src="${chico ? v[1] : v[0]}" data-src-cel="${v[1]}"`; };
 /* Video de fondo de cada ejemplo: [computadora, celular, imagen fija]. Todos son de Pexels (uso comercial permitido).
    Autores: Kampus Production, Ron Lach, Sururi Ballıdağ, Alena Darmel, Nadezhda Moryak, kaboompics, ver pexels.com/video/4957773 y 9945104, Anastasia Shuraeva y Jakub Zerdzicki. */
 const VIDEOS_EJ = {
-  "esta-perron":["img/video/ej-esta-perron.mp4","img/video/ej-esta-perron-cel.mp4","img/video/ej-esta-perron.jpg"],
+  "esta-perron":["img/video/ej-esta-perron.mp4","img/video/ej-esta-perron-cel.mp4","img/video/ej-esta-perron.webp"],
   "hilo-norte":["https://videos.pexels.com/video-files/8306450/8306450-sd_960_506_25fps.mp4","https://videos.pexels.com/video-files/8306450/8306450-sd_640_338_25fps.mp4","https://images.pexels.com/videos/8306450/pexels-photo-8306450.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "taller-circuito":["https://videos.pexels.com/video-files/8469674/8469674-sd_960_540_25fps.mp4","https://videos.pexels.com/video-files/8469674/8469674-sd_640_360_25fps.mp4","https://images.pexels.com/videos/8469674/breakdown-car-painting-car-repair-driver-8469674.jpeg?auto=compress&cs=tinysrgb&w=1280"],
   "bodega-45":["https://videos.pexels.com/video-files/9945104/9945104-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/9945104/9945104-sd_640_360_24fps.mp4","https://images.pexels.com/videos/9945104/pexels-photo-9945104.jpeg?auto=compress&cs=tinysrgb&w=1280"],
