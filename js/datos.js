@@ -121,7 +121,7 @@ const VIDEOS = {
   "curso":["https://videos.pexels.com/video-files/9034405/9034405-sd_960_540_24fps.mp4","https://videos.pexels.com/video-files/9034405/9034405-sd_640_360_24fps.mp4","https://images.pexels.com/videos/9034405/pexels-photo-9034405.jpeg?auto=compress&cs=tinysrgb&w=1280"],
 };
 /* Atributos de <video> para un nombre de la lista */
-const vidAttr = (n, chico) => { const v = VIDEOS[n] || VIDEOS.equipo; return `poster="${chico ? v[2].replace("w=1280","w=640").replace(/(img\/video\/\w+)\.jpg/,"$1-cel.jpg") : v[2]}" data-src="${chico ? v[1] : v[0]}" data-src-cel="${v[1]}"`; };
+const vidAttr = (n, chico) => { const v = VIDEOS[n] || VIDEOS.equipo; return `data-poster="${chico ? v[2].replace("w=1280","w=640").replace(/(img\/video\/\w+)\.jpg/,"$1-cel.jpg") : v[2]}" data-src="${chico ? v[1] : v[0]}" data-src-cel="${v[1]}"`; };
 /* Video de fondo de cada ejemplo: [computadora, celular, imagen fija]. Todos son de Pexels (uso comercial permitido).
    Autores: Kampus Production, Ron Lach, Sururi Ballıdağ, Alena Darmel, Nadezhda Moryak, kaboompics, ver pexels.com/video/4957773 y 9945104, Anastasia Shuraeva y Jakub Zerdzicki. */
 const VIDEOS_EJ = {

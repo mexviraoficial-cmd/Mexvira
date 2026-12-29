@@ -1,0 +1,5 @@
+/* MEXVIRA · Letras del sitio, guardadas aquí para no depender de Google (Inter, Inter Tight e Instrument Serif, licencia SIL OFL) */
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("fuentes/inter.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:100 900;font-display:swap;src:url("fuentes/inter-tight.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url("fuentes/instrument-serif.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url("fuentes/instrument-serif-italic.woff2") format("woff2")}

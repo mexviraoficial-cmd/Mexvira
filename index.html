@@ -11,9 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mexviraoficial-cmd.github.io/Mexvira/">
 <meta property="og:image" content="https://mexviraoficial-cmd.github.io/Mexvira/img/fotos/fondo-portada.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="css/fuentes/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fuentes/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css?v=20261229">
 <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
@@ -37,22 +38,22 @@
 
 <!-- Estilos: el orden importa, cada archivo puede ajustar al anterior -->
 <link rel="preconnect" href="https://videos.pexels.com">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/inicio.css">
-<link rel="stylesheet" href="css/secciones.css">
-<link rel="stylesheet" href="css/diseno.css">
-<link rel="stylesheet" href="css/inicio-dinamico.css">
-<link rel="stylesheet" href="css/plataformas.css">
-<link rel="stylesheet" href="css/nosotros.css">
-<link rel="stylesheet" href="css/menu.css">
-<link rel="stylesheet" href="css/servicios.css">
-<link rel="stylesheet" href="css/ejemplos.css">
-<link rel="stylesheet" href="css/pie.css">
-<link rel="stylesheet" href="css/iconos.css">
-<link rel="stylesheet" href="css/alineacion.css">
-<link rel="stylesheet" href="css/mejoras.css">
-<link rel="stylesheet" href="css/temas-ejemplos.css">
-<link rel="stylesheet" href="css/fluidez.css">
+<link rel="stylesheet" href="css/base.css?v=20261229">
+<link rel="stylesheet" href="css/inicio.css?v=20261229">
+<link rel="stylesheet" href="css/secciones.css?v=20261229">
+<link rel="stylesheet" href="css/diseno.css?v=20261229">
+<link rel="stylesheet" href="css/inicio-dinamico.css?v=20261229">
+<link rel="stylesheet" href="css/plataformas.css?v=20261229">
+<link rel="stylesheet" href="css/nosotros.css?v=20261229">
+<link rel="stylesheet" href="css/menu.css?v=20261229">
+<link rel="stylesheet" href="css/servicios.css?v=20261229">
+<link rel="stylesheet" href="css/ejemplos.css?v=20261229">
+<link rel="stylesheet" href="css/pie.css?v=20261229">
+<link rel="stylesheet" href="css/iconos.css?v=20261229">
+<link rel="stylesheet" href="css/alineacion.css?v=20261229">
+<link rel="stylesheet" href="css/mejoras.css?v=20261229">
+<link rel="stylesheet" href="css/temas-ejemplos.css?v=20261229">
+<link rel="stylesheet" href="css/fluidez.css?v=20261229">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -170,7 +171,7 @@
   </div>
 
   <div class="banda-media" id="bandaServicios">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/4629797/pexels-photo-4629797.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/4629797/4629797-sd_960_540_25fps.mp4" data-src-cel="https://videos.pexels.com/video-files/4629797/4629797-sd_640_360_25fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/4629797/pexels-photo-4629797.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/4629797/4629797-sd_960_540_25fps.mp4" data-src-cel="https://videos.pexels.com/video-files/4629797/4629797-sd_640_360_25fps.mp4"></video></div>
     <div class="wrap carrusel-cab">
       <div>
         <span class="eyebrow">Servicios</span>
@@ -291,7 +292,7 @@
   </div>
 
   <div class="banda-cta">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/10374917/pexels-photo-10374917.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/10374917/10374917-sd_960_540_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/10374917/10374917-sd_640_360_24fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/10374917/pexels-photo-10374917.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/10374917/10374917-sd_960_540_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/10374917/10374917-sd_640_360_24fps.mp4"></video></div>
     <div class="wrap cta-txt">
       <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
       <h2 class="anim">¿Listo para que más clientes <em class="s">te encuentren</em>?</h2>
@@ -354,12 +355,12 @@
   <div id="servOtros" hidden></div>
 
   <div class="banda-media solo-frase">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/5700371/pexels-photo-5700371.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/5700371/5700371-sd_960_540_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/5700371/5700371-sd_640_360_24fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/5700371/pexels-photo-5700371.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/5700371/5700371-sd_960_540_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/5700371/5700371-sd_640_360_24fps.mp4"></video></div>
     <div class="wrap"><span class="eyebrow frase-eb">Así de fácil</span><h2 class="frase" data-claves="necesitas.|resto.">Elige lo que necesitas. Nosotros nos encargamos del resto.</h2></div>
   </div>
 
   <div class="banda-cta">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/7279195/adult-analytics-arts-and-crafts-beautiful-women-7279195.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/7279195/7279195-sd_960_506_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/7279195/7279195-sd_640_338_24fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/7279195/adult-analytics-arts-and-crafts-beautiful-women-7279195.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/7279195/7279195-sd_960_506_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/7279195/7279195-sd_640_338_24fps.mp4"></video></div>
     <div class="wrap cta-txt">
       <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
       <h2 class="anim">¿No sabes qué <em class="s">paquete elegir</em>?</h2>
@@ -401,12 +402,12 @@
   <div id="ejDetalle" hidden></div>
   <div id="ejOtros" hidden></div>
   <div class="banda-media solo-frase">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/video/laptop.jpg" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="img/video/laptop.jpg" data-src="img/video/laptop.mp4" data-src-cel="img/video/laptop-cel.mp4"></video></div>
     <div class="wrap"><span class="eyebrow frase-eb">Páginas web</span><h2 class="frase" data-claves="rápidas,|claras|vender.">Páginas rápidas, claras y listas para vender.</h2></div>
   </div>
 
   <div class="banda-cta">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/7568745/pexels-photo-7568745.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/7568745/7568745-sd_960_540_25fps.mp4" data-src-cel="https://videos.pexels.com/video-files/7568745/7568745-sd_640_360_25fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/7568745/pexels-photo-7568745.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/7568745/7568745-sd_960_540_25fps.mp4" data-src-cel="https://videos.pexels.com/video-files/7568745/7568745-sd_640_360_25fps.mp4"></video></div>
     <div class="wrap cta-txt">
       <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
       <h2 class="anim">¿Quieres una página <em class="s">así para tu negocio</em>?</h2>
@@ -528,7 +529,7 @@
 
   <!-- Nosotros, bloque 5 · ACCIÓN -->
   <div class="banda-cta">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/40182602/pexels-photo-40182602.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/40182602/17165262_960_540_30fps.mp4" data-src-cel="https://videos.pexels.com/video-files/40182602/17165261_640_360_30fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/40182602/pexels-photo-40182602.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/40182602/17165262_960_540_30fps.mp4" data-src-cel="https://videos.pexels.com/video-files/40182602/17165261_640_360_30fps.mp4"></video></div>
     <div class="wrap cta-txt">
       <span class="pill anim"><i></i>Respondemos de 10:00 a 22:00</span>
       <h2 class="anim">¿Cuánto costaría <em class="s">lo tuyo</em>?</h2>
@@ -559,7 +560,7 @@
     </div>
   </div>
   <div class="banda-media solo-frase">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/4832134/hand-note-post-it-reminders-4832134.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/4832134/4832134-sd_960_540_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/4832134/4832134-sd_640_360_24fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/4832134/hand-note-post-it-reminders-4832134.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/4832134/4832134-sd_960_540_24fps.mp4" data-src-cel="https://videos.pexels.com/video-files/4832134/4832134-sd_640_360_24fps.mp4"></video></div>
     <div class="wrap"><span class="eyebrow frase-eb">Paso a paso</span><h2 class="frase" data-claves="idea|plan,">De la idea al plan, sin complicaciones.</h2></div>
   </div>
 
@@ -587,7 +588,7 @@
   </div>
 
   <div class="banda-cta">
-    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/6648429/pexels-photo-6648429.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/6648429/6648429-sd_960_506_25fps.mp4" data-src-cel="https://videos.pexels.com/video-files/6648429/6648429-sd_640_338_25fps.mp4"></video></div>
+    <div class="bm-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="https://images.pexels.com/videos/6648429/pexels-photo-6648429.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" data-src="https://videos.pexels.com/video-files/6648429/6648429-sd_960_506_25fps.mp4" data-src-cel="https://videos.pexels.com/video-files/6648429/6648429-sd_640_338_25fps.mp4"></video></div>
     <div class="wrap cta-txt">
       <span class="pill anim"><i></i>Respuesta por WhatsApp</span>
       <h2 class="anim">¿Listo para <em class="s">empezar</em>?</h2>
@@ -723,16 +724,16 @@
 <a class="wa-flota" data-wa data-msg="Hola MEXVIRA, quiero cotizar para mi negocio." href="#" aria-label="Cotiza por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Cotiza por WhatsApp</span></a>
 
 <!-- Código: primero datos.js (lo que editas), luego el resto en este orden -->
-<script src="js/datos.js"></script>
-<script src="js/base.js"></script>
-<script src="js/secciones.js"></script>
-<script src="js/inicio.js"></script>
-<script src="js/plataformas.js"></script>
-<script src="js/servicio.js"></script>
-<script src="js/ejemplos.js"></script>
-<script src="js/navegacion.js"></script>
-<script src="js/nosotros.js"></script>
-<script src="js/pestanas.js"></script>
-<script src="js/efectos.js"></script>
+<script src="js/datos.js?v=20261229"></script>
+<script src="js/base.js?v=20261229"></script>
+<script src="js/secciones.js?v=20261229"></script>
+<script src="js/inicio.js?v=20261229"></script>
+<script src="js/plataformas.js?v=20261229"></script>
+<script src="js/servicio.js?v=20261229"></script>
+<script src="js/ejemplos.js?v=20261229"></script>
+<script src="js/navegacion.js?v=20261229"></script>
+<script src="js/nosotros.js?v=20261229"></script>
+<script src="js/pestanas.js?v=20261229"></script>
+<script src="js/efectos.js?v=20261229"></script>
 </body>
 </html>

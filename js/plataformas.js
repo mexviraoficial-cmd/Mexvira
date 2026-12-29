@@ -17,7 +17,7 @@
   const fondos = caja.querySelector(".pl-fondos");
   fondos.innerHTML = PLATAFORMAS.map(p => `<img src="${p.fondo}" alt="" loading="lazy">`).join("");
   const imgsF = [...fondos.children];
-  let actual = -1, timer = null, auto = !reducir, visible = false, pausa = false;
+  let actual = -1, timer = null, auto = !reducir, visible = false, pausa = false, listas = false;
   const T = 6000;
   function mover(){
     const b = tabs[actual]; if(!b || !lista.offsetWidth) return;
@@ -60,7 +60,7 @@
   caja.addEventListener("pointerenter", e => { if(e.pointerType === "mouse") pausar(true); });
   caja.addEventListener("pointerleave", e => { if(e.pointerType === "mouse") pausar(false); });
   panel.addEventListener("pointerdown", detener);
-  if("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; programar(); }, {threshold:.35}).observe(caja);
+  if("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if(visible && !listas){ listas = true; PLATAFORMAS.forEach(p => { new Image().src = p.foto; }); } programar(); }, {threshold:.35}).observe(caja);
   addEventListener("resize", () => { ind.style.transition = "none"; mover(); void ind.offsetWidth; ind.style.transition = ""; });
   addEventListener("hashchange", () => setTimeout(mover, 60));
   if(document.fonts) document.fonts.ready.then(mover);

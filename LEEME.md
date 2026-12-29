@@ -9,6 +9,7 @@ index.html        Estructura de la página: textos fijos de cada pestaña
 css/              Estilos (colores, tamaños, acomodo)
 js/               Código y datos
 img/              Imágenes, logos y videos
+css/fuentes/      Letras del sitio (se declaran en css/fuentes.css)
 paginas/          Copia de Navaja y Toalla, porque su repositorio aún no está publicado
 favicon.ico       Ícono de la pestaña del navegador
 ```
@@ -70,3 +71,6 @@ Los colores principales están al inicio de `base.css` (`--g900`, `--lime`, etc.
 
 Al subir un cambio a la rama `main`, GitHub Pages actualiza la página en unos minutos.
 Para probarla en tu computadora, abre la carpeta con un servidor local (por ejemplo `python3 -m http.server`) y entra a `http://localhost:8000`.
+
+## Al publicar un cambio
+En `index.html`, todos los archivos llevan `?v=20261229`. Si cambias algo de `css/` o `js/`, cambia ese número en todos (buscar y reemplazar) para que los visitantes no vean la versión vieja.

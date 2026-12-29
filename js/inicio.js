@@ -23,11 +23,11 @@
   const CARRUSEL = SERV_CATS;
   const car = document.getElementById("carrusel");
   if(car){
-    car.innerHTML = CARRUSEL.map((c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}" style="transition-delay:${i*.08}s">
+    car.innerHTML = CARRUSEL.map((c,i) => `<a class="car-card" href="#servicios?cat=${c.cat}">
       ${c.vid ? `<video muted loop playsinline preload="none" ${vidAttr(c.vid, true)}></video><span class="car-video">Video</span>` : `<img src="${c.img}" alt="" loading="lazy" width="900" height="1125">`}
       <span class="car-num">0${i+1}</span>
       <div class="car-txt"><h3>${esc(c.t)}${flecha}</h3><p>${esc(c.d)}</p></div></a>`).join("")
-      + `<a class="car-card final" href="#servicios" style="transition-delay:${CARRUSEL.length*.08}s"><b>Ver todos los servicios y paquetes</b><span>${flecha}</span></a>`;
+      + `<a class="car-card final" href="#servicios"><b>Ver todos los servicios y paquetes</b><span>${flecha}</span></a>`;
     const prog = document.getElementById("carProg"), btns = document.querySelectorAll(".car-btn");
     const paso = () => (car.querySelector(".car-card").offsetWidth + 20);
     const act = () => {
@@ -103,7 +103,10 @@
     addEventListener("scroll", programar, {passive:true});
     addEventListener("hashchange", programar);
   }
-  window.mxVideos = raices => raices.forEach(r => r.querySelectorAll("video[data-src]").forEach(v => { if(ov && !vids.has(v)){ vids.add(v); ov.observe(v); } }));
+  /* La imagen fija de cada video se descarga poco antes de verse; las de otras pestañas, hasta abrirlas */
+  const ponerFija = v => { if(v.dataset.poster){ v.poster = v.dataset.poster; delete v.dataset.poster; } };
+  const of = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ ponerFija(e.target); of.unobserve(e.target); } }), {rootMargin:"900px"}) : null;
+  window.mxVideos = raices => raices.forEach(r => r.querySelectorAll("video[data-src]").forEach(v => { if(v.dataset.poster){ if(of) of.observe(v); else ponerFija(v); } if(ov && !vids.has(v)){ vids.add(v); ov.observe(v); } }));
   window.mxVideos([document]);
 })();
 
