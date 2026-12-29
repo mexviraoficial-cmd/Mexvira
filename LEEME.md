@@ -73,7 +73,7 @@ Al subir un cambio a la rama `main`, GitHub Pages actualiza la página en unos m
 Para probarla en tu computadora, abre la carpeta con un servidor local (por ejemplo `python3 -m http.server`) y entra a `http://localhost:8000`.
 
 ## Al publicar un cambio
-En `index.html`, todos los archivos llevan `?v=20261229b`. Si cambias algo de `css/` o `js/`, cambia ese número en todos (buscar y reemplazar) para que los visitantes no vean la versión vieja.
+En `index.html`, todos los archivos llevan `?v=20261229c`. Si cambias algo de `css/` o `js/`, cambia ese número en todos (buscar y reemplazar) para que los visitantes no vean la versión vieja.
 
 ## Rendimiento (Android de gama media con datos móviles)
 - Movimiento: solo `transform` y `opacity`, de 200 a 600 ms, y máximo 3 cosas a la vez. Lo controla `js/movimiento.js`.

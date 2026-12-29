@@ -51,6 +51,9 @@ header.top.solido{background:rgba(20,41,31,.96)}
 html[data-tab="inicio"] #inicio,html[data-tab="servicios"] #servicios,html[data-tab="portafolio"] #portafolio,html[data-tab="nosotros"] #nosotros,html[data-tab="como-trabajamos"] #como-trabajamos,html[data-tab="contacto"] #contacto{display:block}
 html[data-tab] footer.pie,html[data-tab] section.tab:not(#inicio) > :not(.cabecera){display:none}
 
+/* Lo que está más abajo no se calcula ni se dibuja hasta que la persona se acerca */
+section.tab > :not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 800px}
+
 /* 9. Versión quieta: la persona pide menos movimiento, ahorra datos o su equipo va lento */
 .quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .quieto .aviso-flota{opacity:1}
